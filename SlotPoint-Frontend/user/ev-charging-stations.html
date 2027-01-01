@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SlotPoint — EV Charging Stations (1,000 Bays)</title>
+  <style>
+    .ev-banner {
+      background: linear-gradient(135deg, #07303f 0%, #0d4559 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 22px 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      box-shadow: 0 10px 24px rgba(7, 48, 63, 0.14);
+    }
+
+    .ev-banner h2 {
+      font-size: 22px;
+      font-weight: 800;
+      margin: 0 0 4px;
+      color: #ffffff;
+    }
+
+    .ev-banner h2 span {
+      color: #34d399;
+    }
+
+    .ev-banner p {
+      margin: 0;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+
+    .ev-pills {
+      display: flex;
+      gap: 12px;
+    }
+
+    .ev-pill-box {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      padding: 10px 18px;
+      text-align: center;
+    }
+
+    .ev-pill-box strong {
+      display: block;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .ev-pill-box span {
+      font-size: 11px;
+      color: #cbd5e1;
+    }
+
+    .ev-panel {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 22px;
+      margin-top: 20px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+
+    .ev-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #f1f5f9;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .ev-panel-head h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .ev-controls-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .ev-controls-bar select,
+    .ev-controls-bar input {
+      padding: 8px 12px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      outline: none;
+      background: #f8fafc;
+      color: #0f172a;
+    }
+
+    .ev-controls-bar select:focus,
+    .ev-controls-bar input:focus {
+      border-color: #10b981;
+    }
+
+    .ev-tab {
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1.5px solid #e2e8f0;
+      background: #f8fafc;
+      color: #475569;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .ev-tab.active {
+      background: #10b981;
+      border-color: #10b981;
+      color: #ffffff;
+    }
+
+    .ev-stations-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+
+    .ev-station-card {
+      border-radius: 14px;
+      padding: 13px;
+      border: 1.5px solid #e2e8f0;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      transition: 0.15s;
+    }
+
+    .ev-station-card.available {
+      background: #f0fdf4;
+      border-color: #86efac;
+    }
+
+    .ev-station-card.selected {
+      background: #dcfce7;
+      border-color: #059669;
+      box-shadow: 0 0 0 2.5px rgba(16, 185, 129, 0.3);
+    }
+
+    .ev-station-card.occupied {
+      background: #fef2f2;
+      border-color: #fecaca;
+      opacity: 0.85;
+    }
+
+    .ev-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .ev-bay-code {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: #07303f;
+    }
+
+    .ev-badge {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .badge-free { background: #dcfce7; color: #059669; }
+    .badge-busy { background: #fee2e2; color: #dc2626; }
+
+    .ev-specs {
+      font-size: 11px;
+      color: #475569;
+      line-height: 1.4;
+    }
+
+    .ev-book-btn {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: none;
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+    }
+
+    .ev-book-btn:disabled {
+      background: #cbd5e1;
+      color: #64748b;
+      cursor: not-allowed;
+    }
+
+    /* Multi-Vehicle Booking Rows */
+    .ev-rows-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .ev-booking-row {
+      display: grid;
+      grid-template-columns: 1.1fr 1.2fr 0.9fr auto;
+      gap: 10px;
+      align-items: center;
+      background: #f8fafc;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .ev-booking-row input {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 9px;
+      font-size: 13px;
+      outline: none;
+      background: #ffffff;
+    }
+
+    .ev-booking-row input:focus {
+      border-color: #10b981;
+    }
+
+    .ev-remove-row-btn {
+      background: #fef2f2;
+      color: #dc2626;
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      padding: 8px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .ev-bottom-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .ev-add-more-btn {
+      background: #07303f;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .ev-add-more-btn:hover {
+      background: #0d4559;
+    }
+
+    @media (max-width: 1024px) {
+      .ev-stations-grid { grid-template-columns: repeat(3, 1fr); }
+      .ev-booking-row { grid-template-columns: 1fr 1fr; }
+    }
+
+    @media (max-width: 768px) {
+      .ev-stations-grid { grid-template-columns: repeat(2, 1fr); }
+      .ev-booking-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <!-- DARK TEAL EV HERO BANNER -->
+    <section class="ev-banner">
+      <div>
+        <h2>Smart <span>EV Charging</span> Stations (1,000 Bays)</h2>
+        <p>Select Zone A (1–20), Zone B (21–40), Zone C (41–60)... and charge 1 or multiple EVs at once.</p>
+      </div>
+      <div class="ev-pills">
+        <div class="ev-pill-box">
+          <strong style="color:#34d399;" id="evFreeTotal">1,000</strong>
+          <span>EV Bays Free</span>
+        </div>
+        <div class="ev-pill-box">
+          <strong style="color:#fbbf24;" id="evActiveTotal">0</strong>
+          <span>Charging Active</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALL 1,000 EV CHARGING STATIONS GRID (20 STATIONS PER ZONE) -->
+    <section class="ev-panel">
+      <div class="ev-panel-head">
+        <h3>🔌 Select EV Charging Bays (20 Stations per Group)</h3>
+        <div class="ev-controls-bar">
+          <select id="evRangeSelect"></select>
+          <input type="text" id="evBaySearch" placeholder="Jump to Bay (e.g. E25)..." />
+          <button type="button" class="ev-tab active" data-filter="all">All</button>
+          <button type="button" class="ev-tab" data-filter="available">Available</button>
+          <button type="button" class="ev-tab" data-filter="occupied">Occupied</button>
+        </div>
+      </div>
+
+      <div class="ev-stations-grid" id="evStationsGrid"></div>
+    </section>
+
+    <!-- MULTI-VEHICLE EV BOOKING & PAY PANEL -->
+    <section class="ev-panel">
+      <div class="ev-panel-head">
+        <h3>💳 Start EV Charging Session (Supports Multiple Vehicles)</h3>
+        <span style="font-size:12px;font-weight:700;color:#059669;background:#ecfdf5;padding:4px 12px;border-radius:999px;" id="evSelectedBadge">
+          Click "⚡ Charge Now" above or type Bay ID (E1–E1000)
+        </span>
+      </div>
+
+      <form id="evMultiBookForm">
+        <div class="ev-rows-stack" id="evRowsStack">
+          <div class="ev-booking-row" data-row="1">
+            <input type="text" class="row-bay-input" placeholder="Bay ID (e.g. E1)" required />
+            <input type="text" class="row-veh-input" placeholder="EV Number (e.g. GJ-01-EV-1111)" required />
+            <input type="number" class="row-hrs-input" placeholder="Hours" min="1" max="24" value="1" required />
+            <span style="font-size:12px;font-weight:700;color:#059669;padding:0 6px;">Vehicle #1</span>
+          </div>
+        </div>
+
+        <div class="ev-bottom-actions">
+          <button type="button" id="addAnotherEvBtn" class="ev-add-more-btn">➕ Add Another Vehicle</button>
+          <button type="submit" id="evPayStartBtn" class="ev-book-btn" style="width:auto;padding:12px 24px;font-size:14px;">
+            ⚡ Pay ₹80.00 & Start (1 Vehicle)
+          </button>
+        </div>
+      </form>
+      <div id="evStatusMessage" style="margin-top:10px;font-size:13px;font-weight:700;color:#059669;"></div>
+    </section>
+  </main>
+
+  <script src="../js/user-layout.js"></script>
+  <script>
+    (function () {
+      const EV_RATE = 80;
+      const GROUP_SIZE = 20;
+      const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+      let activeFilter = "all";
+      let dropdownPopulated = false;
+
+      function getCurrentUser() {
+        return JSON.parse(
+          localStorage.getItem("slotpoint_current_user") ||
+          localStorage.getItem("parkvex_currentUser") ||
+          '{"name":"Pandav Jemin","email":"user@slotpoint.com"}'
+        );
+      }
+
+      function populateZoneDropdown() {
+        const rangeSelect = document.getElementById("evRangeSelect");
+        if (!rangeSelect || dropdownPopulated || rangeSelect.options.length > 0) return;
+        let groupIndex = 0;
+        for (let start = 1; start <= 1000; start += GROUP_SIZE) {
+          const end = Math.min(start + GROUP_SIZE - 1, 1000);
+          const zoneTag = groupIndex < 26 ? `Zone ${LETTERS[groupIndex]}` : `Block ${groupIndex + 1}`;
+          const opt = document.createElement("option");
+          opt.value = start;
+          opt.textContent = `${zoneTag} : E${start} – E${end} (20 Stations)`;
+          rangeSelect.appendChild(opt);
+          groupIndex++;
+        }
+        dropdownPopulated = true;
+      }
+
+      // Only active/booked/reserved vehicles occupy bays (Completed/Exited bays become Free immediately)
+      function getActiveParkedVehicles() {
+        const all = JSON.parse(localStorage.getItem("parkvex_vehicles") || "[]");
+        return all.filter((v) =>
+          ["active", "booked", "reserved"].includes((v.status || "Active").toLowerCase())
+        );
+      }
+
+      function getBayMeta(num) {
+        const gIdx = Math.floor((num - 1) / GROUP_SIZE);
+        const zoneLabel = gIdx < 26 ? `Zone ${LETTERS[gIdx]}` : `Block ${gIdx + 1}`;
+        if (num <= 300) return { code: `E${num}`, power: "120kW DC Fast", zone: zoneLabel };
+        if (num <= 700) return { code: `E${num}`, power: "60kW DC Rapid", zone: zoneLabel };
+        return { code: `E${num}`, power: "22kW AC Smart", zone: zoneLabel };
+      }
+
+      function updateTotalPayButton() {
+        const rows = document.querySelectorAll(".ev-booking-row");
+        const payBtn = document.getElementById("evPayStartBtn");
+        if (!payBtn || rows.length === 0) return;
+        let totalHrs = 0;
+        rows.forEach((r) => {
+          const hrs = Math.max(1, Number(r.querySelector(".row-hrs-input")?.value) || 1);
+          totalHrs += hrs;
+        });
+        const totalAmount = totalHrs * EV_RATE;
+        const count = rows.length;
+        payBtn.textContent = `⚡ Pay ₹${totalAmount.toFixed(2)} & Start (${count} Vehicle${count > 1 ? "s" : ""})`;
+      }
+
+      function renderEvGrid() {
+        const grid = document.getElementById("evStationsGrid");
+        const rangeSelect = document.getElementById("evRangeSelect");
+        if (!grid || !rangeSelect) return;
+
+        // Ensure Dashboard link always goes to user-dashboard.html (never index.html)
+        document.querySelectorAll('a[href*="index.html"], a[href="dashboard.html"]').forEach((a) => {
+          a.setAttribute("href", "user-dashboard.html");
+        });
+
+        populateZoneDropdown();
+
+        const parked = getActiveParkedVehicles();
+        const evOccupiedCount = parked.filter((v) =>
+          (v.type || "").toLowerCase().includes("ev") || (v.slotCode || "").toUpperCase().startsWith("E")
+        ).length;
+        const occupiedCodes = new Set(parked.map((v) => (v.slotCode || "").toUpperCase()));
+
+        const activeEl = document.getElementById("evActiveTotal");
+        const freeEl = document.getElementById("evFreeTotal");
+        if (activeEl) activeEl.textContent = evOccupiedCount.toLocaleString();
+        if (freeEl) freeEl.textContent = (1000 - evOccupiedCount).toLocaleString();
+
+        const selectedCodes = new Set(
+          Array.from(document.querySelectorAll(".row-bay-input"))
+            .map((inp) => inp.value.trim().toUpperCase())
+            .filter(Boolean)
+        );
+
+        const searchRaw = (document.getElementById("evBaySearch")?.value || "").trim().toUpperCase();
+        const rangeStart = Number(rangeSelect.value) || 1;
+        const listToRender = [];
+
+        if (searchRaw) {
+          for (let i = 1; i <= 1000; i++) {
+            const meta = getBayMeta(i);
+            if (meta.code.includes(searchRaw)) {
+              listToRender.push(meta);
+              if (listToRender.length >= 20) break;
+            }
+          }
+        } else {
+          for (let i = rangeStart; i < rangeStart + GROUP_SIZE && i <= 1000; i++) {
+            listToRender.push(getBayMeta(i));
+          }
+        }
+
+        const filtered = listToRender.filter((st) => {
+          const isOcc = occupiedCodes.has(st.code);
+          if (activeFilter === "available" && isOcc) return false;
+          if (activeFilter === "occupied" && !isOcc) return false;
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:#64748b;padding:24px;">No EV bays match this filter in current 20-station group.</p>`;
+          return;
+        }
+
+        grid.innerHTML = filtered
+          .map((st) => {
+            const isOcc = occupiedCodes.has(st.code);
+            const isSel = selectedCodes.has(st.code) && !isOcc;
+            return `
+              <div class="ev-station-card ${isOcc ? "occupied" : isSel ? "selected" : "available"}">
+                <div>
+                  <div class="ev-card-top">
+                    <span class="ev-bay-code">⚡ ${st.code}</span>
+                    <span class="ev-badge ${isOcc ? "badge-busy" : "badge-free"}">
+                      ${isOcc ? "Blocked" : "Free"}
+                    </span>
+                  </div>
+                  <div class="ev-specs" style="margin-top:6px;">
+                    <strong>${st.power}</strong><br/>
+                    <span>${st.zone} • ₹${EV_RATE}/hr</span>
+                  </div>
+                </div>
+                <button type="button" class="ev-book-btn" data-code="${st.code}" ${isOcc ? "disabled" : ""}>
+                  ${isOcc ? "In Use" : isSel ? "✓ Ready to Charge" : "⚡ Charge Now"}
+                </button>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      // Event Delegation for all interactions (never breaks after user-layout.js runs)
+      document.addEventListener("change", (e) => {
+        if (e.target && e.target.id === "evRangeSelect") renderEvGrid();
+      });
+
+      document.addEventListener("input", (e) => {
+        if (!e.target) return;
+        if (e.target.id === "evBaySearch") renderEvGrid();
+        if (e.target.classList.contains("row-hrs-input")) updateTotalPayButton();
+        if (e.target.classList.contains("row-bay-input")) renderEvGrid();
+      });
+
+      document.addEventListener("click", (e) => {
+        // Filter Tabs
+        const tab = e.target.closest(".ev-tab");
+        if (tab) {
+          document.querySelectorAll(".ev-tab").forEach((t) => t.classList.remove("active"));
+          tab.classList.add("active");
+          activeFilter = tab.getAttribute("data-filter") || "all";
+          renderEvGrid();
+          return;
+        }
+
+        // Charge Now Button on Card
+        const bookBtn = e.target.closest(".ev-book-btn");
+        if (bookBtn && !bookBtn.disabled && bookBtn.hasAttribute("data-code")) {
+          const code = bookBtn.getAttribute("data-code");
+          const inputs = Array.from(document.querySelectorAll(".row-bay-input"));
+          if (inputs.some((i) => i.value.trim().toUpperCase() === code)) return;
+
+          const emptyInp = inputs.find((i) => !i.value.trim());
+          if (emptyInp) {
+            emptyInp.value = code;
+          } else {
+            inputs[inputs.length - 1].value = code;
+          }
+          const msg = document.getElementById("evStatusMessage");
+          if (msg) msg.textContent = "";
+          renderEvGrid();
+          document.getElementById("evMultiBookForm")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          return;
+        }
+
+        // Add Another Vehicle Row
+        if (e.target && e.target.id === "addAnotherEvBtn") {
+          const rowsStack = document.getElementById("evRowsStack");
+          if (!rowsStack) return;
+          const count = document.querySelectorAll(".ev-booking-row").length + 1;
+          const row = document.createElement("div");
+          row.className = "ev-booking-row";
+          row.innerHTML = `
+            <input type="text" class="row-bay-input" placeholder="Bay ID (e.g. E${count})" required />
+            <input type="text" class="row-veh-input" placeholder="EV Number (e.g. GJ-01-EV-2222)" required />
+            <input type="number" class="row-hrs-input" placeholder="Hours" min="1" max="24" value="1" required />
+            <button type="button" class="ev-remove-row-btn">✕ Remove</button>
+          `;
+          rowsStack.appendChild(row);
+          updateTotalPayButton();
+          renderEvGrid();
+          return;
+        }
+
+        // Remove Vehicle Row
+        const remBtn = e.target.closest(".ev-remove-row-btn");
+        if (remBtn) {
+          remBtn.closest(".ev-booking-row")?.remove();
+          updateTotalPayButton();
+          renderEvGrid();
+        }
+      });
+
+      document.addEventListener("submit", (e) => {
+        if (e.target && e.target.id === "evMultiBookForm") {
+          e.preventDefault();
+          const currentUser = getCurrentUser();
+          const rows = Array.from(document.querySelectorAll(".ev-booking-row"));
+          const allStored = JSON.parse(localStorage.getItem("parkvex_vehicles") || "[]");
+          const activeVehicles = getActiveParkedVehicles();
+          const occupiedCodes = new Set(activeVehicles.map((v) => (v.slotCode || "").toUpperCase()));
+          const batchCodes = new Set();
+          const msgEl = document.getElementById("evStatusMessage");
+
+          const newBookings = [];
+          let grandTotal = 0;
+          const nowMs = Date.now();
+
+          for (const r of rows) {
+            const bayCode = (r.querySelector(".row-bay-input")?.value || "").trim().toUpperCase();
+            const vehNo = (r.querySelector(".row-veh-input")?.value || "").trim().toUpperCase();
+            const hrs = Math.max(1, Number(r.querySelector(".row-hrs-input")?.value) || 1);
+
+            if (!/^E([1-9][0-9]{0,2}|1000)$/.test(bayCode)) {
+              if (msgEl) {
+                msgEl.style.color = "#dc2626";
+                msgEl.textContent = `Invalid Bay ID "${bayCode}". Use E1 to E1000.`;
+              }
+              return;
+            }
+            if (occupiedCodes.has(bayCode) || batchCodes.has(bayCode)) {
+              if (msgEl) {
+                msgEl.style.color = "#dc2626";
+                msgEl.textContent = `Bay ${bayCode} is already occupied or duplicated!`;
+              }
+              return;
+            }
+            if (!vehNo) {
+              if (msgEl) {
+                msgEl.style.color = "#dc2626";
+                msgEl.textContent = "Please enter EV Number for all rows.";
+              }
+              return;
+            }
+
+            batchCodes.add(bayCode);
+            const fee = EV_RATE * hrs;
+            grandTotal += fee;
+
+            newBookings.push({
+              ticketId: "PVX" + Math.floor(10000 + Math.random() * 90000),
+              userKey: (currentUser.email || currentUser.name).trim().toLowerCase(),
+              ownerName: currentUser.name || "Pandav Jemin",
+              vehicleNumber: vehNo,
+              type: "ev",
+              slotCode: bayCode,
+              hours: hrs,
+              fee,
+              status: "Active",
+              paidVia: "EV Direct Pay",
+              startTime: nowMs,
+              endTime: nowMs + hrs * 3600 * 1000,
+              parkedAt: nowMs,
+              time: new Date().toLocaleTimeString(),
+            });
+          }
+
+          const updatedVehicles = [...newBookings, ...allStored];
+          localStorage.setItem("parkvex_vehicles", JSON.stringify(updatedVehicles));
+
+          const rowsStack = document.getElementById("evRowsStack");
+          if (rowsStack) {
+            rowsStack.innerHTML = `
+              <div class="ev-booking-row" data-row="1">
+                <input type="text" class="row-bay-input" placeholder="Bay ID (e.g. E1)" required />
+                <input type="text" class="row-veh-input" placeholder="EV Number (e.g. GJ-01-EV-1111)" required />
+                <input type="number" class="row-hrs-input" placeholder="Hours" min="1" max="24" value="1" required />
+                <span style="font-size:12px;font-weight:700;color:#059669;padding:0 6px;">Vehicle #1</span>
+              </div>
+            `;
+          }
+
+          if (msgEl) {
+            msgEl.style.color = "#059669";
+            msgEl.textContent = `✓ Paid ₹${grandTotal.toFixed(2)}! ${newBookings.length} EV(s) parked & charging started (${Array.from(batchCodes).join(", ")}).`;
+          }
+          updateTotalPayButton();
+          renderEvGrid();
+        }
+      });
+
+      window.addEventListener("load", () => {
+        populateZoneDropdown();
+        updateTotalPayButton();
+        renderEvGrid();
+      });
+      setTimeout(() => {
+        populateZoneDropdown();
+        updateTotalPayButton();
+        renderEvGrid();
+      }, 150);
+      setInterval(renderEvGrid, 1500);
+    })();
+  </script>
+  <script src="../js/api-sync.js"></script>
+</body>
+</html>

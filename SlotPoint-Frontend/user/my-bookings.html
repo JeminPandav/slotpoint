@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SlotPoint — My Bookings & Digital Passes</title>
+
+  <style>
+    .mb-banner {
+      background: linear-gradient(135deg, #07303f 0%, #0d4559 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 22px 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      box-shadow: 0 10px 24px rgba(7, 48, 63, 0.14);
+    }
+    .mb-banner h2 { font-size: 22px; font-weight: 800; margin: 0 0 4px; color: #ffffff; }
+    .mb-banner h2 span { color: #34d399; }
+    .mb-banner p { margin: 0; font-size: 13px; color: #cbd5e1; }
+    .mb-btn-green {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .mb-stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .mb-stat-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+    .mb-stat-ico {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .mb-stat-card strong { display: block; font-size: 20px; font-weight: 800; color: #0f172a; }
+    .mb-stat-card span { font-size: 12px; color: #64748b; }
+    .mb-panel {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 22px;
+      margin-top: 20px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+    .mb-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #f1f5f9;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .mb-panel-head h3 { margin: 0; font-size: 16px; font-weight: 700; color: #0f172a; }
+    .mb-search-inp {
+      padding: 8px 13px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 12.5px;
+      outline: none;
+      width: 240px;
+    }
+    .mb-table-wrap { overflow-x: auto; }
+    .mb-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .mb-table th {
+      text-align: left;
+      padding: 11px 12px;
+      background: #f8fafc;
+      color: #475569;
+      font-weight: 700;
+      border-bottom: 1px solid #e2e8f0;
+    }
+    .mb-table td {
+      padding: 12px;
+      border-bottom: 1px solid #f1f5f9;
+      color: #0f172a;
+      vertical-align: middle;
+    }
+    .mb-slot-pill {
+      background: #dcfce7;
+      color: #059669;
+      font-weight: 800;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-block;
+    }
+    .mb-btn-pass {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-right: 4px;
+    }
+    .mb-btn-extra-pass {
+      background: #fef3c7;
+      color: #b45309;
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mb-btn-exit {
+      background: #07303f;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mb-btn-overtime {
+      background: #dc2626;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 7px 13px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .mb-empty-row { text-align: center; padding: 28px 14px !important; color: #64748b !important; }
+    @media (max-width: 900px) { .mb-stats-row { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <main>
+    <!-- DARK TEAL BANNER -->
+    <section class="mb-banner">
+      <div>
+        <h2>My Bookings & <span>Digital Passes</span></h2>
+        <p>Download your Parking Pass with Entry/Checkout timings, settle extra overtime hours, and download Extra Pass.</p>
+      </div>
+      <a href="find-parking.html" class="mb-btn-green">+ Book New Slot →</a>
+    </section>
+
+    <!-- 3 BOOKING METRIC CARDS -->
+    <section class="mb-stats-row">
+      <div class="mb-stat-card">
+        <div class="mb-stat-ico" style="background:#dcfce7;">🅿️</div>
+        <div>
+          <strong id="mbActiveCount">0</strong>
+          <span>Active Parked Vehicles</span>
+        </div>
+      </div>
+
+      <div class="mb-stat-card">
+        <div class="mb-stat-ico" style="background:#dbeafe;">🎫</div>
+        <div>
+          <strong id="mbCompletedCount">0</strong>
+          <span>Completed & Passes Issued</span>
+        </div>
+      </div>
+
+      <div class="mb-stat-card">
+        <div class="mb-stat-ico" style="background:#fef3c7;">💰</div>
+        <div>
+          <strong id="mbTotalPaid">₹0.00</strong>
+          <span>Total Parking & Extra Paid</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTIVE BOOKINGS TABLE (LIVE COUNTDOWN + DIGITAL PASS + OVERTIME EXIT) -->
+    <section class="mb-panel">
+      <div class="mb-panel-head">
+        <h3>⏳ Active Parking Sessions (Download Pass & Live Countdown)</h3>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+          <input type="text" id="mbSearchInput" class="mb-search-inp" placeholder="Search ticket, vehicle, or slot..." />
+          <span style="font-size:12px;font-weight:700;color:#059669;background:#ecfdf5;padding:5px 12px;border-radius:999px;" id="mbActiveBadge">0 Active</span>
+        </div>
+      </div>
+
+      <div class="mb-table-wrap">
+        <table class="mb-table">
+          <thead>
+            <tr>
+              <th>Pass / Ticket</th>
+              <th>Vehicle Details</th>
+              <th>Entry & Checkout Time</th>
+              <th>Slot & Hours</th>
+              <th>Fee Paid</th>
+              <th>Live Countdown / Overtime</th>
+              <th>Pass & Exit</th>
+            </tr>
+          </thead>
+          <tbody id="mbActiveBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- COMPLETED BOOKINGS & EXTRA OVERTIME PASSES TABLE -->
+    <section class="mb-panel">
+      <div class="mb-panel-head">
+        <h3>🎫 Completed Bookings & Extra Overtime Passes</h3>
+        <span style="font-size:12px;color:#64748b;font-weight:600;" id="mbHistoryBadge">0 Past Passes</span>
+      </div>
+
+      <div class="mb-table-wrap">
+        <table class="mb-table">
+          <thead>
+            <tr>
+              <th>Pass ID</th>
+              <th>Vehicle No</th>
+              <th>Entry → Actual Checkout</th>
+              <th>Booked + Extra Hrs</th>
+              <th>Total Paid</th>
+              <th>Download Passes</th>
+            </tr>
+          </thead>
+          <tbody id="mbHistoryBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- OVERTIME PAYMENT MODAL (Must Pay Extra Hours Before Exit & Extra Pass) -->
+  <div id="mbOvertimeModal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,0.68);align-items:center;justify-content:center;z-index:9999;padding:16px;">
+    <div style="background:#fff;width:100%;max-width:400px;border-radius:22px;padding:24px;text-align:center;box-shadow:0 24px 60px rgba(0,0,0,0.28);">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <span style="background:#fee2e2;color:#dc2626;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;">EXTRA OVERTIME DUE</span>
+        <button type="button" id="closeMbModal" style="background:none;border:none;font-size:18px;cursor:pointer;color:#64748b;">✕</button>
+      </div>
+
+      <h3 style="font-size:19px;font-weight:800;color:#0f172a;margin-bottom:6px;">Pay Extra Hours & Get Extra Pass</h3>
+      <p id="mbModalDesc" style="font-size:12.5px;color:#64748b;margin-bottom:14px;"></p>
+
+      <div style="background:#fef2f2;border:1.5px solid #fecaca;border-radius:14px;padding:12px;margin-bottom:16px;">
+        <small style="display:block;font-size:11px;color:#dc2626;font-weight:700;">EXTRA OVERTIME CHARGE</small>
+        <div style="font-size:28px;font-weight:800;color:#b91c1c;" id="mbModalAmount">₹0.00</div>
+      </div>
+
+      <button type="button" id="confirmMbOvertimePayBtn" class="mb-btn-green" style="width:100%;padding:12px;font-size:14px;">
+        💳 Pay Extra Fee, Exit & Generate Extra Pass
+      </button>
+    </div>
+  </div>
+
+    <script src="../js/user-layout.js"></script>
+  <script>
+    window.addEventListener("load", () => {
+      // 1. Always redirect Dashboard link to user-dashboard.html (never index.html) & upgrade sidebar logo
+      document.querySelectorAll('a[href*="index.html"], a[href="dashboard.html"]').forEach((a) => {
+        a.setAttribute("href", "user-dashboard.html");
+      });
+
+      const brandWrap = document.querySelector(".brand-header, .sidebar-brand, .logo-wrap, aside > div > div:first-child");
+      if (brandWrap && !document.getElementById("spInjectedLogo")) {
+        brandWrap.id = "spInjectedLogo";
+        brandWrap.style.background = "transparent";
+        brandWrap.style.boxShadow = "none";
+        brandWrap.innerHTML = `
+          <svg width="205" height="54" viewBox="0 0 285 74" fill="none" xmlns="http://w3.org">
+            <path d="M14 44 C10 22, 32 8, 56 18" stroke="#10b981" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+            <circle cx="36" cy="28" r="15" fill="#0284c7"/>
+            <text x="36" y="34" fill="#ffffff" font-size="18" font-weight="800" font-family="Inter, sans-serif" text-anchor="middle">P</text>
+            <path d="M21 47 L24 40 H48 L51 47 Z" fill="#042628" stroke="#38bdf8" stroke-width="0.9"/>
+            <rect x="17" y="46" width="38" height="9" rx="3.5" fill="#042628" stroke="#10b981" stroke-width="1"/>
+            <circle cx="23" cy="50.5" r="2.2" fill="#10b981"/>
+            <circle cx="49" cy="50.5" r="2.2" fill="#10b981"/>
+            <rect x="29" y="49" width="14" height="3" rx="1" fill="#38bdf8"/>
+            <rect x="59" y="32" width="11" height="22" rx="2.5" fill="#042628" stroke="#10b981" stroke-width="1.1"/>
+            <path d="M64.5 36 L62 43 H66 L63.5 49" stroke="#10b981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M70 38 C76 38, 76 50, 70 50" stroke="#10b981" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <path d="M12 61 Q 44 54 76 61" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <text x="86" y="47" font-size="31" font-weight="800" font-family="Inter, sans-serif" letter-spacing="-0.5">
+              <tspan fill="#ffffff">Slot</tspan><tspan fill="#10b981">Point</tspan>
+            </text>
+            <path d="M88 55 Q 168 50 250 55" stroke="#10b981" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+          </svg>
+        `;
+      }
+
+      const currentUser = JSON.parse(
+        localStorage.getItem("slotpoint_current_user") ||
+        localStorage.getItem("parkvex_currentUser") ||
+        '{"name":"Pandav Jemin","email":"user@slotpoint.com"}'
+      );
+
+      const userKey = (currentUser.email || currentUser.name || "").trim().toLowerCase();
+      const userNameLower = (currentUser.name || "Pandav Jemin").trim().toLowerCase();
+      const RATES = JSON.parse(localStorage.getItem("parkvex_rates")) || { two: 20, four: 50, ev: 80 };
+      const LABELS = { two: "Two-Wheeler", four: "Four-Wheeler", ev: "EV Charging" };
+      let pendingExitTicket = null;
+
+      function belongsToUser(item) {
+        const uk = (item.userKey || item.userEmail || "").trim().toLowerCase();
+        const on = (item.ownerName || item.owner || "").trim().toLowerCase();
+        if (!uk && !on) return true;
+        return uk === userKey || on.includes(userNameLower) || userNameLower.includes(on);
+      }
+
+      function normalizeTicket(v) {
+        const hrs = Math.max(1, Number(v.hours || v.duration) || 1);
+        const startMs = Number(v.parkedAt || v.startTime) || Date.now();
+        const typeRaw = (v.type || v.category || "four").toLowerCase();
+        const type = typeRaw.includes("ev") ? "ev" : typeRaw.includes("two") ? "two" : "four";
+        return {
+          ...v,
+          ticketId: v.ticketId || v.bookingId || String(v.id || "PVX00000"),
+          vehicleNumber: v.vehicleNumber || v.vehicleNo || "GJ01AB1234",
+          slotCode: (v.slotCode || v.slot || "F1").toUpperCase(),
+          type,
+          hours: hrs,
+          parkedAt: startMs,
+          fee: Number(v.fee || v.amount || (RATES[type] || 50) * hrs),
+          status: v.status || "Active"
+        };
+      }
+
+      // Unified Sync: Reads both parkvex_vehicles & parkvex_history so dashboard exits & bookings match 100%
+      function getUnifiedBookings() {
+        const rawVehicles = (JSON.parse(localStorage.getItem("parkvex_vehicles")) || []).map(normalizeTicket);
+        const rawHistory = (JSON.parse(localStorage.getItem("parkvex_history")) || []).map(normalizeTicket);
+
+        const myVehicles = rawVehicles.filter(belongsToUser);
+        const activeList = myVehicles.filter((v) =>
+          ["active", "booked", "reserved"].includes((v.status || "Active").toLowerCase())
+        );
+
+        const completedFromVehicles = myVehicles.filter((v) =>
+          ["completed", "exited"].includes((v.status || "").toLowerCase())
+        );
+        const historyFiltered = rawHistory.filter(belongsToUser);
+
+        // Merge completed items without duplicates
+        const seenIds = new Set();
+        const completedList = [];
+        [...completedFromVehicles, ...historyFiltered].forEach((item) => {
+          if (!seenIds.has(item.ticketId)) {
+            seenIds.add(item.ticketId);
+            completedList.push({
+              ...item,
+              status: "Completed",
+              exitedAt: item.exitedAt || new Date().toLocaleString()
+            });
+          }
+        });
+
+        return { activeList, completedList };
+      }
+
+      function formatDateTime(ts) {
+        return new Date(ts).toLocaleString([], {
+          day: "2-digit",
+          month: "short",
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+      }
+
+      function getOvertimeInfo(v) {
+        const bookedHours = Math.max(1, Number(v.hours) || 1);
+        const parkedAt = Number(v.parkedAt) || Date.now();
+        const scheduledCheckoutAt = parkedAt + bookedHours * 3600 * 1000;
+        const elapsedMs = Math.max(0, Date.now() - parkedAt);
+        const bookedMs = bookedHours * 3600 * 1000;
+        const rate = RATES[v.type] || 50;
+
+        if (elapsedMs <= bookedMs) {
+          const rem = bookedMs - elapsedMs;
+          const hrs = Math.floor(rem / 3600000);
+          const mins = Math.floor((rem % 3600000) / 60000);
+          const secs = Math.floor((rem % 60000) / 1000);
+          const pad = (n) => String(n).padStart(2, "0");
+          return {
+            isOvertime: false,
+            extraHours: 0,
+            extraFee: 0,
+            entryStr: formatDateTime(parkedAt),
+            checkoutStr: formatDateTime(scheduledCheckoutAt),
+            text: `⏳ ${pad(hrs)}:${pad(mins)}:${pad(secs)} left`,
+          };
+        } else {
+          const overMs = elapsedMs - bookedMs;
+          const extraHours = Math.ceil(overMs / 3600000);
+          const extraFee = extraHours * rate;
+          return {
+            isOvertime: true,
+            extraHours,
+            extraFee,
+            entryStr: formatDateTime(parkedAt),
+            checkoutStr: formatDateTime(scheduledCheckoutAt),
+            text: `⚠️ +${extraHours} hr Overtime (+₹${extraFee} Due)`,
+          };
+        }
+      }
+
+      function renderBookingsPage() {
+        const searchTerm = (document.getElementById("mbSearchInput")?.value || "").trim().toLowerCase();
+        const { activeList, completedList } = getUnifiedBookings();
+
+        const totalPaid = [...activeList, ...completedList].reduce((s, v) => s + Number(v.fee || 0), 0);
+
+        document.getElementById("mbActiveCount").textContent = activeList.length;
+        document.getElementById("mbCompletedCount").textContent = completedList.length;
+        document.getElementById("mbTotalPaid").textContent = `₹${totalPaid.toFixed(2)}`;
+        document.getElementById("mbActiveBadge").textContent = `${activeList.length} Active`;
+        document.getElementById("mbHistoryBadge").textContent = `${completedList.length} Past Passes`;
+
+        const filteredActive = activeList.filter(
+          (v) =>
+            !searchTerm ||
+            v.ticketId.toLowerCase().includes(searchTerm) ||
+            v.vehicleNumber.toLowerCase().includes(searchTerm) ||
+            v.slotCode.toLowerCase().includes(searchTerm)
+        );
+
+        const activeBody = document.getElementById("mbActiveBody");
+        if (filteredActive.length === 0) {
+          activeBody.innerHTML = `<tr><td colspan="7" class="mb-empty-row">No active parked vehicles right now. Click "+ Book New Slot" above!</td></tr>`;
+        } else {
+          activeBody.innerHTML = filteredActive
+            .map((v) => {
+              const ot = getOvertimeInfo(v);
+              const isRes = (v.status || "").toLowerCase() === "reserved";
+              const timerHtml = ot.isOvertime
+                ? `<span style="color:#dc2626;font-weight:700;">${ot.text}</span>`
+                : `<span style="color:#059669;font-weight:700;">${ot.text}</span>`;
+
+              const exitBtn = ot.isOvertime
+                ? `<button type="button" class="mb-btn-overtime" data-exit-id="${v.ticketId}">💳 Pay ₹${ot.extraFee} & Exit</button>`
+                : `<button type="button" class="mb-btn-exit" data-exit-id="${v.ticketId}">Exit / Free</button>`;
+
+              return `
+                <tr>
+                  <td><strong>#${v.ticketId}</strong>${isRes ? `<br/><small style="color:#d97706;font-weight:700;">● Reserved</small>` : ""}</td>
+                  <td><strong>${v.vehicleNumber}</strong><br/><small style="color:#64748b;">${LABELS[v.type] || v.type}</small></td>
+                  <td>
+                    <small style="color:#059669;font-weight:700;">In: ${ot.entryStr}</small><br/>
+                    <small style="color:#475569;font-weight:600;">Out: ${ot.checkoutStr}</small>
+                  </td>
+                  <td>
+                    <span class="mb-slot-pill">${v.slotCode}</span> (${v.hours || 1} hr)
+                  </td>
+                  <td><strong>₹${Number(v.fee).toFixed(2)}</strong>${ot.isOvertime ? `<br/><small style="color:#dc2626;font-weight:700;">+₹${ot.extraFee} extra</small>` : ""}</td>
+                  <td>${timerHtml}</td>
+                  <td>
+                    <button type="button" class="mb-btn-pass" data-pass-id="${v.ticketId}" data-pass-mode="regular">🎫 Pass</button>
+                    ${exitBtn}
+                  </td>
+                </tr>
+              `;
+            })
+            .join("");
+        }
+
+        const filteredHistory = completedList.filter(
+          (h) =>
+            !searchTerm ||
+            h.ticketId.toLowerCase().includes(searchTerm) ||
+            h.vehicleNumber.toLowerCase().includes(searchTerm) ||
+            h.slotCode.toLowerCase().includes(searchTerm)
+        );
+
+        const histBody = document.getElementById("mbHistoryBody");
+        if (filteredHistory.length === 0) {
+          histBody.innerHTML = `<tr><td colspan="6" class="mb-empty-row">No completed parking history yet. Exited vehicles & Extra Passes will appear here.</td></tr>`;
+        } else {
+          histBody.innerHTML = filteredHistory
+            .map((h) => {
+              const bookedHrs = Math.max(1, Number(h.hours) || 1);
+              const extraHrs = Number(h.extraHours) || 0;
+              const entryStr = h.parkedAt ? formatDateTime(Number(h.parkedAt)) : h.time || "—";
+              const exitStr = h.exitedAt || "Completed";
+
+              return `
+                <tr>
+                  <td><strong>#${h.ticketId}</strong></td>
+                  <td><strong>${h.vehicleNumber}</strong><br/><small style="color:#64748b;">Slot ${h.slotCode} • ${LABELS[h.type] || h.type}</small></td>
+                  <td><small>In: ${entryStr}</small><br/><small>Out: ${exitStr}</small></td>
+                  <td>
+                    <strong>${bookedHrs} hr</strong> booked
+                    ${extraHrs > 0 ? `<br/><span style="color:#dc2626;font-size:11.5px;font-weight:700;">+ ${extraHrs} hr Extra Overtime</span>` : ""}
+                  </td>
+                  <td>
+                    <strong>₹${Number(h.fee).toFixed(2)}</strong>
+                    ${extraHrs > 0 ? `<br/><small style="color:#b45309;">(Incl. ₹${Number(h.extraFeePaid || 0).toFixed(2)} fine)</small>` : ""}
+                  </td>
+                  <td>
+                    <button type="button" class="mb-btn-pass" data-pass-id="${h.ticketId}" data-pass-mode="regular">🎫 Parking Pass</button>
+                    ${
+                      extraHrs > 0
+                        ? `<button type="button" class="mb-btn-extra-pass" data-pass-id="${h.ticketId}" data-pass-mode="extra">⚠️ Extra Overtime Pass</button>`
+                        : ""
+                    }
+                  </td>
+                </tr>
+              `;
+            })
+            .join("");
+        }
+      }
+
+      // Open Printable / PDF Downloadable Official Pass (Regular or Extra Overtime Pass)
+            function openPrintablePass(ticketId, mode) {
+        const { activeList, completedList } = getUnifiedBookings();
+        const item = [...activeList, ...completedList].find((v) => v.ticketId === ticketId);
+        if (!item) return;
+
+        const bookedHrs = Math.max(1, Number(item.hours) || 1);
+        const parkedAt = Number(item.parkedAt) || Date.now();
+        const scheduledOut = parkedAt + bookedHrs * 3600 * 1000;
+        const rate = RATES[item.type] || 50;
+
+        // Calculate live overtime if still active & past scheduledOut, otherwise use saved overtime
+        const isCompleted = (item.status || "").toLowerCase() === "completed";
+        const liveOverMs = !isCompleted ? Math.max(0, Date.now() - scheduledOut) : 0;
+        const liveExtraHrs = liveOverMs > 0 ? Math.ceil(liveOverMs / 3600000) : 0;
+
+        const extraHrs = isCompleted ? (Number(item.extraHours) || 0) : liveExtraHrs;
+        const extraFee = isCompleted
+          ? (Number(item.extraFeePaid || item.finePaid) || 0)
+          : (extraHrs * rate);
+
+        const initialFee = Number(
+          item.initialFee != null
+            ? item.initialFee
+            : (isCompleted ? Math.max(0, Number(item.fee || 0) - extraFee) : Number(item.fee || bookedHrs * rate))
+        );
+        const grandTotal = initialFee + extraFee;
+
+        const isExtra = mode === "extra" && extraHrs > 0;
+        const passTitle = isExtra ? "EXTRA OVERTIME RECEIPT PASS" : "OFFICIAL SMART PARKING PASS";
+        const badgeText = isExtra
+          ? "OVERTIME SETTLED"
+          : (isCompleted ? "COMPLETED & VERIFIED" : (extraHrs > 0 ? "OVERTIME ACTIVE" : "ACTIVE GATE PASS"));
+        const accentColor = (isExtra || extraHrs > 0) ? "#b45309" : "#059669";
+        const bgTint = (isExtra || extraHrs > 0) ? "#fef3c7" : "#ecfdf5";
+        const borderTint = (isExtra || extraHrs > 0) ? "#f59e0b" : "#10b981";
+
+        const win = window.open("", "_blank", "width=540,height=780");
+        win.document.write(`
+          <!DOCTYPE html>
+          <html>
+          <head>
+            <meta charset="UTF-8" />
+            <title>${passTitle} — #${item.ticketId}</title>
+            <style>
+              * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+              body { background: #e2e8f0; padding: 24px 12px; display: flex; justify-content: center; }
+              .pass-card {
+                background: #ffffff; width: 100%; max-width: 450px; border-radius: 20px;
+                border: 2px solid #06373a; overflow: hidden; box-shadow: 0 18px 40px rgba(6,55,58,0.18);
+              }
+              .pass-header {
+                background: linear-gradient(135deg, #053336 0%, #094c50 100%);
+                padding: 18px 20px 16px; text-align: center; color: #fff; border-bottom: 3px solid #10b981;
+              }
+              .pass-sub-badge {
+                display: inline-block; margin-top: 8px; background: rgba(16,185,129,0.2);
+                border: 1px solid #34d399; color: #a7f3d0; font-size: 10.5px; font-weight: 800;
+                letter-spacing: 1px; padding: 3px 12px; border-radius: 999px;
+              }
+              .pass-body { padding: 18px 22px; }
+              .top-meta {
+                display: flex; justify-content: space-between; align-items: center;
+                background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px 14px; margin-bottom: 14px;
+              }
+              .slot-tag {
+                background: #06373a; color: #34d399; font-size: 16px; font-weight: 800;
+                padding: 6px 14px; border-radius: 10px; letter-spacing: 0.5px;
+              }
+              .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 14px; margin-bottom: 14px; }
+              .info-cell label { display: block; font-size: 10px; font-weight: 700; color: #64748b; text-transform: uppercase; letter-spacing: 0.4px; }
+              .info-cell span { display: block; font-size: 13.5px; font-weight: 700; color: #0f172a; margin-top: 2px; }
+              .time-box {
+                background: #f8fafc; border-left: 3.5px solid #0284c7; border-radius: 8px;
+                padding: 10px 12px; margin-bottom: 14px; font-size: 12.5px; color: #1e293b; line-height: 1.75;
+              }
+              .time-row { display: flex; justify-content: space-between; gap: 8px; }
+              .fee-box {
+                border: 1px dashed #cbd5e1; border-radius: 12px; padding: 11px 14px;
+                margin-bottom: 14px; font-size: 12.5px; background: #ffffff;
+              }
+              .fee-row { display: flex; justify-content: space-between; margin: 5px 0; }
+              .fee-total-line {
+                display: flex; justify-content: space-between; margin-top: 8px; padding-top: 8px;
+                border-top: 1px solid #e2e8f0; font-size: 13.5px; font-weight: 800; color: #0f172a;
+              }
+              .total-banner {
+                background: ${bgTint}; border: 1.5px solid ${borderTint}; color: ${accentColor};
+                padding: 12px; border-radius: 12px; text-align: center; font-size: 17px; font-weight: 800; margin-bottom: 14px;
+              }
+              .tear-line { border-top: 2px dashed #cbd5e1; margin: 12px -22px; position: relative; }
+              .barcode-wrap { text-align: center; padding-top: 4px; }
+              .barcode-bars {
+                height: 34px; width: 78%; margin: 0 auto 5px;
+                background: repeating-linear-gradient(90deg, #0f172a 0px, #0f172a 2px, transparent 2px, transparent 5px, #0f172a 5px, #0f172a 8px, transparent 8px, transparent 10px);
+              }
+              @media print {
+                body { background: #fff; padding: 0; }
+                .pass-card { box-shadow: none; }
+              }
+            </style>
+          </head>
+          <body>
+            <div class="pass-card">
+              <div class="pass-header">
+                <svg width="190" height="48" viewBox="0 0 285 74" fill="none" xmlns="http://w3.org">
+                  <path d="M14 44 C10 22, 32 8, 56 18" stroke="#10b981" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+                  <circle cx="36" cy="28" r="15" fill="#0284c7"/>
+                  <text x="36" y="34" fill="#ffffff" font-size="18" font-weight="800" font-family="Arial, sans-serif" text-anchor="middle">P</text>
+                  <path d="M21 47 L24 40 H48 L51 47 Z" fill="#042628" stroke="#38bdf8" stroke-width="0.9"/>
+                  <rect x="17" y="46" width="38" height="9" rx="3.5" fill="#042628" stroke="#10b981" stroke-width="1"/>
+                  <circle cx="23" cy="50.5" r="2.2" fill="#10b981"/>
+                  <circle cx="49" cy="50.5" r="2.2" fill="#10b981"/>
+                  <rect x="59" y="32" width="11" height="22" rx="2.5" fill="#042628" stroke="#10b981" stroke-width="1.1"/>
+                  <path d="M64.5 36 L62 43 H66 L63.5 49" stroke="#10b981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M12 61 Q 44 54 76 61" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" fill="none"/>
+                  <text x="86" y="47" font-size="31" font-weight="800" font-family="Arial, sans-serif">
+                    <tspan fill="#ffffff">Slot</tspan><tspan fill="#10b981">Point</tspan>
+                  </text>
+                  <path d="M88 55 Q 168 50 250 55" stroke="#10b981" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+                </svg>
+                <div style="font-size:13px; font-weight:800; letter-spacing:0.8px; margin-top:4px;">${passTitle}</div>
+                <div class="pass-sub-badge">${badgeText}</div>
+              </div>
+
+              <div class="pass-body">
+                <div class="top-meta">
+                  <div>
+                    <div style="font-size:10px; color:#64748b; font-weight:700;">TICKET / PASS ID</div>
+                    <div style="font-size:16px; font-weight:800; color:#0f172a;">#${item.ticketId}${isExtra ? "-EXT" : ""}</div>
+                  </div>
+                  <div class="slot-tag">SLOT ${item.slotCode}</div>
+                </div>
+
+                <div class="info-grid">
+                  <div class="info-cell">
+                    <label>Customer Name</label>
+                    <span>${item.ownerName || currentUser.name}</span>
+                  </div>
+                  <div class="info-cell">
+                    <label>Vehicle Number</label>
+                    <span>${item.vehicleNumber}</span>
+                  </div>
+                  <div class="info-cell">
+                    <label>Vehicle Category</label>
+                    <span>${LABELS[item.type] || item.type}</span>
+                  </div>
+                  <div class="info-cell">
+                    <label>Location Hub</label>
+                    <span>SlotPoint Smart Plaza</span>
+                  </div>
+                </div>
+
+                <!-- Clean Timing Box Without Dots -->
+                <div class="time-box">
+                  <div class="time-row"><strong>Entry Time:</strong> <span>${new Date(parkedAt).toLocaleString()}</span></div>
+                  <div class="time-row"><strong>Scheduled Out:</strong> <span>${new Date(scheduledOut).toLocaleString()}</span></div>
+                  ${
+                    extraHrs > 0
+                      ? `<div class="time-row" style="color:#dc2626;"><strong>Overtime Duration:</strong> <span>+${extraHrs} Hour(s) Late</span></div>`
+                      : `<div class="time-row" style="color:#059669;"><strong>Overtime Status:</strong> <span>On Time (No Overtime)</span></div>`
+                  }
+                  ${item.exitedAt ? `<div class="time-row"><strong>Actual Checkout:</strong> <span>${item.exitedAt}</span></div>` : ""}
+                </div>
+
+                <!-- Clean Fee & Overtime Breakdown -->
+                <!-- Clean Fee & Overtime Breakdown -->
+                <div class="fee-box">
+                  <div class="fee-row">
+                    <span>Base Parking Fee (${bookedHrs} Hr)</span>
+                    <strong>₹${initialFee.toFixed(2)}</strong>
+                  </div>
+                  <div class="fee-row" style="color:${extraHrs > 0 ? "#dc2626" : "#059669"};">
+                    <span>Overtime Charge (${extraHrs > 0 ? `+${extraHrs} Hr` : "0 Hr"})</span>
+                    <strong>₹${extraFee.toFixed(2)}</strong>
+                  </div>
+                  <div class="fee-total-line">
+                    <span>Grand Total (${bookedHrs + extraHrs} Hr Total)</span>
+                    <span>₹${grandTotal.toFixed(2)}</span>
+                  </div>
+                </div>
+
+                <div class="total-banner">
+                  ${
+                    isExtra
+                      ? `OVERTIME PAID: ₹${extraFee.toFixed(2)} | TOTAL: ₹${grandTotal.toFixed(2)}`
+                      : (!isCompleted && extraHrs > 0
+                          ? `TOTAL PAYABLE: ₹${grandTotal.toFixed(2)} (Incl. ₹${extraFee.toFixed(2)} Overtime)`
+                          : `TOTAL FEE PAID: ₹${grandTotal.toFixed(2)}`)
+                  }
+                </div>
+
+                <div class="tear-line"></div>
+
+                <div class="barcode-wrap">
+                  <div class="barcode-bars"></div>
+                  <div style="font-size:10.5px; color:#64748b; font-weight:600;">
+                    Scan at SlotPoint Automated Gate • Valid Digital Receipt
+                  </div>
+                </div>
+              </div>
+            </div>
+            <script>window.onload = function () { window.print(); };<\/script>
+          </body>
+          </html>
+        `);
+        win.document.close();
+      }
+
+
+      // Sync Exit across parkvex_vehicles (marks Completed so find-parking frees slot) AND parkvex_history
+      function completeExitAndArchive(ticketId, extraHours = 0, extraPaid = 0) {
+        const allVehicles = (JSON.parse(localStorage.getItem("parkvex_vehicles")) || []).map(normalizeTicket);
+        const target = allVehicles.find((v) => v.ticketId === ticketId);
+        if (!target) return;
+
+        const initialFee = Number(target.fee || 0);
+        const finalFee = initialFee + Number(extraPaid || 0);
+        const exitTimeStr = new Date().toLocaleString();
+
+        const updatedVehicles = allVehicles.map((v) =>
+          v.ticketId === ticketId
+            ? {
+                ...v,
+                status: "Completed",
+                initialFee,
+                extraHours: Number(extraHours || 0),
+                extraFeePaid: Number(extraPaid || 0),
+                finePaid: Number(extraPaid || 0),
+                fee: finalFee,
+                exitedAt: exitTimeStr
+              }
+            : v
+        );
+        localStorage.setItem("parkvex_vehicles", JSON.stringify(updatedVehicles));
+
+        const history = JSON.parse(localStorage.getItem("parkvex_history")) || [];
+        history.unshift({
+          ...target,
+          status: "Completed",
+          initialFee,
+          extraHours: Number(extraHours || 0),
+          extraFeePaid: Number(extraPaid || 0),
+          fee: finalFee,
+          exitedAt: exitTimeStr
+        });
+        localStorage.setItem("parkvex_history", JSON.stringify(history));
+
+        if (extraPaid > 0) {
+          const violations = JSON.parse(localStorage.getItem("parkvex_violations")) || [];
+          violations.unshift({
+            id: "VL" + Math.floor(1000 + Math.random() * 9000),
+            vehicleNumber: target.vehicleNumber,
+            slotCode: target.slotCode,
+            reason: `Overtime Checkout (+${extraHours} hr extra)`,
+            fine: extraPaid,
+            resolved: true
+          });
+          localStorage.setItem("parkvex_violations", JSON.stringify(violations));
+        }
+
+        renderBookingsPage();
+
+        if (extraPaid > 0) {
+          openPrintablePass(ticketId, "extra");
+        }
+      }
+
+      document.addEventListener("input", (e) => {
+        if (e.target && e.target.id === "mbSearchInput") renderBookingsPage();
+      });
+
+      document.addEventListener("click", (e) => {
+        const passBtn = e.target.closest("[data-pass-id]");
+        if (passBtn) {
+          openPrintablePass(passBtn.getAttribute("data-pass-id"), passBtn.getAttribute("data-pass-mode"));
+          return;
+        }
+
+        const ffBtn = e.target.closest("[data-ff-id]");
+        if (ffBtn) {
+          const ticketId = ffBtn.getAttribute("data-ff-id");
+          const list = (JSON.parse(localStorage.getItem("parkvex_vehicles")) || []).map(normalizeTicket);
+          const idx = list.findIndex((v) => v.ticketId === ticketId);
+          if (idx !== -1) {
+            list[idx].parkedAt = (Number(list[idx].parkedAt) || Date.now()) - 3600 * 1000;
+            list[idx].startTime = list[idx].parkedAt;
+            list[idx].endTime = list[idx].parkedAt + list[idx].hours * 3600 * 1000;
+            localStorage.setItem("parkvex_vehicles", JSON.stringify(list));
+            renderBookingsPage();
+          }
+          return;
+        }
+
+        const exitBtn = e.target.closest("[data-exit-id]");
+        if (exitBtn) {
+          const ticketId = exitBtn.getAttribute("data-exit-id");
+          const { activeList } = getUnifiedBookings();
+          const target = activeList.find((v) => v.ticketId === ticketId);
+          if (!target) return;
+
+          const ot = getOvertimeInfo(target);
+          if (ot.isOvertime && ot.extraFee > 0) {
+            pendingExitTicket = { ticketId, extraHours: ot.extraHours, extraFee: ot.extraFee };
+            document.getElementById("mbModalDesc").textContent = `${target.vehicleNumber} (Slot ${target.slotCode}) was booked for ${target.hours} hr and stayed +${ot.extraHours} hr extra.`;
+            document.getElementById("mbModalAmount").textContent = `₹${ot.extraFee.toFixed(2)}`;
+            document.getElementById("mbOvertimeModal").style.display = "flex";
+            return;
+          }
+
+          completeExitAndArchive(ticketId, 0, 0);
+          return;
+        }
+
+        if (e.target.id === "confirmMbOvertimePayBtn" && pendingExitTicket) {
+          const { ticketId, extraHours, extraFee } = pendingExitTicket;
+          pendingExitTicket = null;
+          document.getElementById("mbOvertimeModal").style.display = "none";
+          completeExitAndArchive(ticketId, extraHours, extraFee);
+          return;
+        }
+
+        if (e.target.id === "closeMbModal") {
+          pendingExitTicket = null;
+          document.getElementById("mbOvertimeModal").style.display = "none";
+        }
+      });
+
+      setInterval(() => {
+        if (getUnifiedBookings().activeList.length > 0) {
+          renderBookingsPage();
+        }
+      }, 1000);
+
+      window.addEventListener("storage", renderBookingsPage);
+      renderBookingsPage();
+    });
+  </script>
+  <script src="../js/api-sync.js"></script>
+</body>
+</html>
+

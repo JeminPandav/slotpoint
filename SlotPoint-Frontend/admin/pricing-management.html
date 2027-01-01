@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PARKVEX — Admin Pricing Management</title>
+  <style>
+    .pr-rates-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 20px;
+    }
+    .pr-rate-card {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .pr-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .pr-card-top h4 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: #07303f;
+    }
+    .pr-live-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #dcfce7;
+      color: #059669;
+    }
+    .pr-price-big {
+      font-size: 28px;
+      font-weight: 800;
+      color: #10b981;
+      margin: 6px 0;
+    }
+    .pr-price-big span {
+      font-size: 13px;
+      font-weight: 600;
+      color: #64748b;
+    }
+    .pr-edit-row {
+      display: flex;
+      gap: 8px;
+    }
+    .pr-edit-row input {
+      flex: 1;
+      padding: 9px 12px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 13.5px;
+      font-weight: 700;
+      outline: none;
+    }
+    .pr-edit-row input:focus {
+      border-color: #10b981;
+    }
+    .pr-add-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr 1.4fr auto;
+      gap: 10px;
+      align-items: center;
+    }
+    .pr-add-grid input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 13px;
+      outline: none;
+    }
+    .pr-add-grid input:focus {
+      border-color: #10b981;
+    }
+    @media (max-width: 1024px) {
+      .pr-rates-grid, .pr-add-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <!-- DARK TEAL HERO BANNER -->
+    <section class="ad-hero">
+      <div>
+        <h2>Admin <span>Pricing & Tariff Management</span></h2>
+        <p>Configure live hourly parking rates (₹/hr) for Two-Wheeler, Four-Wheeler, EV Charging, and special passes.</p>
+      </div>
+      <button type="button" id="prResetDefaultBtn" class="ad-btn-green">🔄 Reset Default Rates (₹20 / ₹50 / ₹80)</button>
+    </section>
+
+    <!-- 3 CORE HOURLY RATE CARDS (LIVE SYNCED) -->
+    <section class="pr-rates-grid">
+      <!-- Two-Wheeler Rate -->
+      <div class="pr-rate-card">
+        <div>
+          <div class="pr-card-top">
+            <h4>🛵 Two-Wheeler Parking</h4>
+            <span class="pr-live-pill">● Active Rate</span>
+          </div>
+          <div class="pr-price-big" id="prTwoDisplay">₹20 <span>/ hour</span></div>
+          <p style="font-size:12px;color:#64748b;margin:0;">Applies to Slots T1 – T1000 • Overtime charged at same hourly rate.</p>
+        </div>
+
+        <div class="pr-edit-row">
+          <input type="number" id="prTwoInput" min="5" max="1000" value="20" />
+          <button type="button" class="ad-btn-green" data-save-rate="two">Update ₹</button>
+        </div>
+      </div>
+
+      <!-- Four-Wheeler Rate -->
+      <div class="pr-rate-card">
+        <div>
+          <div class="pr-card-top">
+            <h4>🚗 Four-Wheeler Parking</h4>
+            <span class="pr-live-pill">● Active Rate</span>
+          </div>
+          <div class="pr-price-big" id="prFourDisplay">₹50 <span>/ hour</span></div>
+          <p style="font-size:12px;color:#64748b;margin:0;">Applies to Slots F1 – F1000 • Overtime charged at same hourly rate.</p>
+        </div>
+
+        <div class="pr-edit-row">
+          <input type="number" id="prFourInput" min="10" max="2000" value="50" />
+          <button type="button" class="ad-btn-green" data-save-rate="four">Update ₹</button>
+        </div>
+      </div>
+
+      <!-- EV Charging Rate -->
+      <div class="pr-rate-card">
+        <div>
+          <div class="pr-card-top">
+            <h4>⚡ EV Charging Bays</h4>
+            <span class="pr-live-pill">● Active Rate</span>
+          </div>
+          <div class="pr-price-big" id="prEvDisplay">₹80 <span>/ hour</span></div>
+          <p style="font-size:12px;color:#64748b;margin:0;">Applies to Bays E1 – E1000 • Includes DC/AC fast charging + bay fee.</p>
+        </div>
+
+        <div class="pr-edit-row">
+          <input type="number" id="prEvInput" min="20" max="3000" value="80" />
+          <button type="button" class="ad-btn-green" data-save-rate="ev">Update ₹</button>
+        </div>
+      </div>
+    </section>
+
+    <div id="prRateStatusMsg" style="margin-top:12px;font-size:13px;font-weight:700;color:#059669;"></div>
+
+    <!-- ADD CUSTOM PRICING RULE / PASS -->
+    <section class="ad-panel" style="margin-top:20px;">
+      <div class="ad-panel-head">
+        <h3>➕ Add Custom Pricing Rule / Pass</h3>
+      </div>
+
+      <form id="prCustomForm">
+        <div class="pr-add-grid">
+          <input type="text" id="prRuleName" placeholder="Rule / Pass Name (e.g. Monthly EV Pass)" required />
+          <input type="number" id="prRulePrice" placeholder="Price ₹ (e.g. 999)" min="1" required />
+          <input type="text" id="prRuleDesc" placeholder="Details (e.g. Unlimited charging + priority slot)" required />
+          <button type="submit" class="ad-btn-green">+ Add Rule</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ACTIVE CUSTOM PRICING RULES TABLE -->
+    <section class="ad-panel" style="margin-top:20px;">
+      <div class="ad-panel-head">
+        <h3>📋 Active Special Pricing Rules & Passes</h3>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table class="ad-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Rule / Pass Name</th>
+              <th>Tariff Amount</th>
+              <th>Included Benefits</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="prRulesBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/admin-layout.js"></script>
+  <script>
+    window.addEventListener("load", () => {
+      const RATE_KEY = "parkvex_rates";
+      const RULES_KEY = "parkvex_pricing_rules";
+
+      const DEFAULT_RULES = [
+        { id: "PR1", name: "Daily Commuter Pass", price: 299, desc: "24-hour multi-entry parking across Zone A & B" },
+        { id: "PR2", name: "EV Fleet Pro Plan", price: 1499, desc: "Priority 120kW DC fast charging + zero overtime penalty" }
+      ];
+
+      function getRates() {
+        return JSON.parse(localStorage.getItem(RATE_KEY)) || { two: 20, four: 50, ev: 80 };
+      }
+
+      function saveRates(obj) {
+        localStorage.setItem(RATE_KEY, JSON.stringify(obj));
+      }
+
+      function getRules() {
+        const stored = JSON.parse(localStorage.getItem(RULES_KEY));
+        if (!stored) {
+          localStorage.setItem(RULES_KEY, JSON.stringify(DEFAULT_RULES));
+          return DEFAULT_RULES;
+        }
+        return stored;
+      }
+
+      function saveRules(list) {
+        localStorage.setItem(RULES_KEY, JSON.stringify(list));
+      }
+
+      function renderPricing() {
+        const rates = getRates();
+        document.getElementById("prTwoDisplay").innerHTML = `₹${rates.two} <span>/ hour</span>`;
+        document.getElementById("prFourDisplay").innerHTML = `₹${rates.four} <span>/ hour</span>`;
+        document.getElementById("prEvDisplay").innerHTML = `₹${rates.ev} <span>/ hour</span>`;
+
+        document.getElementById("prTwoInput").value = rates.two;
+        document.getElementById("prFourInput").value = rates.four;
+        document.getElementById("prEvInput").value = rates.ev;
+
+        const rules = getRules();
+        const tbody = document.getElementById("prRulesBody");
+        if (rules.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#64748b;padding:22px;">No custom pricing rules added yet.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = rules
+          .map(
+            (r, idx) => `
+            <tr>
+              <td>${idx + 1}</td>
+              <td><strong>${r.name}</strong></td>
+              <td><strong style="color:#059669;">₹${Number(r.price).toFixed(2)}</strong></td>
+              <td>${r.desc}</td>
+              <td><span class="pr-live-pill">Active</span></td>
+              <td><button type="button" class="ad-btn-red" data-del-rule="${r.id}">Remove</button></td>
+            </tr>
+          `
+          )
+          .join("");
+      }
+
+      document.addEventListener("click", (e) => {
+        const saveBtn = e.target.closest("[data-save-rate]");
+        if (saveBtn) {
+          const type = saveBtn.getAttribute("data-save-rate");
+          const rates = getRates();
+          const msg = document.getElementById("prRateStatusMsg");
+
+          if (type === "two") rates.two = Math.max(5, Number(document.getElementById("prTwoInput").value) || 20);
+          if (type === "four") rates.four = Math.max(10, Number(document.getElementById("prFourInput").value) || 50);
+          if (type === "ev") rates.ev = Math.max(20, Number(document.getElementById("prEvInput").value) || 80);
+
+          saveRates(rates);
+          msg.textContent = `✓ Updated ${type.toUpperCase()} hourly tariff to ₹${rates[type]}/hr!`;
+          renderPricing();
+          return;
+        }
+
+        if (e.target.id === "prResetDefaultBtn") {
+          saveRates({ two: 20, four: 50, ev: 80 });
+          document.getElementById("prRateStatusMsg").textContent = "✓ Reset to standard PARKVEX rates (₹20 / ₹50 / ₹80)!";
+          renderPricing();
+          return;
+        }
+
+        const delBtn = e.target.closest("[data-del-rule]");
+        if (delBtn) {
+          const id = delBtn.getAttribute("data-del-rule");
+          saveRules(getRules().filter((r) => r.id !== id));
+          renderPricing();
+        }
+      });
+
+      document.addEventListener("submit", (e) => {
+        if (e.target && e.target.id === "prCustomForm") {
+          e.preventDefault();
+          const name = document.getElementById("prRuleName").value.trim();
+          const price = Math.max(1, Number(document.getElementById("prRulePrice").value) || 100);
+          const desc = document.getElementById("prRuleDesc").value.trim();
+
+          const rules = getRules();
+          rules.unshift({ id: "PR" + Math.floor(100 + Math.random() * 900), name, price, desc });
+          saveRules(rules);
+
+          e.target.reset();
+          document.getElementById("prRateStatusMsg").textContent = `✓ Added custom pricing rule "${name}"!`;
+          renderPricing();
+        }
+      });
+
+      window.addEventListener("storage", renderPricing);
+      renderPricing();
+    });
+  </script>
+<script src="../js/api-sync.js"></script></body>
+</html>

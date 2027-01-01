@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PARKVEX — Smart Parking & EV Management</title>
+  <link rel="stylesheet" href="css/dashboard-live.css" />
+  <script src="../js/guest-sidebar.js"></script>
+  <script src="js/brand-slotpoint.js"></script>
+
+
+
+</head>
+<body>
+  <div class="app-layout">
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-logo">P</div>
+        <span class="brand-name">PARKVEX</span>
+      </div>
+
+      <!-- Guest Menu (Shown before Login) -->
+      <nav class="nav-menu" id="guestNav">
+        <a href="index.html" class="nav-item active">
+          <span class="icon">🏠</span> Dashboard
+        </a>
+        <a href="public-pages/login.html" class="nav-item">
+          <span class="icon">➡️</span> Login
+        </a>
+        <a href="public-pages/register.html" class="nav-item">
+          <span class="icon">👤+</span> Register
+        
+
+      </nav>
+
+      <!-- Logged-in User Menu (Hidden until Login) -->
+      <nav class="nav-menu hidden" id="userNav">
+        <a href="index.html" class="nav-item active"><span class="icon">🏠</span> Dashboard</a>
+        <a href="user/find-parking.html" class="nav-item"><span class="icon">🔍</span> Find Parking</a>
+        <a href="user/my-bookings.html" class="nav-item"><span class="icon">📅</span> My Bookings</a>
+        <a href="user/my-vehicles.html" class="nav-item"><span class="icon">🚗</span> My Vehicles</a>
+        <a href="user/ev-charging-stations.html" class="nav-item"><span class="icon">⚡</span> EV Charging</a>
+        <a href="user/notifications.html" class="nav-item"><span class="icon">🔔</span> Notifications</a>
+        <a href="user/user-profile.html" class="nav-item"><span class="icon">👤</span> Profile</a>
+        <a href="user/user-settings.html" class="nav-item"><span class="icon">⚙️</span> Settings</a>
+      </nav>
+
+      </a>
+                  <a href="admin/admin-login.html" class="nav-item">
+            <span class="icon">🛡️</span>
+            <span>Admin Login</span>
+          </a>
+
+      <div class="sidebar-promo">
+        
+        <div class="promo-badge">⚡ EV Smart</div>
+        <h4>Go Green<br>Charge Smart</h4>
+        <a href="user/ev-charging-stations.html" class="btn-green-sm">Explore EV Stations →</a>
+      </div>
+
+      <div class="sidebar-footer">
+        © 2026 PARKVEX. All rights reserved.
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <div class="main-wrapper">
+      <!-- TOP HEADER -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="menu-toggle" id="menuToggle">☰</button>
+          <div class="search-box">
+            <span>🔍</span>
+            <input type="text" id="searchInput" placeholder="Search parking locations or vehicle number..." />
+          </div>
+        </div>
+
+        <div class="topbar-right" id="authHeaderRight">
+          <!-- Default Logged Out Buttons -->
+          <div id="guestButtons" class="auth-btns">
+            <a href="public-pages/login.html" class="btn-outline">Login</a>
+            <a href="public-pages/register.html" class="btn-primary">Register</a>
+          </div>
+          <!-- Logged In Profile (Hidden by default) -->
+          <div id="userProfileChip" class="profile-chip hidden">
+            <div class="avatar" id="userInitials">PJ</div>
+            <span id="userDisplayName">User</span>
+            <button id="logoutBtn" class="btn-logout" title="Logout">Logout</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- DASHBOARD BODY -->
+      <main class="dashboard-content">
+        <!-- ROW 1: HERO BANNER + 4 LIVE METRIC CARDS -->
+        <section class="top-grid">
+          <div class="hero-card">
+            <div class="hero-text">
+              <h1 id="welcomeHeading">Welcome to<br><span>PARKVEX!</span></h1>
+              <p>Find the best parking spots and charge your EV with PARKVEX. Total Capacity: 3,000 Spaces.</p>
+              <div class="hero-actions">
+                <button class="btn-primary" onclick="document.getElementById('vehicleNumber').focus()">+ Park Vehicle Now →</button>
+                <button class="btn-reset" id="resetDataBtn" title="Reset to 0 vehicles">Reset 0</button>
+              </div>
+            </div>
+            <div class="hero-graphic">
+  <!-- SlotPoint Smart Pin Badge -->
+  <div class="sp-smart-badge">
+    <span class="sp-dot"></span>
+    <span class="sp-label">SLOTPOINT</span>
+  </div>
+
+  <!-- Luxury Sports Car Vector SVG -->
+  <div class="luxury-car-wrap">
+    <svg viewBox="0 0 220 90" width="165" height="68" fill="none" xmlns="http://w3.org">
+      <!-- Ground Glow Shadow -->
+      <ellipse cx="110" cy="78" rx="88" ry="7" fill="rgba(16, 185, 129, 0.35)" class="car-shadow"/>
+      <!-- Sleek Car Body -->
+      <path d="M22 56 C24 44, 42 40, 62 38 L88 20 C102 15, 134 15, 152 24 L178 39 C196 42, 206 48, 206 58 C206 64, 198 67, 188 67 L32 67 C24 67, 20 62, 22 56 Z" fill="url(#carGrad)" stroke="#38bdf8" stroke-width="1.5"/>
+      <!-- Tinted Luxury Glass Cabin -->
+      <path d="M70 37 L92 22 C104 18, 130 18, 145 25 L166 37 Z" fill="#0f172a" stroke="#7dd3fc" stroke-width="1"/>
+      <!-- Neon Headlight & Taillight -->
+      <path d="M194 49 L204 51 L200 56 L190 54 Z" fill="#fef08a" class="headlight-beam"/>
+      <rect x="23" y="48" width="9" height="4" rx="2" fill="#f43f5e"/>
+      <!-- Alloy Wheels -->
+      <g class="wheel-spin">
+        <circle cx="62" cy="66" r="14" fill="#090d16" stroke="#94a3b8" stroke-width="2.5"/>
+        <circle cx="62" cy="66" r="6" fill="#38bdf8"/>
+      </g>
+      <g class="wheel-spin">
+        <circle cx="164" cy="66" r="14" fill="#090d16" stroke="#94a3b8" stroke-width="2.5"/>
+        <circle cx="164" cy="66" r="6" fill="#38bdf8"/>
+      </g>
+      <defs>
+        <linearGradient id="carGrad" x1="20" y1="20" x2="205" y2="68" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stop-color="#0f766e"/>
+          <stop offset="50%" stop-color="#0284c7"/>
+          <stop offset="100%" stop-color="#1e293b"/>
+        </linearGradient>
+      </defs>
+    </svg>
+  </div>
+</div>
+
+          </div>
+
+          <div class="metrics-grid">
+            <!-- Card 1: Total Parked Vehicles -->
+            <div class="metric-card">
+              <div class="metric-icon bg-mint">🚗</div>
+              <div class="metric-value" id="metricOccupied">0</div>
+              <div class="metric-label">Occupied Vehicles</div>
+              <div class="metric-sub text-green" id="metricOccupiedSub">0 / 3,000 Occupied</div>
+            </div>
+
+            <!-- Card 2: Available Spaces -->
+            <div class="metric-card">
+              <div class="metric-icon bg-blue">🅿️</div>
+              <div class="metric-value" id="metricAvailable">3,000</div>
+              <div class="metric-label">Available Spaces</div>
+              <div class="metric-sub text-blue" id="metricPercentSub">100.0% Free</div>
+            </div>
+
+            <!-- Card 3: Total Revenue -->
+            <div class="metric-card">
+              <div class="metric-icon bg-amber">💰</div>
+              <div class="metric-value" id="metricRevenue">₹0.00</div>
+              <div class="metric-label">Total Revenue</div>
+              <div class="metric-sub text-amber">Live Collection</div>
+            </div>
+
+            <!-- Card 4: EV Charging Occupied -->
+            <div class="metric-card">
+              <div class="metric-icon bg-purple">⚡</div>
+              <div class="metric-value" id="metricEvCount">0</div>
+              <div class="metric-label">EV Charging Active</div>
+              <div class="metric-sub text-purple" id="metricEvFree">1,000 / 1,000 Free</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ROW 2: PARKING OVERVIEW (DONUT + LINE CHART) & CATEGORY SLOTS -->
+        <section class="middle-grid">
+          <!-- Left: Live Overview & Chart -->
+          <div class="card overview-card">
+            <div class="card-header">
+              <h3>📊 Parking Overview (Live)</h3>
+              <span class="badge-live">● Real-Time Tracking</span>
+            </div>
+
+            <div class="overview-body">
+              <!-- Donut Ring -->
+              <div class="donut-wrapper">
+                <svg class="donut-svg" viewBox="0 0 120 120">
+                  <circle class="donut-bg" cx="60" cy="60" r="48" />
+                  <circle class="donut-fill" id="donutProgress" cx="60" cy="60" r="48"
+                    stroke-dasharray="301.59" stroke-dashoffset="301.59" />
+                </svg>
+                <div class="donut-center">
+                  <strong id="donutPercent">0%</strong>
+                  <span>Occupancy</span>
+                </div>
+              </div>
+
+              <!-- Category Breakdown -->
+              <div class="category-stats">
+                <div class="stat-row">
+                  <span><i class="dot dot-green"></i> Available Total</span>
+                  <strong id="statTotalFree">3,000</strong>
+                </div>
+                <div class="stat-row">
+                  <span><i class="dot dot-teal"></i> Two-Wheeler (1000)</span>
+                  <strong id="statTwoWheel">1,000 Free</strong>
+                </div>
+                <div class="stat-row">
+                  <span><i class="dot dot-amber"></i> Four-Wheeler (1000)</span>
+                  <strong id="statFourWheel">1,000 Free</strong>
+                </div>
+                <div class="stat-row">
+                  <span><i class="dot dot-blue"></i> EV Charging (1000)</span>
+                  <strong id="statEv">1,000 Free</strong>
+                </div>
+              </div>
+
+              <!-- SVG Live Line Graph -->
+              <div class="chart-box">
+                <svg id="liveLineChart" viewBox="0 0 320 130" class="line-svg">
+                  <!-- Grid lines -->
+                  <line x1="30" y1="20" x2="310" y2="20" class="grid-line" />
+                  <line x1="30" y1="60" x2="310" y2="60" class="grid-line" />
+                  <line x1="30" y1="100" x2="310" y2="100" class="grid-line" />
+                  <text x="5" y="24" class="axis-txt">3000</text>
+                  <text x="5" y="64" class="axis-txt">1500</text>
+                  <text x="18" y="104" class="axis-txt">0</text>
+
+                  <!-- Dynamic Polyline (Starts flat at y=100 i.e., 0) -->
+                  <polyline id="chartPolyline" fill="none" stroke="#10b981" stroke-width="3"
+                    points="35,100 80,100 125,100 170,100 215,100 260,100 305,100" />
+                  <g id="chartDots"></g>
+                </svg>
+                <div class="chart-caption">Vehicle Occupancy Trend (Starts at 0)</div>
+              </div>
+            </div>
+          </div>
+
+                   <!-- Right: Add Vehicle Form + Live Category Status -->
+          <div class="card slot-card">
+            <div class="card-header">
+              <h3>🅿️ Add Vehicle / Slot Entry</h3>
+              <span class="status-pill" id="parkStatusText">Not parked yet</span>
+            </div>
+
+            <form id="parkVehicleForm" class="quick-form">
+              <div class="form-row">
+                <input type="text" id="ownerName" placeholder="Driver / Owner Name" required />
+                <input type="text" id="vehicleNumber" placeholder="Vehicle No (e.g. GJ-01-AB-1234)" required />
+              </div>
+              <div class="form-row">
+                <select id="vehicleType" required>
+                  <option value="">Select Category...</option>
+                  <option value="two">Two-Wheeler (₹20/hr)</option>
+                  <option value="four">Four-Wheeler (₹50/hr)</option>
+                  <option value="ev">EV Charging (₹80/hr)</option>
+                </select>
+                <input type="text" id="slotCode" placeholder="Slot ID (e.g. A1, B12)" required />
+              </div>
+              <div class="form-row">
+                <input type="number" id="parkHours" placeholder="How many hours? (e.g. 2)" min="1" max="48" required />
+                <div id="liveFeePreview" style="display:flex;align-items:center;justify-content:center;background:#ecfdf5;border:1.5px solid #6ee7b7;border-radius:10px;font-weight:800;color:#047857;font-size:13px;padding:8px;">
+                  Total Pay: ₹0.00
+                </div>
+              </div>
+              <button type="submit" id="proceedPayBtn" class="btn-primary full-btn">💳 Pay ₹0.00</button>
+            </form>
+
+            <!-- 3 Live Category Cards -->
+            <div class="mini-slots-grid">
+              <div class="mini-slot border-green">
+                <div class="slot-title">Two-Wheeler</div>
+                <span class="badge-green" id="badgeTwo">1000 / 1000</span>
+                <small id="occTwo">0 Occupied</small>
+              </div>
+              <div class="mini-slot border-amber">
+                <div class="slot-title">Four-Wheeler</div>
+                <span class="badge-amber" id="badgeFour">1000 / 1000</span>
+                <small id="occFour">0 Occupied</small>
+              </div>
+              <div class="mini-slot border-blue">
+                <div class="slot-title">EV Charging</div>
+                <span class="badge-blue" id="badgeEv">1000 / 1000</span>
+                <small id="occEv">0 Occupied</small>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- ROW 3: RECENT PARKED VEHICLES TABLE & FEATURES -->
+        <section class="bottom-grid">
+          <div class="card bookings-card">
+            <div class="card-header">
+              <h3>📋 Live Parked Vehicles (localStorage)</h3>
+              <span id="tableCountLabel">0 Active Vehicles</span>
+            </div>
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Ticket ID</th>
+                    <th>Owner & Vehicle</th>
+                    <th>Category</th>
+                    <th>Slot</th>
+                    <th>Fee</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="vehicleTableBody">
+                  <tr>
+                    <td colspan="7" class="empty-row">No vehicles parked yet. Add a vehicle above to see live updates!</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card features-card">
+            <div class="card-header">
+              <h3>⭐ Capacity Summary</h3>
+            </div>
+            <div class="features-list">
+              <div class="feat-box">
+                <div class="feat-icon">🏍️</div>
+                <div>
+                  <strong>1,000</strong>
+                  <span>Two-Wheeler</span>
+                </div>
+              </div>
+              <div class="feat-box">
+                <div class="feat-icon">🚗</div>
+                <div>
+                  <strong>1,000</strong>
+                  <span>Four-Wheeler</span>
+                </div>
+              </div>
+              <div class="feat-box">
+                <div class="feat-icon">⚡</div>
+                <div>
+                  <strong>1,000</strong>
+                  <span>EV Stations</span>
+                </div>
+              </div>
+              <div class="feat-box">
+                <div class="feat-icon">🛡️</div>
+                <div>
+                  <strong>3,000</strong>
+                  <span>Total Spaces</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+
+  <script src="js/dashboard-live.js"></script>
+<script src="../js/api-sync.js"></script>
+  <script src="js/smart-receipt.js"></script>
+</body>
+</html>

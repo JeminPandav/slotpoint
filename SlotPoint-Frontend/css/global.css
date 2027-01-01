@@ -1,0 +1,76 @@
+/* PARKVEX Global Styles */
+
+/* Background patterns subtlety */
+body {
+  background: var(--park-background);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--park-borders);
+  border-radius: var(--park-radius-md);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--park-secondary-text);
+}
+
+/* Typographic enhancements */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: var(--park-font-weight-bold);
+  line-height: 1.2;
+  margin-bottom: var(--park-spacing-2);
+}
+
+h1 { font-size: var(--park-font-size-3xl); }
+h2 { font-size: var(--park-font-size-2xl); }
+h3 { font-size: var(--park-font-size-xl); }
+h4 { font-size: var(--park-font-size-lg); }
+h5 { font-size: var(--park-font-size-base); }
+h6 { font-size: var(--park-font-size-sm); }
+
+/* Premium link styling */
+.p-underline {
+  position: relative;
+}
+
+.p-underline::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: var(--park-primary);
+  transition: width 0.3s ease;
+}
+
+.p-underline:hover::after {
+  width: 100%;
+}
+
+/* Subtle dividers */
+hr {
+  border: none;
+  height: 1px;
+  background-color: var(--park-borders);
+  margin: var(--park-spacing-4) 0;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

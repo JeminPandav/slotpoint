@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PARKVEX — Admin User Management</title>
+  <style>
+    .um-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .um-stat-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+    .um-stat-ico {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .um-stat-card strong {
+      display: block;
+      font-size: 21px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .um-stat-card span {
+      font-size: 12px;
+      color: #64748b;
+    }
+    .um-add-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1.2fr 0.9fr 0.9fr auto;
+      gap: 10px;
+      align-items: center;
+    }
+    .um-add-grid input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 13px;
+      outline: none;
+    }
+    .um-add-grid input:focus {
+      border-color: #10b981;
+    }
+    .um-search-box {
+      padding: 8px 13px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 13px;
+      outline: none;
+      width: 250px;
+    }
+    .um-badge-active {
+      background: #dcfce7;
+      color: #059669;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .um-badge-blocked {
+      background: #fee2e2;
+      color: #dc2626;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .um-btn-warn {
+      background: #f59e0b;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-right: 4px;
+    }
+    @media (max-width: 1024px) {
+      .um-add-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 700px) {
+      .um-metrics, .um-add-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <!-- DARK TEAL HERO BANNER -->
+    <section class="ad-hero">
+      <div>
+        <h2>Admin <span>User Management</span></h2>
+        <p>View all registered & logged-in PARKVEX customers, monitor their active vehicles & payments, or manage accounts.</p>
+      </div>
+      <span style="background:rgba(16,185,129,0.2);border:1px solid rgba(52,211,153,0.4);color:#34d399;padding:6px 14px;border-radius:999px;font-size:12px;font-weight:700;">
+        ● Auto-Synced Directory
+      </span>
+    </section>
+
+    <!-- 3 USER METRIC CARDS -->
+    <section class="um-metrics">
+      <div class="um-stat-card">
+        <div class="um-stat-ico" style="background:#dbeafe;">👥</div>
+        <div>
+          <strong id="umTotalUsers">0</strong>
+          <span>Total Registered Users</span>
+        </div>
+      </div>
+
+      <div class="um-stat-card">
+        <div class="um-stat-ico" style="background:#dcfce7;">🚗</div>
+        <div>
+          <strong id="umActiveParkers" style="color:#059669;">0</strong>
+          <span>Users Currently Parked</span>
+        </div>
+      </div>
+
+      <div class="um-stat-card">
+        <div class="um-stat-ico" style="background:#fee2e2;">🚫</div>
+        <div>
+          <strong id="umBlockedUsers" style="color:#dc2626;">0</strong>
+          <span>Suspended / Blocked</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADD NEW USER PANEL -->
+    <section class="ad-panel" style="margin-top:20px;">
+      <div class="ad-panel-head">
+        <h3>➕ Register New User Account</h3>
+      </div>
+
+      <form id="umAddUserForm">
+        <div class="um-add-grid">
+          <input type="text" id="umNameInp" placeholder="Full Name" required />
+          <input type="email" id="umEmailInp" placeholder="Email Address" required />
+          <input type="tel" id="umPhoneInp" placeholder="10-digit Mobile" maxlength="10" required />
+          <input type="password" id="umPassInp" placeholder="Password (8-16 chars)" required />
+          <button type="submit" class="ad-btn-green">+ Add User</button>
+        </div>
+      </form>
+      <div id="umFormMsg" style="margin-top:10px;font-size:12.5px;font-weight:700;color:#059669;"></div>
+    </section>
+
+    <!-- USERS TABLE -->
+    <section class="ad-panel" style="margin-top:20px;">
+      <div class="ad-panel-head">
+        <h3>📋 All Registered & Logged-In Customers</h3>
+        <input type="text" id="umSearchInput" class="um-search-box" placeholder="Search by name, email, or phone..." />
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table class="ad-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Customer Name</th>
+              <th>Email & Phone</th>
+              <th>Active Vehicles</th>
+              <th>Total Spent</th>
+              <th>Status</th>
+              <th>Admin Actions</th>
+            </tr>
+          </thead>
+          <tbody id="umTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/admin-layout.js"></script>
+  <script>
+    window.addEventListener("load", () => {
+      // Automatically merges registered users + logged-in user + vehicle owners
+      function getUsers() {
+        let list = JSON.parse(localStorage.getItem("parkvex_users")) || [];
+        let changed = false;
+
+        const activeUser = JSON.parse(localStorage.getItem("parkvex_currentUser"));
+        if (activeUser && activeUser.email) {
+          const emailLower = activeUser.email.trim().toLowerCase();
+          if (!list.some((u) => (u.email || "").trim().toLowerCase() === emailLower)) {
+            list.unshift({
+              name: activeUser.name || "PARKVEX User",
+              email: emailLower,
+              phone: activeUser.phone || "",
+              password: activeUser.password || "User@1234",
+              blocked: false
+            });
+            changed = true;
+          }
+        }
+
+        if (changed) {
+          localStorage.setItem("parkvex_users", JSON.stringify(list));
+        }
+        return list;
+      }
+
+      function saveUsers(list) {
+        localStorage.setItem("parkvex_users", JSON.stringify(list));
+      }
+
+      function renderUsers() {
+        const users = getUsers();
+        const activeVehicles = JSON.parse(localStorage.getItem("parkvex_vehicles")) || [];
+        const historyVehicles = JSON.parse(localStorage.getItem("parkvex_history")) || [];
+        const q = (document.getElementById("umSearchInput").value || "").trim().toLowerCase();
+
+        const activeUserKeys = new Set(activeVehicles.map((v) => v.userKey));
+        const blockedCount = users.filter((u) => u.blocked).length;
+
+        document.getElementById("umTotalUsers").textContent = users.length;
+        document.getElementById("umActiveParkers").textContent = activeUserKeys.size;
+        document.getElementById("umBlockedUsers").textContent = blockedCount;
+
+        const filtered = users.filter(
+          (u) =>
+            !q ||
+            (u.name || "").toLowerCase().includes(q) ||
+            (u.email || "").toLowerCase().includes(q) ||
+            (u.phone || "").includes(q)
+        );
+
+        const tbody = document.getElementById("umTableBody");
+        if (filtered.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:#64748b;padding:24px;">No registered users found yet.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = filtered
+          .map((u, idx) => {
+            const key = (u.email || u.name).trim().toLowerCase();
+            const userActiveCount = activeVehicles.filter((v) => v.userKey === key).length;
+            const userSpent = [...activeVehicles, ...historyVehicles]
+              .filter((v) => v.userKey === key)
+              .reduce((s, v) => s + Number(v.fee || 0), 0);
+
+            return `
+              <tr>
+                <td>${idx + 1}</td>
+                <td><strong>${u.name}</strong></td>
+                <td>${u.email}<br/><small style="color:#64748b;">${u.phone || "No phone"}</small></td>
+                <td><strong>${userActiveCount}</strong> Parked</td>
+                <td><strong style="color:#059669;">₹${userSpent.toFixed(2)}</strong></td>
+                <td>
+                  <span class="${u.blocked ? "um-badge-blocked" : "um-badge-active"}">
+                    ${u.blocked ? "Blocked" : "Active"}
+                  </span>
+                </td>
+                <td>
+                  <button type="button" class="um-btn-warn" data-toggle-user="${u.email}">
+                    ${u.blocked ? "Unblock" : "Block"}
+                  </button>
+                  <button type="button" class="ad-btn-red" data-del-user="${u.email}">Remove</button>
+                </td>
+              </tr>
+            `;
+          })
+          .join("");
+      }
+
+      document.getElementById("umSearchInput").addEventListener("input", renderUsers);
+
+      document.addEventListener("submit", (e) => {
+        if (e.target && e.target.id === "umAddUserForm") {
+          e.preventDefault();
+          const name = document.getElementById("umNameInp").value.trim();
+          const email = document.getElementById("umEmailInp").value.trim().toLowerCase();
+          const phone = document.getElementById("umPhoneInp").value.trim();
+          const password = document.getElementById("umPassInp").value;
+          const msg = document.getElementById("umFormMsg");
+
+          const users = getUsers();
+          if (users.some((u) => (u.email || "").toLowerCase() === email)) {
+            msg.style.color = "#dc2626";
+            msg.textContent = "This email is already registered!";
+            return;
+          }
+          if (password.length < 8 || password.length > 16) {
+            msg.style.color = "#dc2626";
+            msg.textContent = "Password must be 8 to 16 characters.";
+            return;
+          }
+
+          users.unshift({ name, email, phone, password, blocked: false });
+          saveUsers(users);
+          e.target.reset();
+          msg.style.color = "#059669";
+          msg.textContent = `✓ Added customer "${name}" successfully!`;
+          renderUsers();
+        }
+      });
+
+      document.addEventListener("click", (e) => {
+        const togBtn = e.target.closest("[data-toggle-user]");
+        if (togBtn) {
+          const email = togBtn.getAttribute("data-toggle-user");
+          const users = getUsers().map((u) =>
+            u.email === email ? { ...u, blocked: !u.blocked } : u
+          );
+          saveUsers(users);
+          renderUsers();
+          return;
+        }
+
+        const delBtn = e.target.closest("[data-del-user]");
+        if (delBtn) {
+          const email = delBtn.getAttribute("data-del-user");
+          saveUsers(getUsers().filter((u) => u.email !== email));
+          renderUsers();
+        }
+      });
+
+      window.addEventListener("storage", renderUsers);
+      renderUsers();
+    });
+  </script>
+<script src="../js/api-sync.js"></script></body>
+</html>

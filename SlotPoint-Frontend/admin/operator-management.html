@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PARKVEX — Admin Operator Management</title>
+  <style>
+    .op-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .op-stat-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+    .op-stat-ico {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .op-stat-card strong {
+      display: block;
+      font-size: 21px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .op-stat-card span {
+      font-size: 12px;
+      color: #64748b;
+    }
+    .op-add-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1.2fr 1.1fr 0.9fr auto;
+      gap: 10px;
+      align-items: center;
+    }
+    .op-add-grid input, .op-add-grid select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 13px;
+      outline: none;
+      background: #ffffff;
+    }
+    .op-add-grid input:focus, .op-add-grid select:focus {
+      border-color: #10b981;
+    }
+    .op-search-box {
+      padding: 8px 13px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 13px;
+      outline: none;
+      width: 240px;
+    }
+    .op-badge-duty {
+      background: #dcfce7;
+      color: #059669;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .op-badge-off {
+      background: #f1f5f9;
+      color: #64748b;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .op-btn-shift {
+      background: #07303f;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-right: 4px;
+    }
+    @media (max-width: 1100px) {
+      .op-add-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 700px) {
+      .op-metrics, .op-add-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <!-- DARK TEAL HERO BANNER -->
+    <section class="ad-hero">
+      <div>
+        <h2>Admin <span>Operator Management</span></h2>
+        <p>Assign gate operators, track live duty shifts, and manage zone certifications across all PARKVEX hubs.</p>
+      </div>
+      <span style="background:rgba(16,185,129,0.2);border:1px solid rgba(52,211,153,0.4);color:#34d399;padding:6px 14px;border-radius:999px;font-size:12px;font-weight:700;">
+        ● Live Shift Tracking
+      </span>
+    </section>
+
+    <!-- 3 OPERATOR METRIC CARDS -->
+    <section class="op-metrics">
+      <div class="op-stat-card">
+        <div class="op-stat-ico" style="background:#dbeafe;">👷</div>
+        <div>
+          <strong id="opTotalCount">0</strong>
+          <span>Total Assigned Operators</span>
+        </div>
+      </div>
+
+      <div class="op-stat-card">
+        <div class="op-stat-ico" style="background:#dcfce7;">🟢</div>
+        <div>
+          <strong id="opOnDutyCount" style="color:#059669;">0</strong>
+          <span>Currently On Duty</span>
+        </div>
+      </div>
+
+      <div class="op-stat-card">
+        <div class="op-stat-ico" style="background:#fef3c7;">🚗</div>
+        <div>
+          <strong id="opLiveTraffic" style="color:#d97706;">0</strong>
+          <span>Active Vehicles Monitored</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADD NEW OPERATOR FORM PANEL -->
+    <section class="ad-panel" style="margin-top:20px;">
+      <div class="ad-panel-head">
+        <h3>➕ Add New Gate / Zone Operator</h3>
+      </div>
+
+      <form id="opAddForm">
+        <div class="op-add-grid">
+          <input type="text" id="opNameInp" placeholder="Operator Full Name" required />
+          <input type="email" id="opEmailInp" placeholder="operator@parkvex.com" required />
+          <select id="opCertSelect">
+            <option value="Parking & Gate Management">Parking & Gate Management</option>
+            <option value="EV Fast Charging Certified">EV Fast Charging Certified</option>
+            <option value="Security & Violation Control">Security & Violation Control</option>
+          </select>
+          <select id="opZoneSelect">
+            <option value="Zone A (Four-Wheeler)">Zone A (Four-Wheeler)</option>
+            <option value="Zone B (Two-Wheeler)">Zone B (Two-Wheeler)</option>
+            <option value="Zone C (EV Charging)">Zone C (EV Charging)</option>
+          </select>
+          <button type="submit" class="ad-btn-green">+ Add Operator</button>
+        </div>
+      </form>
+      <div id="opFormMsg" style="margin-top:10px;font-size:12.5px;font-weight:700;color:#059669;"></div>
+    </section>
+
+    <!-- OPERATORS TABLE -->
+    <section class="ad-panel" style="margin-top:20px;">
+      <div class="ad-panel-head">
+        <h3>📋 Live Operator Roster & Duty Status</h3>
+        <input type="text" id="opSearchInput" class="op-search-box" placeholder="Search operator name, email, or zone..." />
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table class="ad-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Operator Name</th>
+              <th>Email ID</th>
+              <th>Certification</th>
+              <th>Assigned Zone</th>
+              <th>Duty Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="opTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/admin-layout.js"></script>
+  <script>
+    window.addEventListener("load", () => {
+      const OP_KEY = "parkvex_operators";
+
+      const DEFAULT_OPERATORS = [
+        {
+          id: "OP101",
+          name: "Rajesh Patel",
+          email: "rajesh.op@parkvex.com",
+          certification: "Parking & Gate Management",
+          zone: "Zone A (Four-Wheeler)",
+          onDuty: true
+        },
+        {
+          id: "OP102",
+          name: "Priya Shah",
+          email: "priya.ev@parkvex.com",
+          certification: "EV Fast Charging Certified",
+          zone: "Zone C (EV Charging)",
+          onDuty: true
+        }
+      ];
+
+      function getOperators() {
+        const stored = JSON.parse(localStorage.getItem(OP_KEY));
+        if (!stored) {
+          localStorage.setItem(OP_KEY, JSON.stringify(DEFAULT_OPERATORS));
+          return DEFAULT_OPERATORS;
+        }
+        return stored;
+      }
+
+      function saveOperators(list) {
+        localStorage.setItem(OP_KEY, JSON.stringify(list));
+      }
+
+      function renderOperators() {
+        const list = getOperators();
+        const activeVehicles = JSON.parse(localStorage.getItem("parkvex_vehicles")) || [];
+        const q = (document.getElementById("opSearchInput").value || "").trim().toLowerCase();
+
+        document.getElementById("opTotalCount").textContent = list.length;
+        document.getElementById("opOnDutyCount").textContent = list.filter((o) => o.onDuty).length;
+        document.getElementById("opLiveTraffic").textContent = activeVehicles.length;
+
+        const filtered = list.filter(
+          (o) =>
+            !q ||
+            o.name.toLowerCase().includes(q) ||
+            o.email.toLowerCase().includes(q) ||
+            o.zone.toLowerCase().includes(q)
+        );
+
+        const tbody = document.getElementById("opTableBody");
+        if (filtered.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:#64748b;padding:24px;">No operators found. Add an operator above!</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = filtered
+          .map(
+            (op, idx) => `
+            <tr>
+              <td>${idx + 1}</td>
+              <td><strong>${op.name}</strong></td>
+              <td>${op.email}</td>
+              <td>${op.certification}</td>
+              <td><strong>${op.zone}</strong></td>
+              <td>
+                <span class="${op.onDuty ? "op-badge-duty" : "op-badge-off"}">
+                  ${op.onDuty ? "● On Duty" : "Off Duty"}
+                </span>
+              </td>
+              <td>
+                <button type="button" class="op-btn-shift" data-toggle-op="${op.id}">
+                  ${op.onDuty ? "End Shift" : "Start Shift"}
+                </button>
+                <button type="button" class="ad-btn-red" data-del-op="${op.id}">Delete</button>
+              </td>
+            </tr>
+          `
+          )
+          .join("");
+      }
+
+      document.getElementById("opSearchInput").addEventListener("input", renderOperators);
+
+      document.addEventListener("submit", (e) => {
+        if (e.target && e.target.id === "opAddForm") {
+          e.preventDefault();
+          const name = document.getElementById("opNameInp").value.trim();
+          const email = document.getElementById("opEmailInp").value.trim().toLowerCase();
+          const certification = document.getElementById("opCertSelect").value;
+          const zone = document.getElementById("opZoneSelect").value;
+          const msg = document.getElementById("opFormMsg");
+
+          const list = getOperators();
+          if (list.some((o) => o.email === email)) {
+            msg.style.color = "#dc2626";
+            msg.textContent = "An operator with this email already exists!";
+            return;
+          }
+
+          list.unshift({
+            id: "OP" + Math.floor(100 + Math.random() * 900),
+            name,
+            email,
+            certification,
+            zone,
+            onDuty: true
+          });
+          saveOperators(list);
+          e.target.reset();
+          msg.style.color = "#059669";
+          msg.textContent = `✓ Operator "${name}" added and assigned to ${zone}!`;
+          renderOperators();
+        }
+      });
+
+      document.addEventListener("click", (e) => {
+        const shiftBtn = e.target.closest("[data-toggle-op]");
+        if (shiftBtn) {
+          const id = shiftBtn.getAttribute("data-toggle-op");
+          const updated = getOperators().map((o) =>
+            o.id === id ? { ...o, onDuty: !o.onDuty } : o
+          );
+          saveOperators(updated);
+          renderOperators();
+          return;
+        }
+
+        const delBtn = e.target.closest("[data-del-op]");
+        if (delBtn) {
+          const id = delBtn.getAttribute("data-del-op");
+          saveOperators(getOperators().filter((o) => o.id !== id));
+          renderOperators();
+        }
+      });
+
+      window.addEventListener("storage", renderOperators);
+      renderOperators();
+    });
+  </script>
+<script src="../js/api-sync.js"></script></body>
+</html>

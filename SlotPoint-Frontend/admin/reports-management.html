@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PARKVEX — Admin Reports Management</title>
+  <style>
+    .rp-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .rp-stat-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+    .rp-stat-ico {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .rp-stat-card strong {
+      display: block;
+      font-size: 21px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .rp-stat-card span {
+      font-size: 12px;
+      color: #64748b;
+    }
+    .rp-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .rp-report-box {
+      background: #ffffff;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+      transition: 0.2s;
+    }
+    .rp-report-box:hover {
+      border-color: #10b981;
+      transform: translateY(-2px);
+    }
+    .rp-report-box h4 {
+      margin: 0 0 5px;
+      font-size: 16px;
+      font-weight: 800;
+      color: #07303f;
+    }
+    .rp-report-box p {
+      margin: 0;
+      font-size: 12.5px;
+      color: #64748b;
+      line-height: 1.45;
+    }
+    .rp-live-stat {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #059669;
+    }
+    .rp-btn-row {
+      display: flex;
+      gap: 8px;
+    }
+    .rp-btn-csv {
+      flex: 1;
+      background: #10b981;
+      color: #ffffff;
+      border: none;
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .rp-btn-view {
+      background: #07303f;
+      color: #ffffff;
+      border: none;
+      border-radius: 9px;
+      padding: 9px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    @media (max-width: 1100px) {
+      .rp-metrics { grid-template-columns: repeat(2, 1fr); }
+      .rp-cards-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .rp-metrics, .rp-cards-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <!-- DARK TEAL HERO BANNER -->
+    <section class="ad-hero">
+      <div>
+        <h2>Admin <span>Reports & Analytics Export</span></h2>
+        <p>Generate real-time CSV and printable PDF reports for Revenue, Occupancy, Bookings, EV Charging, and Violations.</p>
+      </div>
+      <button type="button" id="rpPrintSummaryBtn" class="ad-btn-green">🖨️ Print Full Master Report</button>
+    </section>
+
+    <!-- 4 LIVE SUMMARY METRICS -->
+    <section class="rp-metrics">
+      <div class="rp-stat-card">
+        <div class="rp-stat-ico" style="background:#dcfce7;">💰</div>
+        <div>
+          <strong id="rpTotalRev" style="color:#059669;">₹0.00</strong>
+          <span>Live System Revenue</span>
+        </div>
+      </div>
+
+      <div class="rp-stat-card">
+        <div class="rp-stat-ico" style="background:#dbeafe;">📋</div>
+        <div>
+          <strong id="rpTotalBookings">0</strong>
+          <span>Total Parking Sessions</span>
+        </div>
+      </div>
+
+      <div class="rp-stat-card">
+        <div class="rp-stat-ico" style="background:#fef3c7;">⚡</div>
+        <div>
+          <strong id="rpEvSessions" style="color:#d97706;">0</strong>
+          <span>EV Charging Sessions</span>
+        </div>
+      </div>
+
+      <div class="rp-stat-card">
+        <div class="rp-stat-ico" style="background:#fee2e2;">⚠️</div>
+        <div>
+          <strong id="rpViolationCount" style="color:#dc2626;">0</strong>
+          <span>Violation Cases Logged</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 INTERACTIVE REPORT GENERATOR CARDS -->
+    <section class="rp-cards-grid">
+      <div class="rp-report-box">
+        <div>
+          <h4>💰 Revenue & Income Report</h4>
+          <p>Detailed breakdown of parking fees, EV charging income, and resolved penalty collections.</p>
+          <div class="rp-live-stat" style="margin-top:10px;" id="rpCardRevStat">Live Total: ₹0.00</div>
+        </div>
+        <div class="rp-btn-row">
+          <button type="button" class="rp-btn-view" data-preview="revenue">👁️ Preview</button>
+          <button type="button" class="rp-btn-csv" data-download="revenue">📥 Export CSV</button>
+        </div>
+      </div>
+
+      <div class="rp-report-box">
+        <div>
+          <h4>🅿️ Live Occupancy & Slot Report</h4>
+          <p>Real-time slot usage and availability analysis across all 3,000 spaces (2W, 4W, EV).</p>
+          <div class="rp-live-stat" style="margin-top:10px;" id="rpCardOccStat">0 Occupied / 3,000 Free</div>
+        </div>
+        <div class="rp-btn-row">
+          <button type="button" class="rp-btn-view" data-preview="occupancy">👁️ Preview</button>
+          <button type="button" class="rp-btn-csv" data-download="occupancy">📥 Export CSV</button>
+        </div>
+      </div>
+
+      <div class="rp-report-box">
+        <div>
+          <h4>📅 Complete Booking History Report</h4>
+          <p>Full audit trail of active parked vehicles and exited customer trips with timestamps.</p>
+          <div class="rp-live-stat" style="margin-top:10px;" id="rpCardBookStat">0 Total Bookings</div>
+        </div>
+        <div class="rp-btn-row">
+          <button type="button" class="rp-btn-view" data-preview="bookings">👁️ Preview</button>
+          <button type="button" class="rp-btn-csv" data-download="bookings">📥 Export CSV</button>
+        </div>
+      </div>
+
+      <div class="rp-report-box">
+        <div>
+          <h4>⚡ EV Charging Usage Report</h4>
+          <p>Dedicated report of EV bay utilization (E1–E1000), charging hours, and energy fees.</p>
+          <div class="rp-live-stat" style="margin-top:10px;" id="rpCardEvStat">0 EV Sessions (₹0.00)</div>
+        </div>
+        <div class="rp-btn-row">
+          <button type="button" class="rp-btn-view" data-preview="ev">👁️ Preview</button>
+          <button type="button" class="rp-btn-csv" data-download="ev">📥 Export CSV</button>
+        </div>
+      </div>
+
+      <div class="rp-report-box">
+        <div>
+          <h4>⚠️ Violation & Penalty Report</h4>
+          <p>Log of all overstay penalties, unauthorized EV bay fines, and resolution statuses.</p>
+          <div class="rp-live-stat" style="margin-top:10px;" id="rpCardVlStat">0 Violations Logged</div>
+        </div>
+        <div class="rp-btn-row">
+          <button type="button" class="rp-btn-view" data-preview="violations">👁️ Preview</button>
+          <button type="button" class="rp-btn-csv" data-download="violations">📥 Export CSV</button>
+        </div>
+      </div>
+
+      <div class="rp-report-box">
+        <div>
+          <h4>👥 Registered Customers Report</h4>
+          <p>Complete directory of all registered PARKVEX users, emails, phone numbers, and status.</p>
+          <div class="rp-live-stat" style="margin-top:10px;" id="rpCardUserStat">0 Registered Users</div>
+        </div>
+        <div class="rp-btn-row">
+          <button type="button" class="rp-btn-view" data-preview="users">👁️ Preview</button>
+          <button type="button" class="rp-btn-csv" data-download="users">📥 Export CSV</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE REPORT PREVIEW PANEL -->
+    <section class="ad-panel" style="margin-top:20px;">
+      <div class="ad-panel-head">
+        <h3 id="rpPreviewHeading">📑 Live Report Preview (Complete Bookings)</h3>
+        <span style="font-size:12px;color:#64748b;font-weight:600;" id="rpPreviewCount">0 Records</span>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table class="ad-table">
+          <thead id="rpPreviewHead"></thead>
+          <tbody id="rpPreviewBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/admin-layout.js"></script>
+  <script>
+    window.addEventListener("load", () => {
+      let currentPreviewType = "bookings";
+
+      function getSystemData() {
+        const active = (JSON.parse(localStorage.getItem("parkvex_vehicles")) || []).map((v) => ({ ...v, status: "Active" }));
+        const history = (JSON.parse(localStorage.getItem("parkvex_history")) || []).map((v) => ({ ...v, status: "Completed" }));
+        const allBookings = [...active, ...history];
+        const violations = JSON.parse(localStorage.getItem("parkvex_violations")) || [];
+        const users = JSON.parse(localStorage.getItem("parkvex_users")) || [];
+
+        const bookingRev = allBookings.reduce((s, b) => s + Number(b.fee || 0), 0);
+        const fineRev = violations.filter((v) => v.resolved).reduce((s, v) => s + Number(v.fine || 0), 0);
+        const evList = allBookings.filter((b) => b.type === "ev");
+        const evRev = evList.reduce((s, b) => s + Number(b.fee || 0), 0);
+
+        return { active, history, allBookings, violations, users, bookingRev, fineRev, totalRev: bookingRev + fineRev, evList, evRev };
+      }
+
+      function buildTableData(type) {
+        const d = getSystemData();
+        if (type === "revenue") {
+          return {
+            title: "💰 Revenue & Financial Ledger Report",
+            headers: ["Ticket ID", "Customer", "Vehicle", "Category", "Amount (₹)", "Status"],
+            rows: d.allBookings.map((b) => [`#${b.ticketId}`, b.ownerName, b.vehicleNumber, b.type.toUpperCase(), `₹${Number(b.fee).toFixed(2)}`, b.status])
+          };
+        }
+        if (type === "occupancy") {
+          const occFour = d.active.filter((v) => v.type === "four").length;
+          const occTwo = d.active.filter((v) => v.type === "two").length;
+          const occEv = d.active.filter((v) => v.type === "ev").length;
+          return {
+            title: "🅿️ Live Occupancy & Capacity Report",
+            headers: ["Category", "Total Capacity", "Occupied Now", "Available Now", "Utilization %"],
+            rows: [
+              ["Four-Wheeler (F1–F1000)", "1,000", occFour, 1000 - occFour, `${((occFour / 1000) * 100).toFixed(1)}%`],
+              ["Two-Wheeler (T1–T1000)", "1,000", occTwo, 1000 - occTwo, `${((occTwo / 1000) * 100).toFixed(1)}%`],
+              ["EV Charging (E1–E1000)", "1,000", occEv, 1000 - occEv, `${((occEv / 1000) * 100).toFixed(1)}%`]
+            ]
+          };
+        }
+        if (type === "ev") {
+          return {
+            title: "⚡ EV Charging Sessions Report",
+            headers: ["Ticket ID", "Driver", "EV Number", "Bay", "Hours", "Fee (₹)", "Status"],
+            rows: d.evList.map((e) => [`#${e.ticketId}`, e.ownerName, e.vehicleNumber, e.slotCode, `${e.hours || 1} hr`, `₹${Number(e.fee).toFixed(2)}`, e.status])
+          };
+        }
+        if (type === "violations") {
+          return {
+            title: "⚠️ Violations & Penalty Report",
+            headers: ["Case ID", "Vehicle No", "Slot", "Reason", "Fine (₹)", "Status"],
+            rows: d.violations.map((v) => [`#${v.id}`, v.vehicleNumber, v.slotCode, v.reason, `₹${Number(v.fine).toFixed(2)}`, v.resolved ? "Resolved" : "Pending"])
+          };
+        }
+        if (type === "users") {
+          return {
+            title: "👥 Registered Customers Report",
+            headers: ["#", "Full Name", "Email", "Mobile", "Status"],
+            rows: d.users.map((u, i) => [i + 1, u.name, u.email, u.phone || "—", u.blocked ? "Blocked" : "Active"])
+          };
+        }
+        return {
+          title: "📅 Complete Booking History Report",
+          headers: ["Ticket ID", "Customer", "Vehicle No", "Slot", "Duration", "Fee (₹)", "Status"],
+          rows: d.allBookings.map((b) => [`#${b.ticketId}`, b.ownerName, b.vehicleNumber, b.slotCode, `${b.hours || 1} hr`, `₹${Number(b.fee).toFixed(2)}`, b.status])
+        };
+      }
+
+      function renderReports() {
+        const d = getSystemData();
+        document.getElementById("rpTotalRev").textContent = `₹${d.totalRev.toFixed(2)}`;
+        document.getElementById("rpTotalBookings").textContent = d.allBookings.length;
+        document.getElementById("rpEvSessions").textContent = d.evList.length;
+        document.getElementById("rpViolationCount").textContent = d.violations.length;
+
+        document.getElementById("rpCardRevStat").textContent = `Live Total: ₹${d.totalRev.toFixed(2)}`;
+        document.getElementById("rpCardOccStat").textContent = `${d.active.length} Occupied / ${(3000 - d.active.length).toLocaleString()} Free`;
+        document.getElementById("rpCardBookStat").textContent = `${d.allBookings.length} Total Bookings`;
+        document.getElementById("rpCardEvStat").textContent = `${d.evList.length} EV Sessions (₹${d.evRev.toFixed(2)})`;
+        document.getElementById("rpCardVlStat").textContent = `${d.violations.length} Violations Logged`;
+        document.getElementById("rpCardUserStat").textContent = `${d.users.length} Registered Users`;
+
+        const tbl = buildTableData(currentPreviewType);
+        document.getElementById("rpPreviewHeading").textContent = tbl.title;
+        document.getElementById("rpPreviewCount").textContent = `${tbl.rows.length} Record(s)`;
+        document.getElementById("rpPreviewHead").innerHTML = `<tr>${tbl.headers.map((h) => `<th>${h}</th>`).join("")}</tr>`;
+
+        const bodyEl = document.getElementById("rpPreviewBody");
+        if (tbl.rows.length === 0) {
+          bodyEl.innerHTML = `<tr><td colspan="${tbl.headers.length}" style="text-align:center;color:#64748b;padding:24px;">No records available for this report yet.</td></tr>`;
+        } else {
+          bodyEl.innerHTML = tbl.rows
+            .map((r) => `<tr>${r.map((cell) => `<td>${cell}</td>`).join("")}</tr>`)
+            .join("");
+        }
+      }
+
+      document.addEventListener("click", (e) => {
+        const viewBtn = e.target.closest("[data-preview]");
+        if (viewBtn) {
+          currentPreviewType = viewBtn.getAttribute("data-preview");
+          renderReports();
+          return;
+        }
+
+        const dlBtn = e.target.closest("[data-download]");
+        if (dlBtn) {
+          const type = dlBtn.getAttribute("data-download");
+          const tbl = buildTableData(type);
+          const csvLines = [tbl.headers.join(","), ...tbl.rows.map((r) => r.map((c) => `"${String(c).replace(/₹/g, "INR ")}"`).join(","))];
+          const blob = new Blob([csvLines.join("\n")], { type: "text/csv" });
+          const a = document.createElement("a");
+          a.href = URL.createObjectURL(blob);
+          a.download = `PARKVEX_${type.toUpperCase()}_Report_${new Date().toISOString().slice(0, 10)}.csv`;
+          a.click();
+          return;
+        }
+
+        if (e.target.id === "rpPrintSummaryBtn") {
+          window.print();
+        }
+      });
+
+      window.addEventListener("storage", renderReports);
+      renderReports();
+    });
+  </script>
+<script src="../js/api-sync.js"></script></body>
+</html>

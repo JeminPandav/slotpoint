@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SlotPoint — Notifications</title>
+  <style>
+    .nt-banner {
+      background: linear-gradient(135deg, #07303f 0%, #0d4559 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 22px 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      box-shadow: 0 10px 24px rgba(7, 48, 63, 0.14);
+    }
+
+    .nt-banner h2 {
+      font-size: 22px;
+      font-weight: 800;
+      margin: 0 0 4px;
+      color: #ffffff;
+    }
+
+    .nt-banner h2 span {
+      color: #34d399;
+    }
+
+    .nt-banner p {
+      margin: 0;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+
+    .nt-banner-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nt-btn-green {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .nt-btn-green:hover {
+      transform: translateY(-1px);
+    }
+
+    .nt-btn-danger {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nt-stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .nt-stat-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+
+    .nt-stat-ico {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .nt-stat-card strong {
+      display: block;
+      font-size: 20px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .nt-stat-card span {
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    .nt-feed-panel {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 22px;
+      margin-top: 20px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+
+    .nt-feed-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #f1f5f9;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .nt-feed-header h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .nt-tabs {
+      display: flex;
+      gap: 8px;
+    }
+
+    .nt-tab {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1.5px solid #e2e8f0;
+      background: #f8fafc;
+      color: #475569;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nt-tab.active {
+      background: #10b981;
+      border-color: #10b981;
+      color: #ffffff;
+    }
+
+    .nt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .nt-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      padding: 15px 18px;
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+      background: #ffffff;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .nt-item:hover {
+      border-color: #10b981;
+      transform: translateY(-1px);
+    }
+
+    .nt-item.unread {
+      background: #f0fdf4;
+      border-left: 5px solid #10b981;
+    }
+
+    .nt-item.urgent {
+      background: #fef2f2;
+      border-left: 5px solid #ef4444;
+    }
+
+    .nt-item-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .nt-item-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+      background: #ecfdf5;
+      flex-shrink: 0;
+    }
+
+    .nt-item.urgent .nt-item-badge {
+      background: #fee2e2;
+    }
+
+    .nt-item-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 3px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nt-new-dot {
+      background: #10b981;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .nt-item.urgent .nt-new-dot {
+      background: #ef4444;
+    }
+
+    .nt-item-msg {
+      font-size: 12.5px;
+      color: #475569;
+    }
+
+    .nt-item-time {
+      font-size: 11.5px;
+      color: #64748b;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .nt-empty {
+      text-align: center;
+      padding: 36px 16px;
+      color: #64748b;
+      font-size: 13.5px;
+    }
+
+    @media (max-width: 900px) {
+      .nt-stats-grid {
+        grid-template-columns: 1fr;
+      }
+      .nt-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <!-- DARK TEAL HEADER BANNER -->
+    <section class="nt-banner">
+      <div>
+        <h2>Live Alerts & <span>Notifications</span></h2>
+        <p>Real-time updates for EV charging, parked out alerts, parking time over, and overtime exits.</p>
+      </div>
+      <div class="nt-banner-actions">
+        <button type="button" id="markAllReadBtn" class="nt-btn-green">✓ Mark All Read</button>
+        <button type="button" id="clearAllNotifsBtn" class="nt-btn-danger">🗑️ Clear All</button>
+      </div>
+    </section>
+
+    <!-- 3 METRIC CARDS -->
+    <section class="nt-stats-grid">
+      <div class="nt-stat-card">
+        <div class="nt-stat-ico" style="background:#dcfce7;">🔔</div>
+        <div>
+          <strong id="ntUnreadCount">0</strong>
+          <span>Unread Alerts</span>
+        </div>
+      </div>
+
+      <div class="nt-stat-card">
+        <div class="nt-stat-ico" style="background:#fee2e2;">⚠️</div>
+        <div>
+          <strong id="ntUrgentCount">0</strong>
+          <span>Overtime / Urgent Alerts</span>
+        </div>
+      </div>
+
+      <div class="nt-stat-card">
+        <div class="nt-stat-ico" style="background:#dbeafe;">📋</div>
+        <div>
+          <strong id="ntTotalCount">0</strong>
+          <span>Total Notifications</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- NOTIFICATIONS FEED -->
+    <section class="nt-feed-panel">
+      <div class="nt-feed-header">
+        <h3>📩 Live Activity Feed (Auto-Synced)</h3>
+        <div class="nt-tabs" id="ntFilterTabs">
+          <button type="button" class="nt-tab active" data-filter="all">All</button>
+          <button type="button" class="nt-tab" data-filter="unread">Unread</button>
+          <button type="button" class="nt-tab" data-filter="urgent">Urgent</button>
+        </div>
+      </div>
+
+      <div class="nt-list" id="ntListContainer"></div>
+    </section>
+  </main>
+
+    <script src="../js/user-layout.js"></script>
+  <script>
+    (function () {
+      let activeFilter = "all";
+
+      function getUserInfo() {
+        const u = JSON.parse(
+          localStorage.getItem("slotpoint_current_user") ||
+          localStorage.getItem("parkvex_currentUser") ||
+          '{"name":"Guest User","email":"guest@slotpoint.com"}'
+        );
+        const userKey = (u.email || u.name || "guest").trim().toLowerCase();
+        return {
+          name: u.name || "Guest User",
+          userKey,
+          notifKey: `slotpoint_notifs_${userKey}`,
+          clearedKey: `slotpoint_cleared_events_${userKey}`
+        };
+      }
+
+      function getNotifs() {
+        const { notifKey } = getUserInfo();
+        return JSON.parse(localStorage.getItem(notifKey) || "[]");
+      }
+
+      function saveNotifs(list) {
+        const { notifKey } = getUserInfo();
+        localStorage.setItem(notifKey, JSON.stringify(list));
+      }
+
+      function getClearedEvents() {
+        const { clearedKey } = getUserInfo();
+        return new Set(JSON.parse(localStorage.getItem(clearedKey) || "[]"));
+      }
+
+      // 1. Ask Browser Notification Permission on Load
+      if ("Notification" in window && Notification.permission === "default") {
+        Notification.requestPermission();
+      }
+
+      // 2. Play Clean WhatsApp-style Notification Tone
+      function playSlotPointAlertSound(isUrgent) {
+        try {
+          const ctx = new (window.AudioContext || window.webkitAudioContext)();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = isUrgent ? "triangle" : "sine";
+          osc.frequency.setValueAtTime(isUrgent ? 880 : 660, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(isUrgent ? 1120 : 880, ctx.currentTime + 0.14);
+          gain.gain.setValueAtTime(0.25, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.35);
+        } catch (e) {}
+      }
+
+      // 3. Trigger External System Notification + Sound
+      function triggerExternalNotification(title, message, isUrgent) {
+        playSlotPointAlertSound(isUrgent);
+        if ("Notification" in window && Notification.permission === "granted") {
+          new Notification(title, {
+            body: message,
+            icon: "../assets/ev.jpg"
+          });
+        }
+      }
+
+      function pushUniqueNotif(existingList, clearedSet, eventKey, payload) {
+        if (clearedSet.has(eventKey)) return;
+        if (existingList.some((n) => n.eventKey === eventKey)) return;
+        existingList.unshift({
+          id: Date.now() + Math.floor(Math.random() * 10000),
+          eventKey,
+          unread: true,
+          urgent: Boolean(payload.urgent),
+          title: payload.title,
+          message: payload.message,
+          time: payload.time || new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+          ts: payload.ts || Date.now()
+        });
+        triggerExternalNotification(payload.title, payload.message, Boolean(payload.urgent));
+      }
+
+      // Automatically generate real-time alerts from all bookings, EV sessions, overtimes & exits
+      function syncAutoNotifications() {
+        const { userKey, name } = getUserInfo();
+        const nameLower = name.trim().toLowerCase();
+        const allVehicles = JSON.parse(localStorage.getItem("parkvex_vehicles") || "[]");
+        const notifs = getNotifs();
+        const cleared = getClearedEvents();
+        const nowMs = Date.now();
+        let added = false;
+        const beforeLen = notifs.length;
+
+        allVehicles.forEach((v) => {
+          const uk = (v.userKey || "").toLowerCase();
+          const on = (v.ownerName || "").toLowerCase();
+          if (uk && on && uk !== userKey && !on.includes(nameLower)) return;
+
+          const id = v.ticketId || String(v.id || "PVX");
+          const veh = (v.vehicleNumber || v.vehicleNo || "Vehicle").toUpperCase();
+          const slot = (v.slotCode || v.slot || "F1").toUpperCase();
+          const hrs = Math.max(1, Number(v.hours) || 1);
+          const startMs = Number(v.parkedAt || v.startTime) || nowMs;
+          const endMs = Number(v.endTime) || (startMs + hrs * 3600 * 1000);
+          const isEv = (v.type || "").toLowerCase().includes("ev") || slot.startsWith("E");
+          const statusLower = (v.status || "Active").toLowerCase();
+          const isCompleted = ["completed", "exited"].includes(statusLower);
+
+          // 1. Booking / Charging Started Alert
+          if (isEv) {
+            pushUniqueNotif(notifs, cleared, `${id}_ev_start`, {
+              urgent: false,
+              title: `⚡ EV Charging Started (${slot})`,
+              message: `Your EV ${veh} is plugged in and charging at Bay ${slot} for ${hrs} hr(s).`,
+              time: v.time || new Date(startMs).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+              ts: startMs
+            });
+          } else {
+            const isRes = statusLower === "reserved";
+            pushUniqueNotif(notifs, cleared, `${id}_park_start`, {
+              urgent: false,
+              title: isRes ? `📅 Slot Reserved (${slot})` : `🅿️ Vehicle Parked (${slot})`,
+              message: `${veh} ${isRes ? "reserved" : "parked"} in Slot ${slot} for ${hrs} hr(s) (Paid ₹${Number(v.fee || 0).toFixed(2)}).`,
+              time: v.time || new Date(startMs).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+              ts: startMs
+            });
+          }
+
+          // 2. Time Over / Vehicle Charged / Extra Time Started (while still Active)
+          if (!isCompleted && nowMs > endMs) {
+            const overMins = Math.max(1, Math.floor((nowMs - endMs) / 60000));
+            const extraHrs = Math.ceil((nowMs - endMs) / 3600000);
+            const rate = isEv ? 80 : slot.startsWith("T") ? 20 : 50;
+            const liveFine = extraHrs * rate;
+
+            if (isEv) {
+              pushUniqueNotif(notifs, cleared, `${id}_ev_charged`, {
+                urgent: false,
+                title: `🔋 Vehicle Charged (${veh})`,
+                message: `Your EV ${veh} has completed its ${hrs} hr charging session at Bay ${slot}.`,
+                time: new Date(endMs).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+                ts: endMs
+              });
+            }
+
+            pushUniqueNotif(notifs, cleared, `${id}_time_over`, {
+              urgent: true,
+              title: `⚠️ Park Time Over — Extra Time Started (${slot})`,
+              message: `${veh} exceeded ${hrs} hr at Slot ${slot} (${overMins}m late). Extra overtime charge ₹${liveFine} started!`,
+              time: new Date(endMs).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }),
+              ts: endMs + 1000
+            });
+          }
+
+          // 3. Vehicle Exit (Normal "Your Parked Out" OR "Exit With Overtime")
+          if (isCompleted) {
+            const extraHrs = Number(v.extraHours) || 0;
+            const finePaid = Number(v.extraFeePaid || v.finePaid) || 0;
+
+            if (extraHrs > 0 || finePaid > 0) {
+              pushUniqueNotif(notifs, cleared, `${id}_exit_overtime`, {
+                urgent: true,
+                title: `🚨 Exit With Overtime (${slot})`,
+                message: `${veh} exited Slot ${slot} with +${extraHrs || 1} hr overtime. Overtime fine ₹${finePaid.toFixed(2)} paid.`,
+                time: v.exitedAt || "Completed",
+                ts: nowMs
+              });
+            } else {
+              pushUniqueNotif(notifs, cleared, `${id}_exit_normal`, {
+                urgent: false,
+                title: `✅ Your Vehicle Parked Out (${slot})`,
+                message: `${veh} has safely parked out from Slot ${slot} on time. Slot is now free.`,
+                time: v.exitedAt || "Completed",
+                ts: nowMs
+              });
+            }
+          }
+        });
+
+        if (notifs.length !== beforeLen) {
+          notifs.sort((a, b) => (b.ts || 0) - (a.ts || 0));
+          saveNotifs(notifs);
+          added = true;
+        }
+        return added;
+      }
+
+      function renderNotifications() {
+        // Always point Dashboard link to user-dashboard.html
+        document.querySelectorAll('a[href*="index.html"], a[href="dashboard.html"]').forEach((a) => {
+          a.setAttribute("href", "user-dashboard.html");
+        });
+
+        syncAutoNotifications();
+
+        const all = getNotifs();
+        const unreadTotal = all.filter((n) => n.unread).length;
+        const urgentTotal = all.filter((n) => n.urgent).length;
+
+        const uEl = document.getElementById("ntUnreadCount");
+        const urgEl = document.getElementById("ntUrgentCount");
+        const totEl = document.getElementById("ntTotalCount");
+        if (uEl) uEl.textContent = unreadTotal;
+        if (urgEl) urgEl.textContent = urgentTotal;
+        if (totEl) totEl.textContent = all.length;
+
+        const filtered = all.filter((n) => {
+          if (activeFilter === "unread") return n.unread;
+          if (activeFilter === "urgent") return n.urgent;
+          return true;
+        });
+
+        const container = document.getElementById("ntListContainer");
+        if (!container) return;
+
+        if (filtered.length === 0) {
+          container.innerHTML = `
+            <div class="nt-empty">
+              No notifications in this view yet. Book a slot, charge an EV, or exit a vehicle to see live alerts here!
+            </div>
+          `;
+          return;
+        }
+
+        container.innerHTML = filtered
+          .map((n) => {
+            const cls = n.urgent ? "urgent" : n.unread ? "unread" : "";
+            const tLow = n.title.toLowerCase();
+            const icon = n.urgent ? "⚠️" : tLow.includes("charged") ? "🔋" : tLow.includes("ev") ? "⚡" : tLow.includes("parked out") ? "🚘" : "✅";
+            return `
+              <div class="nt-item ${cls}" data-id="${n.id}">
+                <div class="nt-item-left">
+                  <div class="nt-item-badge">${icon}</div>
+                  <div>
+                    <div class="nt-item-title">
+                      <span>${n.title}</span>
+                      ${n.unread ? `<span class="nt-new-dot">NEW</span>` : ""}
+                    </div>
+                    <div class="nt-item-msg">${n.message}</div>
+                  </div>
+                </div>
+                <div class="nt-item-time">${n.time || "Just now"}</div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      document.addEventListener("click", (e) => {
+        const tab = e.target.closest(".nt-tab");
+        if (tab) {
+          document.querySelectorAll(".nt-tab").forEach((b) => b.classList.remove("active"));
+          tab.classList.add("active");
+          activeFilter = tab.getAttribute("data-filter") || "all";
+          renderNotifications();
+          return;
+        }
+
+        const itemEl = e.target.closest(".nt-item");
+        if (itemEl) {
+          const id = Number(itemEl.getAttribute("data-id"));
+          const updated = getNotifs().map((item) =>
+            item.id === id ? { ...item, unread: false } : item
+          );
+          saveNotifs(updated);
+          renderNotifications();
+          return;
+        }
+
+        if (e.target && e.target.id === "markAllReadBtn") {
+          const updated = getNotifs().map((n) => ({ ...n, unread: false }));
+          saveNotifs(updated);
+          renderNotifications();
+          return;
+        }
+
+        if (e.target && e.target.id === "clearAllNotifsBtn") {
+          const { clearedKey } = getUserInfo();
+          const current = getNotifs();
+          const cleared = getClearedEvents();
+          current.forEach((n) => { if (n.eventKey) cleared.add(n.eventKey); });
+          localStorage.setItem(clearedKey, JSON.stringify(Array.from(cleared)));
+          saveNotifs([]);
+          renderNotifications();
+        }
+      });
+
+      window.addEventListener("load", renderNotifications);
+      setTimeout(renderNotifications, 150);
+      setInterval(renderNotifications, 2000);
+    })();
+  </script>
+  <script src="../js/api-sync.js"></script>
+</body>
+</html>

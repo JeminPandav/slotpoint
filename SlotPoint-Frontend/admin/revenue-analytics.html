@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PARKVEX — Admin Revenue Analytics</title>
+  <style>
+    .rv-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .rv-stat-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+    .rv-stat-ico {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .rv-stat-card strong {
+      display: block;
+      font-size: 21px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .rv-stat-card span {
+      font-size: 12px;
+      color: #64748b;
+    }
+    .rv-charts-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .rv-bar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 8px;
+    }
+    .rv-bar-item label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+    .rv-track {
+      width: 100%;
+      height: 12px;
+      background: #f1f5f9;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .rv-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+    .rv-badge-live {
+      background: #dcfce7;
+      color: #059669;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .rv-badge-done {
+      background: #e2e8f0;
+      color: #475569;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    @media (max-width: 1024px) {
+      .rv-metrics { grid-template-columns: repeat(2, 1fr); }
+      .rv-charts-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .rv-metrics { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <!-- DARK TEAL HERO BANNER -->
+    <section class="ad-hero">
+      <div>
+        <h2>Admin <span>Revenue & Financial Analytics</span></h2>
+        <p>Live collection breakdown across Two-Wheeler, Four-Wheeler, EV Charging, and Violation Penalties (₹).</p>
+      </div>
+      <button type="button" id="rvExportCsvBtn" class="ad-btn-green">📥 Download Revenue CSV</button>
+    </section>
+
+    <!-- 4 LIVE REVENUE METRIC CARDS -->
+    <section class="rv-metrics">
+      <div class="rv-stat-card">
+        <div class="rv-stat-ico" style="background:#dcfce7;">💰</div>
+        <div>
+          <strong id="rvGrandTotal" style="color:#059669;">₹0.00</strong>
+          <span>Total Revenue Collected</span>
+        </div>
+      </div>
+
+      <div class="rv-stat-card">
+        <div class="rv-stat-ico" style="background:#dbeafe;">🅿️</div>
+        <div>
+          <strong id="rvParkingRev" style="color:#2563eb;">₹0.00</strong>
+          <span>2W + 4W Parking Revenue</span>
+        </div>
+      </div>
+
+      <div class="rv-stat-card">
+        <div class="rv-stat-ico" style="background:#fef3c7;">⚡</div>
+        <div>
+          <strong id="rvEvRev" style="color:#d97706;">₹0.00</strong>
+          <span>EV Charging Revenue</span>
+        </div>
+      </div>
+
+      <div class="rv-stat-card">
+        <div class="rv-stat-ico" style="background:#fee2e2;">⚠️</div>
+        <div>
+          <strong id="rvPenaltyRev" style="color:#dc2626;">₹0.00</strong>
+          <span>Resolved Violation Fines</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CHARTS ROW: CATEGORY REVENUE BARS + LIVE TREND CURVE -->
+    <section class="rv-charts-grid">
+      <div class="ad-panel">
+        <div class="ad-panel-head">
+          <h3>📊 Category-Wise Revenue Share</h3>
+          <span style="font-size:11.5px;font-weight:700;color:#059669;background:#ecfdf5;padding:3px 10px;border-radius:999px;">● Live Sync</span>
+        </div>
+
+        <div class="rv-bar-list">
+          <div class="rv-bar-item">
+            <label><span>🚗 Four-Wheeler Parking</span><span id="rvFourLabel">₹0.00 (0%)</span></label>
+            <div class="rv-track"><div class="rv-fill" id="rvFourBar" style="width:0%;background:#10b981;"></div></div>
+          </div>
+
+          <div class="rv-bar-item">
+            <label><span>🛵 Two-Wheeler Parking</span><span id="rvTwoLabel">₹0.00 (0%)</span></label>
+            <div class="rv-track"><div class="rv-fill" id="rvTwoBar" style="width:0%;background:#0ea5e9;"></div></div>
+          </div>
+
+          <div class="rv-bar-item">
+            <label><span>⚡ EV Charging Stations</span><span id="rvEvLabel">₹0.00 (0%)</span></label>
+            <div class="rv-track"><div class="rv-fill" id="rvEvBar" style="width:0%;background:#f59e0b;"></div></div>
+          </div>
+
+          <div class="rv-bar-item">
+            <label><span>⚠️ Violation Fines Paid</span><span id="rvFineLabel">₹0.00 (0%)</span></label>
+            <div class="rv-track"><div class="rv-fill" id="rvFineBar" style="width:0%;background:#ef4444;"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ad-panel">
+        <div class="ad-panel-head">
+          <h3>📈 Live Collection Trend</h3>
+          <span style="font-size:11.5px;color:#64748b;font-weight:600;" id="rvTxCountLabel">0 Transactions</span>
+        </div>
+
+        <svg width="100%" height="155" viewBox="0 0 320 135">
+          <line x1="20" y1="25" x2="310" y2="25" stroke="#e2e8f0" stroke-dasharray="4" />
+          <line x1="20" y1="68" x2="310" y2="68" stroke="#e2e8f0" stroke-dasharray="4" />
+          <line x1="20" y1="112" x2="310" y2="112" stroke="#e2e8f0" />
+          <polyline id="rvTrendPolyline" fill="none" stroke="#10b981" stroke-width="3.5" stroke-linecap="round" points="35,112 80,112 125,112 170,112 215,112 260,112 305,112" />
+        </svg>
+        <p style="text-align:center;font-size:11.5px;color:#64748b;margin-top:4px;">Real-time transaction growth curve</p>
+      </div>
+    </section>
+
+    <!-- LIVE FINANCIAL LEDGER TABLE -->
+    <section class="ad-panel" style="margin-top:20px;">
+      <div class="ad-panel-head">
+        <h3>🧾 Live Revenue Transaction Ledger</h3>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table class="ad-table">
+          <thead>
+            <tr>
+              <th>Ticket ID</th>
+              <th>Customer</th>
+              <th>Vehicle No</th>
+              <th>Category</th>
+              <th>Slot</th>
+              <th>Payment Mode</th>
+              <th>Amount</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="rvLedgerBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/admin-layout.js"></script>
+  <script>
+    window.addEventListener("load", () => {
+      const LABELS = { two: "Two-Wheeler", four: "Four-Wheeler", ev: "EV Charging" };
+
+      function getAllTransactions() {
+        const active = (JSON.parse(localStorage.getItem("parkvex_vehicles")) || []).map((v) => ({
+          ...v,
+          status: "Active"
+        }));
+        const history = (JSON.parse(localStorage.getItem("parkvex_history")) || []).map((v) => ({
+          ...v,
+          status: "Completed"
+        }));
+        return [...active, ...history];
+      }
+
+      function renderRevenue() {
+        const allTx = getAllTransactions();
+        const violations = JSON.parse(localStorage.getItem("parkvex_violations")) || [];
+
+        const fourSum = allTx.filter((t) => t.type === "four").reduce((s, t) => s + Number(t.fee || 0), 0);
+        const twoSum = allTx.filter((t) => t.type === "two").reduce((s, t) => s + Number(t.fee || 0), 0);
+        const evSum = allTx.filter((t) => t.type === "ev").reduce((s, t) => s + Number(t.fee || 0), 0);
+        const fineSum = violations.filter((v) => v.resolved).reduce((s, v) => s + Number(v.fine || 0), 0);
+
+        const parkingTotal = fourSum + twoSum;
+        const grandTotal = parkingTotal + evSum + fineSum;
+
+        document.getElementById("rvGrandTotal").textContent = `₹${grandTotal.toFixed(2)}`;
+        document.getElementById("rvParkingRev").textContent = `₹${parkingTotal.toFixed(2)}`;
+        document.getElementById("rvEvRev").textContent = `₹${evSum.toFixed(2)}`;
+        document.getElementById("rvPenaltyRev").textContent = `₹${fineSum.toFixed(2)}`;
+        document.getElementById("rvTxCountLabel").textContent = `${allTx.length} Transaction(s)`;
+
+        function setBar(val, labelId, barId) {
+          const pct = grandTotal > 0 ? Math.round((val / grandTotal) * 100) : 0;
+          document.getElementById(labelId).textContent = `₹${val.toFixed(2)} (${pct}%)`;
+          document.getElementById(barId).style.width = `${pct}%`;
+        }
+
+        setBar(fourSum, "rvFourLabel", "rvFourBar");
+        setBar(twoSum, "rvTwoLabel", "rvTwoBar");
+        setBar(evSum, "rvEvLabel", "rvEvBar");
+        setBar(fineSum, "rvFineLabel", "rvFineBar");
+
+        // Build cumulative trend points from recent transactions
+        const recent7 = allTx.slice(0, 7).reverse();
+        const xCoords = [35, 80, 125, 170, 215, 260, 305];
+        if (recent7.length === 0) {
+          document.getElementById("rvTrendPolyline").setAttribute("points", "35,112 80,112 125,112 170,112 215,112 260,112 305,112");
+        } else {
+          let running = 0;
+          const series = recent7.map((t) => {
+            running += Number(t.fee || 0);
+            return running;
+          });
+          while (series.length < 7) series.unshift(0);
+          const maxVal = Math.max(...series, 50);
+          const pts = series.map((v, i) => `${xCoords[i]},${(112 - (v / maxVal) * 85).toFixed(1)}`).join(" ");
+          document.getElementById("rvTrendPolyline").setAttribute("points", pts);
+        }
+
+        const tbody = document.getElementById("rvLedgerBody");
+        if (allTx.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;color:#64748b;padding:24px;">No revenue transactions recorded yet.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = allTx
+          .map(
+            (t) => `
+            <tr>
+              <td><strong>#${t.ticketId}</strong></td>
+              <td>${t.ownerName || "Customer"}</td>
+              <td><strong>${t.vehicleNumber}</strong></td>
+              <td>${LABELS[t.type] || t.type} (${t.hours || 1} hr)</td>
+              <td>${t.slotCode}</td>
+              <td>${t.paidVia || "Direct Pay"}</td>
+              <td><strong style="color:#059669;">₹${Number(t.fee).toFixed(2)}</strong></td>
+              <td><span class="${t.status === "Active" ? "rv-badge-live" : "rv-badge-done"}">${t.status}</span></td>
+            </tr>
+          `
+          )
+          .join("");
+      }
+
+      document.getElementById("rvExportCsvBtn").addEventListener("click", () => {
+        const allTx = getAllTransactions();
+        const rows = [["Ticket ID", "Customer", "Vehicle No", "Category", "Slot", "Hours", "Amount Paid", "Status"]];
+        allTx.forEach((t) => {
+          rows.push([t.ticketId, t.ownerName, t.vehicleNumber, t.type, t.slotCode, t.hours || 1, t.fee, t.status]);
+        });
+        const csv = rows.map((r) => r.join(",")).join("\n");
+        const blob = new Blob([csv], { type: "text/csv" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `PARKVEX_Revenue_Report_${new Date().toISOString().slice(0, 10)}.csv`;
+        a.click();
+      });
+
+      window.addEventListener("storage", renderRevenue);
+      renderRevenue();
+    });
+  </script>
+<script src="../js/api-sync.js"></script></body>
+</html>

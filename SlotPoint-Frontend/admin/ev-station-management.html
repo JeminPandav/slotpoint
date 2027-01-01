@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PARKVEX — Admin EV Station Management</title>
+  <style>
+    .ev-ad-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .ev-ad-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+    .ev-ad-ico {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .ev-ad-card strong {
+      display: block;
+      font-size: 21px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .ev-ad-card span {
+      font-size: 12px;
+      color: #64748b;
+    }
+    .ev-ad-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .ev-ad-select, .ev-ad-input {
+      padding: 8px 13px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      background: #f8fafc;
+      color: #0f172a;
+      outline: none;
+    }
+    .ev-ad-tab {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1.5px solid #e2e8f0;
+      background: #f8fafc;
+      color: #475569;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .ev-ad-tab.active {
+      background: #10b981;
+      border-color: #10b981;
+      color: #ffffff;
+    }
+    .ev-ad-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .ev-bay-box {
+      border-radius: 14px;
+      padding: 14px;
+      border: 1.5px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .ev-bay-box.free { background: #f0fdf4; border-color: #86efac; }
+    .ev-bay-box.charging { background: #eff6ff; border-color: #93c5fd; }
+    .ev-bay-box.offline { background: #fef3c7; border-color: #fcd34d; }
+    .ev-bay-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .ev-bay-id {
+      font-size: 15px;
+      font-weight: 800;
+      color: #07303f;
+    }
+    .ev-pill {
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .pill-free { background: #dcfce7; color: #059669; }
+    .pill-chg { background: #dbeafe; color: #1d4ed8; }
+    .pill-off { background: #fde68a; color: #b45309; }
+    .ev-meta {
+      font-size: 12px;
+      color: #475569;
+      line-height: 1.45;
+    }
+    .ev-btn-act {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: none;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    @media (max-width: 1100px) {
+      .ev-ad-metrics { grid-template-columns: repeat(2, 1fr); }
+      .ev-ad-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .ev-ad-metrics { grid-template-columns: 1fr; }
+      .ev-ad-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <!-- DARK TEAL HERO BANNER -->
+    <section class="ad-hero">
+      <div>
+        <h2>Admin <span>EV Station Management</span> (1,000 Bays)</h2>
+        <p>Monitor live DC/AC fast chargers (E1–E1000), force-stop active sessions, or toggle charger maintenance.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button type="button" id="evEnableAllBtn" class="ad-btn-green">⚡ Enable All Chargers</button>
+      </div>
+    </section>
+
+    <!-- 4 LIVE EV METRIC CARDS -->
+    <section class="ev-ad-metrics">
+      <div class="ev-ad-card">
+        <div class="ev-ad-ico" style="background:#dcfce7;">⚡</div>
+        <div>
+          <strong id="evAdFree" style="color:#059669;">1,000</strong>
+          <span>Available EV Chargers</span>
+        </div>
+      </div>
+
+      <div class="ev-ad-card">
+        <div class="ev-ad-ico" style="background:#dbeafe;">🔋</div>
+        <div>
+          <strong id="evAdActive" style="color:#2563eb;">0</strong>
+          <span>Vehicles Charging Now</span>
+        </div>
+      </div>
+
+      <div class="ev-ad-card">
+        <div class="ev-ad-ico" style="background:#fef3c7;">💰</div>
+        <div>
+          <strong id="evAdRev" style="color:#d97706;">₹0.00</strong>
+          <span>Total EV Charging Revenue</span>
+        </div>
+      </div>
+
+      <div class="ev-ad-card">
+        <div class="ev-ad-ico" style="background:#fee2e2;">🛠️</div>
+        <div>
+          <strong id="evAdMaint" style="color:#dc2626;">0</strong>
+          <span>Offline / Maintenance</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE EV CHARGER GRID (20-BY-20 ZONES) -->
+    <section class="ad-panel" style="margin-top:20px;">
+      <div class="ad-panel-head">
+        <h3>🔌 Live EV Charging Grid (E1 – E1000)</h3>
+        <div class="ev-ad-bar">
+          <select id="evAdRangeSelect" class="ev-ad-select"></select>
+          <input type="text" id="evAdSearch" class="ev-ad-input" placeholder="Search Bay (e.g. E12)..." />
+          <button type="button" class="ev-ad-tab active" data-filter="all">All</button>
+          <button type="button" class="ev-ad-tab" data-filter="free">Available</button>
+          <button type="button" class="ev-ad-tab" data-filter="charging">Charging</button>
+          <button type="button" class="ev-ad-tab" data-filter="offline">Offline</button>
+        </div>
+      </div>
+
+      <div class="ev-ad-grid" id="evAdGrid"></div>
+    </section>
+  </main>
+
+  <script src="../js/admin-layout.js"></script>
+  <script>
+    window.addEventListener("load", () => {
+      const GROUP_SIZE = 20;
+      const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+      const MAINT_KEY = "parkvex_maint_slots";
+      let statusFilter = "all";
+      const rangeSelect = document.getElementById("evAdRangeSelect");
+
+      let gIdx = 0;
+      for (let s = 1; s <= 1000; s += GROUP_SIZE) {
+        const e = Math.min(s + GROUP_SIZE - 1, 1000);
+        const lbl = gIdx < 26 ? `Zone ${LETTERS[gIdx]}` : `Block ${gIdx + 1}`;
+        const opt = document.createElement("option");
+        opt.value = s;
+        opt.textContent = `${lbl} : E${s} – E${e}`;
+        rangeSelect.appendChild(opt);
+        gIdx++;
+      }
+
+      function getMaintSet() {
+        return new Set(JSON.parse(localStorage.getItem(MAINT_KEY)) || []);
+      }
+
+      function saveMaintSet(s) {
+        localStorage.setItem(MAINT_KEY, JSON.stringify(Array.from(s)));
+      }
+
+      function getPowerLabel(num) {
+        if (num <= 300) return "120kW DC Fast";
+        if (num <= 700) return "60kW DC Rapid";
+        return "22kW AC Type-2";
+      }
+
+      function renderEvAdmin() {
+        const vehicles = JSON.parse(localStorage.getItem("parkvex_vehicles")) || [];
+        const history = JSON.parse(localStorage.getItem("parkvex_history")) || [];
+        const evActive = vehicles.filter((v) => v.type === "ev");
+        const evMap = new Map(evActive.map((v) => [v.slotCode.toUpperCase(), v]));
+        const maintSet = getMaintSet();
+
+        const evOfflineCount = Array.from(maintSet).filter((c) => c.startsWith("E")).length;
+        const evRevActive = evActive.reduce((s, v) => s + Number(v.fee || 0), 0);
+        const evRevPast = history.filter((v) => v.type === "ev").reduce((s, v) => s + Number(v.fee || 0), 0);
+
+        document.getElementById("evAdActive").textContent = evActive.length.toLocaleString();
+        document.getElementById("evAdFree").textContent = Math.max(0, 1000 - evActive.length - evOfflineCount).toLocaleString();
+        document.getElementById("evAdMaint").textContent = evOfflineCount.toLocaleString();
+        document.getElementById("evAdRev").textContent = `₹${(evRevActive + evRevPast).toFixed(2)}`;
+
+        const startNum = Number(rangeSelect.value) || 1;
+        const q = document.getElementById("evAdSearch").value.trim().toUpperCase();
+        const items = [];
+
+        if (q) {
+          for (let i = 1; i <= 1000; i++) {
+            const code = `E${i}`;
+            if (code.includes(q)) {
+              items.push({ num: i, code });
+              if (items.length >= 20) break;
+            }
+          }
+        } else {
+          for (let i = startNum; i < startNum + GROUP_SIZE && i <= 1000; i++) {
+            items.push({ num: i, code: `E${i}` });
+          }
+        }
+
+        const filtered = items.filter(({ code }) => {
+          const isChg = evMap.has(code);
+          const isOff = maintSet.has(code);
+          if (statusFilter === "free") return !isChg && !isOff;
+          if (statusFilter === "charging") return isChg;
+          if (statusFilter === "offline") return isOff && !isChg;
+          return true;
+        });
+
+        const grid = document.getElementById("evAdGrid");
+        if (filtered.length === 0) {
+          grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:#64748b;padding:24px;">No EV chargers match this filter.</p>`;
+          return;
+        }
+
+        grid.innerHTML = filtered
+          .map(({ num, code }) => {
+            const veh = evMap.get(code);
+            const isOff = maintSet.has(code);
+            const power = getPowerLabel(num);
+
+            if (veh) {
+              return `
+                <div class="ev-bay-box charging">
+                  <div>
+                    <div class="ev-bay-top">
+                      <span class="ev-bay-id">⚡ ${code}</span>
+                      <span class="ev-pill pill-chg">Charging</span>
+                    </div>
+                    <div class="ev-meta" style="margin-top:8px;">
+                      <strong>${veh.vehicleNumber}</strong><br/>
+                      <span>${veh.ownerName}</span><br/>
+                      <span>${power} • ₹${Number(veh.fee).toFixed(2)}</span>
+                    </div>
+                  </div>
+                  <button type="button" class="ev-btn-act" style="background:#ef4444;color:#fff;" data-stop-ev="${veh.ticketId}">
+                    Stop & Release
+                  </button>
+                </div>
+              `;
+            }
+
+            if (isOff) {
+              return `
+                <div class="ev-bay-box offline">
+                  <div>
+                    <div class="ev-bay-top">
+                      <span class="ev-bay-id">⚡ ${code}</span>
+                      <span class="ev-pill pill-off">Offline</span>
+                    </div>
+                    <div class="ev-meta" style="margin-top:8px;">
+                      <strong>${power}</strong><br/>
+                      <span>Charger locked by Admin</span>
+                    </div>
+                  </div>
+                  <button type="button" class="ev-btn-act" style="background:#07303f;color:#fff;" data-toggle-ev="${code}">
+                    ⚡ Set Online
+                  </button>
+                </div>
+              `;
+            }
+
+            return `
+              <div class="ev-bay-box free">
+                <div>
+                  <div class="ev-bay-top">
+                    <span class="ev-bay-id">⚡ ${code}</span>
+                    <span class="ev-pill pill-free">Available</span>
+                  </div>
+                  <div class="ev-meta" style="margin-top:8px;">
+                    <strong>${power}</strong><br/>
+                    <span>Rate: ₹80/hr • Ready</span>
+                  </div>
+                </div>
+                <button type="button" class="ev-btn-act" style="background:#e2e8f0;color:#334155;" data-toggle-ev="${code}">
+                  🛠️ Set Offline
+                </button>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      rangeSelect.addEventListener("change", renderEvAdmin);
+      document.getElementById("evAdSearch").addEventListener("input", renderEvAdmin);
+
+      document.addEventListener("click", (e) => {
+        const tab = e.target.closest(".ev-ad-tab");
+        if (tab) {
+          document.querySelectorAll(".ev-ad-tab").forEach((t) => t.classList.remove("active"));
+          tab.classList.add("active");
+          statusFilter = tab.getAttribute("data-filter");
+          renderEvAdmin();
+          return;
+        }
+
+        const stopBtn = e.target.closest("[data-stop-ev]");
+        if (stopBtn) {
+          const ticketId = stopBtn.getAttribute("data-stop-ev");
+          let vehicles = JSON.parse(localStorage.getItem("parkvex_vehicles")) || [];
+          const target = vehicles.find((v) => v.ticketId === ticketId);
+          if (target) {
+            const history = JSON.parse(localStorage.getItem("parkvex_history")) || [];
+            history.unshift({ ...target, exitedAt: new Date().toLocaleString() + " (Admin)" });
+            localStorage.setItem("parkvex_history", JSON.stringify(history));
+          }
+          vehicles = vehicles.filter((v) => v.ticketId !== ticketId);
+          localStorage.setItem("parkvex_vehicles", JSON.stringify(vehicles));
+          renderEvAdmin();
+          return;
+        }
+
+        const togBtn = e.target.closest("[data-toggle-ev]");
+        if (togBtn) {
+          const code = togBtn.getAttribute("data-toggle-ev");
+          const s = getMaintSet();
+          if (s.has(code)) s.delete(code);
+          else s.add(code);
+          saveMaintSet(s);
+          renderEvAdmin();
+          return;
+        }
+
+        if (e.target.id === "evEnableAllBtn") {
+          const s = getMaintSet();
+          Array.from(s).forEach((c) => {
+            if (c.startsWith("E")) s.delete(c);
+          });
+          saveMaintSet(s);
+          renderEvAdmin();
+        }
+      });
+
+      window.addEventListener("storage", renderEvAdmin);
+      renderEvAdmin();
+    });
+  </script>
+<script src="../js/api-sync.js"></script></body>
+</html>

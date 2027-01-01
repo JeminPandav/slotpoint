@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SlotPoint — Admin Dashboard</title>
+  <link rel="stylesheet" href="../admin-css/admin-dashboard.css" />
+</head>
+<body>
+  <main>
+    <div class="ad-wrap">
+      <!-- PAGE HEADER + AUTO LIVE DATE -->
+      <div class="ad-title-row">
+        <div>
+          <h1>Admin Dashboard</h1>
+          <p>Complete real-time overview of SlotPoint Smart Parking &amp; EV platform</p>
+        </div>
+        <div class="ad-date-pill">
+          <span>📅</span>
+          <span id="adminLiveDate">Fri, 01 Jan 2027</span>
+        </div>
+      </div>
+
+      <!-- ROW 1: 4 SPARKLINE KPI CARDS -->
+      <section class="ad-kpi-grid">
+        <div class="ad-kpi-card">
+          <div>
+            <div class="ad-kpi-icon" style="background:#dbeafe; color:#2563eb;">👥</div>
+            <div class="ad-kpi-num" id="adTotalUsers">0</div>
+            <div class="ad-kpi-lbl">Total Registered Users</div>
+            <div class="ad-kpi-delta" style="color:#10b981;">↑ Live User Accounts</div>
+          </div>
+          <svg class="ad-spark-svg" viewBox="0 0 180 36" preserveAspectRatio="none">
+            <path d="M0 32 L30 25 L60 28 L90 17 L120 22 L150 10 L180 15 L180 36 L0 36 Z" fill="rgba(16,185,129,0.18)" />
+            <path d="M0 32 L30 25 L60 28 L90 17 L120 22 L150 10 L180 15" fill="none" stroke="#10b981" stroke-width="2.2" />
+          </svg>
+        </div>
+
+        <div class="ad-kpi-card">
+          <div>
+            <div class="ad-kpi-icon" style="background:#dcfce7; color:#059669;">🚗</div>
+            <div class="ad-kpi-num" id="adTotalBookings">0</div>
+            <div class="ad-kpi-lbl">Total Bookings</div>
+            <div class="ad-kpi-delta" style="color:#2563eb;" id="adActiveSub">0 Active Now</div>
+          </div>
+          <svg class="ad-spark-svg" viewBox="0 0 180 36" preserveAspectRatio="none">
+            <path d="M0 30 L35 23 L70 26 L105 15 L140 20 L180 8 L180 36 L0 36 Z" fill="rgba(37,99,235,0.16)" />
+            <path d="M0 30 L35 23 L70 26 L105 15 L140 20 L180 8" fill="none" stroke="#2563eb" stroke-width="2.2" />
+          </svg>
+        </div>
+
+        <div class="ad-kpi-card">
+          <div>
+            <div class="ad-kpi-icon" style="background:#f3e8ff; color:#7c3aed;">₹</div>
+            <div class="ad-kpi-num" id="adTotalRevenue">₹0.00</div>
+            <div class="ad-kpi-lbl">Total Revenue</div>
+            <div class="ad-kpi-delta" style="color:#10b981;" id="adEvRevSub">EV Share: ₹0</div>
+          </div>
+          <svg class="ad-spark-svg" viewBox="0 0 180 36" preserveAspectRatio="none">
+            <path d="M0 33 L30 27 L65 19 L100 23 L140 12 L180 15 L180 36 L0 36 Z" fill="rgba(245,158,11,0.18)" />
+            <path d="M0 33 L30 27 L65 19 L100 23 L140 12 L180 15" fill="none" stroke="#f59e0b" stroke-width="2.2" />
+          </svg>
+        </div>
+
+        <div class="ad-kpi-card">
+          <div>
+            <div class="ad-kpi-icon" style="background:#fef3c7; color:#d97706;">📍</div>
+            <div class="ad-kpi-num">3,000</div>
+            <div class="ad-kpi-lbl">Total Smart Bays</div>
+            <div class="ad-kpi-delta" style="color:#10b981;">1K 4W • 1K 2W • 1K EV</div>
+          </div>
+          <svg class="ad-spark-svg" viewBox="0 0 180 36" preserveAspectRatio="none">
+            <path d="M0 31 L40 27 L80 22 L120 18 L155 10 L180 13 L180 36 L0 36 Z" fill="rgba(5,150,105,0.18)" />
+            <path d="M0 31 L40 27 L80 22 L120 18 L155 10 L180 13" fill="none" stroke="#059669" stroke-width="2.2" />
+          </svg>
+        </div>
+      </section>
+
+      <!-- ROW 2: REVENUE OVERVIEW + OCCUPANCY RATE -->
+      <section class="ad-two-col">
+        <div class="ad-panel">
+          <div class="ad-panel-head">
+            <h3>📈 Revenue Overview</h3>
+            <span class="ad-pill-tag">Last 7 Days ▾</span>
+          </div>
+          <div style="margin-bottom:10px;">
+            <strong id="adChartRevBig" style="font-size:24px; font-weight:800; color:#0f172a;">₹0.00</strong>
+            <span style="font-size:12px; color:#10b981; font-weight:700; margin-left:8px;">● Live Synced</span>
+          </div>
+
+          <svg viewBox="0 0 460 155" width="100%" height="155" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="adRevGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#10b981" stop-opacity="0.28"/>
+                <stop offset="100%" stop-color="#10b981" stop-opacity="0.02"/>
+              </linearGradient>
+            </defs>
+            <line x1="40" y1="20" x2="448" y2="20" stroke="#f1f5f9" />
+            <line x1="40" y1="57" x2="448" y2="57" stroke="#f1f5f9" />
+            <line x1="40" y1="95" x2="448" y2="95" stroke="#f1f5f9" />
+            <line x1="40" y1="132" x2="448" y2="132" stroke="#e2e8f0" />
+
+            <text x="6" y="24" font-size="10.5" fill="#64748b" font-weight="600">₹5K</text>
+            <text x="6" y="61" font-size="10.5" fill="#64748b" font-weight="600">₹3K</text>
+            <text x="6" y="99" font-size="10.5" fill="#64748b" font-weight="600">₹1K</text>
+            <text x="16" y="135" font-size="10.5" fill="#64748b" font-weight="600">0</text>
+
+            <path id="adRevArea" d="M48 132 L113 132 L178 132 L243 132 L308 132 L373 132 L438 132 L438 132 L48 132 Z" fill="url(#adRevGrad)" />
+            <path id="adRevLine" d="M48 132 L113 132 L178 132 L243 132 L308 132 L373 132 L438 132" fill="none" stroke="#10b981" stroke-width="2.8" stroke-linecap="round" />
+            <g id="adRevDots"></g>
+
+            <text x="38" y="149" font-size="11" fill="#475569" font-weight="600">Mon</text>
+            <text x="104" y="149" font-size="11" fill="#475569" font-weight="600">Tue</text>
+            <text x="167" y="149" font-size="11" fill="#475569" font-weight="600">Wed</text>
+            <text x="234" y="149" font-size="11" fill="#475569" font-weight="600">Thu</text>
+            <text x="301" y="149" font-size="11" fill="#475569" font-weight="600">Fri</text>
+            <text x="364" y="149" font-size="11" fill="#475569" font-weight="600">Sat</text>
+            <text x="427" y="149" font-size="11" fill="#475569" font-weight="600">Sun</text>
+          </svg>
+        </div>
+
+        <div class="ad-panel">
+          <div class="ad-panel-head">
+            <h3><span style="background:#07303f;color:#fff;width:22px;height:22px;border-radius:50%;display:inline-grid;place-items:center;font-size:12px;">P</span> Occupancy Rate</h3>
+            <a href="occupancy-analytics.html" class="ad-view-link">Analytics →</a>
+          </div>
+
+          <div class="ad-occ-split">
+            <div style="position:relative; width:146px; height:146px; display:grid; place-items:center;">
+              <svg width="146" height="146" viewBox="0 0 146 146">
+                <circle cx="73" cy="73" r="56" fill="none" stroke="#e2e8f0" stroke-width="16" />
+                <circle id="adOccRing" cx="73" cy="73" r="56" fill="none" stroke="#10b981" stroke-width="16"
+                  stroke-dasharray="351.8" stroke-dashoffset="0" transform="rotate(-90 73 73)" />
+              </svg>
+              <div style="position:absolute; text-align:center;">
+                <strong id="adOccPct" style="font-size:26px; font-weight:800; color:#0f172a; display:block;">0%</strong>
+                <span style="font-size:11px; color:#64748b; font-weight:600;">Active Load</span>
+              </div>
+            </div>
+
+            <div class="ad-legend-col">
+              <div class="ad-legend-item"><span><i class="ad-dot" style="background:#ef4444;"></i>Occupied</span><strong id="adLegOcc">0</strong></div>
+              <div class="ad-legend-item"><span><i class="ad-dot" style="background:#10b981;"></i>Available</span><strong id="adLegAvail">3,000</strong></div>
+              <div class="ad-legend-item"><span><i class="ad-dot" style="background:#f59e0b;"></i>Reserved</span><strong id="adLegRes">0</strong></div>
+              <div class="ad-legend-item"><span><i class="ad-dot" style="background:#2563eb;"></i>EV Charging</span><strong id="adLegEv">0</strong></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ROW 3: PARKING ANALYTICS + EV CHARGING REVENUE -->
+      <section class="ad-two-col-equal">
+        <div class="ad-panel">
+          <div class="ad-panel-head">
+            <h3>🅿️ Parking Analytics</h3>
+            <div style="display:flex; gap:12px; font-size:11.5px; font-weight:700;">
+              <span style="color:#10b981;">● Bookings</span>
+              <span style="color:#2563eb;">● Completed</span>
+            </div>
+          </div>
+
+          <svg id="adBarChart" viewBox="0 0 420 130" width="100%" height="130" preserveAspectRatio="none">
+            <line x1="28" y1="20" x2="410" y2="20" stroke="#f1f5f9" />
+            <line x1="28" y1="65" x2="410" y2="65" stroke="#f1f5f9" />
+            <line x1="28" y1="110" x2="410" y2="110" stroke="#e2e8f0" />
+            <g id="adBarGroup"></g>
+            <text x="42" y="125" font-size="10.5" fill="#475569" font-weight="600">Mon</text>
+            <text x="96" y="125" font-size="10.5" fill="#475569" font-weight="600">Tue</text>
+            <text x="150" y="125" font-size="10.5" fill="#475569" font-weight="600">Wed</text>
+            <text x="204" y="125" font-size="10.5" fill="#475569" font-weight="600">Thu</text>
+            <text x="258" y="125" font-size="10.5" fill="#475569" font-weight="600">Fri</text>
+            <text x="312" y="125" font-size="10.5" fill="#475569" font-weight="600">Sat</text>
+            <text x="366" y="125" font-size="10.5" fill="#475569" font-weight="600">Sun</text>
+          </svg>
+        </div>
+
+        <div class="ad-panel">
+          <div class="ad-panel-head">
+            <h3>⚡ EV Charging Revenue</h3>
+            <a href="ev-revenue-analytics.html" class="ad-view-link">EV Report →</a>
+          </div>
+
+          <svg viewBox="0 0 420 130" width="100%" height="130" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="adEvGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2563eb" stop-opacity="0.24"/>
+                <stop offset="100%" stop-color="#2563eb" stop-opacity="0.02"/>
+              </linearGradient>
+            </defs>
+            <line x1="36" y1="20" x2="405" y2="20" stroke="#f1f5f9" />
+            <line x1="36" y1="65" x2="405" y2="65" stroke="#f1f5f9" />
+            <line x1="36" y1="110" x2="405" y2="110" stroke="#e2e8f0" />
+
+            <text x="6" y="24" font-size="10" fill="#64748b" font-weight="600">₹3K</text>
+            <text x="6" y="68" font-size="10" fill="#64748b" font-weight="600">₹1.5K</text>
+            <text x="16" y="113" font-size="10" fill="#64748b" font-weight="600">0</text>
+
+            <path id="adEvArea" d="M48 110 L104 110 L160 110 L216 110 L272 110 L328 110 L384 110 L384 110 L48 110 Z" fill="url(#adEvGrad)" />
+            <path id="adEvLine" d="M48 110 L104 110 L160 110 L216 110 L272 110 L328 110 L384 110" fill="none" stroke="#2563eb" stroke-width="2.6" stroke-linecap="round" />
+            <g id="adEvDots"></g>
+
+            <text x="38" y="125" font-size="10.5" fill="#475569" font-weight="600">Mon</text>
+            <text x="95" y="125" font-size="10.5" fill="#475569" font-weight="600">Tue</text>
+            <text x="149" y="125" font-size="10.5" fill="#475569" font-weight="600">Wed</text>
+            <text x="206" y="125" font-size="10.5" fill="#475569" font-weight="600">Thu</text>
+            <text x="263" y="125" font-size="10.5" fill="#475569" font-weight="600">Fri</text>
+            <text x="318" y="125" font-size="10.5" fill="#475569" font-weight="600">Sat</text>
+            <text x="373" y="125" font-size="10.5" fill="#475569" font-weight="600">Sun</text>
+          </svg>
+        </div>
+      </section>
+
+      <!-- ROW 4: RECENT ACTIVITIES + QUICK MANAGEMENT -->
+      <section class="ad-two-col">
+        <div class="ad-panel">
+          <div class="ad-panel-head">
+            <h3>🕒 Recent Activities</h3>
+            <a href="booking-analytics.html" class="ad-view-link">View All →</a>
+          </div>
+
+          <div class="ad-act-list" id="adRecentActivities">
+            <div class="ad-act-row">
+              <div class="ad-act-left">
+                <div class="ad-act-ico" style="background:#dcfce7;">✅</div>
+                <div>
+                  <div class="ad-act-title">SlotPoint System Ready</div>
+                  <div class="ad-act-sub">All 3,000 automated bays &amp; EV chargers online</div>
+                </div>
+              </div>
+              <span class="ad-act-time">Live</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ad-panel">
+          <div class="ad-panel-head">
+            <h3>⚙️ Quick Management</h3>
+          </div>
+
+          <div class="ad-qm-grid">
+            <a href="user-management.html" class="ad-qm-tile">
+              <div class="ad-qm-ico" style="background:#2563eb;">👥</div>
+              <span>Manage Users</span>
+            </a>
+            <a href="parking-location-management.html" class="ad-qm-tile">
+              <div class="ad-qm-ico" style="background:#10b981;">📍</div>
+              <span>Locations</span>
+            </a>
+            <a href="admin-parking-slot-management.html" class="ad-qm-tile">
+              <div class="ad-qm-ico" style="background:#0284c7;">🅿️</div>
+              <span>Parking Slots</span>
+            </a>
+            <a href="ev-station-management.html" class="ad-qm-tile">
+              <div class="ad-qm-ico" style="background:#0ea5e9;">⚡</div>
+              <span>EV Stations</span>
+            </a>
+            <a href="pricing-management.html" class="ad-qm-tile">
+              <div class="ad-qm-ico" style="background:#f59e0b;">💰</div>
+              <span>Pricing Rules</span>
+            </a>
+            <a href="admin-violation-management.html" class="ad-qm-tile">
+              <div class="ad-qm-ico" style="background:#ef4444;">⚠️</div>
+              <span>Violations</span>
+            </a>
+            <a href="reports-management.html" class="ad-qm-tile">
+              <div class="ad-qm-ico" style="background:#8b5cf6;">📊</div>
+              <span>View Reports</span>
+            </a>
+            <a href="system-settings.html" class="ad-qm-tile">
+              <div class="ad-qm-ico" style="background:#334155;">🛠️</div>
+              <span>Settings</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="../js/admin-layout.js"></script>
+  <script src="../admin-js/admin-dashboard.js"></script>
+  <script src="../js/api-sync.js"></script>
+</body>
+</html>

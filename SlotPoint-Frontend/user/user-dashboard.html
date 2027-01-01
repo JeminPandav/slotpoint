@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SlotPoint — Smart Parking Dashboard</title>
+  <link rel="stylesheet" href="../css/user-dashboard.css" />
+</head>
+<body data-page="user-dashboard">
+
+  <!-- LEFT SIDEBAR (TRANSPARENT LOGO WITHOUT WHITE BOX) -->
+      <!-- STATIC SIDEBAR (Matches Find Parking & All Inner Pages) -->
+    <aside class="sidebar">
+      <div>
+        <!-- Static SlotPoint SVG Logo -->
+                <!-- Plain Static SlotPoint Logo (No Animation) -->
+        <div style="padding: 2px 4px 10px;">
+          <svg width="208" height="52" viewBox="0 0 285 74" fill="none" xmlns="http://w3.org">
+            <path d="M14 44 C10 22, 32 8, 56 18" stroke="#10b981" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+            <circle cx="36" cy="28" r="15" fill="#0284c7"/>
+            <text x="36" y="34" fill="#ffffff" font-size="18" font-weight="800" font-family="Inter, sans-serif" text-anchor="middle">P</text>
+            <path d="M21 47 L24 40 H48 L51 47 Z" fill="#042628" stroke="#38bdf8" stroke-width="0.9"/>
+            <rect x="17" y="46" width="38" height="9" rx="3.5" fill="#042628" stroke="#10b981" stroke-width="1"/>
+            <circle cx="23" cy="50.5" r="2.2" fill="#10b981"/>
+            <circle cx="49" cy="50.5" r="2.2" fill="#10b981"/>
+            <rect x="29" y="49" width="14" height="3" rx="1" fill="#38bdf8"/>
+            <rect x="59" y="32" width="11" height="22" rx="2.5" fill="#042628" stroke="#10b981" stroke-width="1.1"/>
+            <path d="M64.5 36 L62 43 H66 L63.5 49" stroke="#10b981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M70 38 C76 38, 76 50, 70 50" stroke="#10b981" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <path d="M12 61 Q 44 54 76 61" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <text x="86" y="47" font-size="31" font-weight="800" font-family="Inter, sans-serif" letter-spacing="-0.5">
+              <tspan fill="#ffffff">Slot</tspan><tspan fill="#10b981">Point</tspan>
+            </text>
+            <path d="M88 55 Q 168 50 250 55" stroke="#10b981" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+          </svg>
+        </div>
+
+
+        <nav class="sidebar-nav">
+          <a href="user-dashboard.html" class="nav-link active">
+            <span class="nav-left"><span>🏠</span> Dashboard</span>
+          </a>
+          <a href="find-parking.html" class="nav-link">
+            <span class="nav-left"><span>🔍</span> Find Parking</span>
+          </a>
+          <a href="my-bookings.html" class="nav-link">
+            <span class="nav-left"><span>📅</span> My Bookings</span>
+          </a>
+          <a href="my-vehicles.html" class="nav-link">
+            <span class="nav-left"><span>🚗</span> My Vehicles</span>
+          </a>
+          <a href="ev-charging-stations.html" class="nav-link">
+            <span class="nav-left"><span>⚡</span> EV Charging</span>
+          </a>
+          <a href="notifications.html" class="nav-link">
+            <span class="nav-left"><span>🔔</span> Notifications</span>
+            <span id="sidebarNotifBadge" style="background:#ef4444;color:#fff;font-size:11px;font-weight:800;padding:2px 7px;border-radius:999px;display:none;">0</span>
+          </a>
+          <a href="user-profile.html" class="nav-link">
+            <span class="nav-left"><span>👤</span> My Profile</span>
+          </a>
+          <a href="user-settings.html" class="nav-link">
+            <span class="nav-left"><span>⚙️</span> Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="sidebar-ev-card">
+        <img src="../assets/ev.jpg" alt="EV Station" onerror="this.style.display='none'" />
+        <h4>Go Green</h4>
+        <p>With SlotPoint</p>
+        <a href="ev-charging-stations.html" class="sidebar-ev-btn">Explore EV Stations →</a>
+      </div>
+    </aside>
+
+
+  <!-- MAIN WORKSPACE -->
+  <div class="main-content">
+
+    <!-- TOP BAR -->
+    <header class="topbar">
+            <div class="topbar-left">
+        <span id="sidebarToggleBtn" title="Toggle Sidebar" style="font-size:20px; color:#334155; cursor:pointer; user-select:none; padding:4px 8px; border-radius:8px; transition:background 0.2s;">☰</span>
+        <div class="search-input-wrap">
+          <span>🔍</span>
+          <input type="text" id="liveSearchInput" placeholder="Search parking locations, slot, or Booking ID..." />
+        </div>
+      </div>
+
+
+      <div class="topbar-right">
+        <button class="bell-btn" onclick="location.href='notifications.html'" title="Notifications">
+          🔔
+          <span class="bell-count" id="topNotifCount">0</span>
+        </button>
+
+        <div class="profile-pill" onclick="location.href='user-profile.html'">
+          <div class="profile-avatar" id="headerAvatar">U</div>
+          <span class="profile-name" id="headerUserName">User</span>
+          <span style="font-size:11px; color:#64748b;">▾</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- WELCOME HEADER + ANIMATED CITY SKYLINE + AUTO MIDNIGHT DATE -->
+    <div class="welcome-strip">
+      <div class="welcome-text-box">
+        <h1>Welcome back,<br><span id="welcomeUserName">User!</span></h1>
+        <p>Smart parking, smarter tomorrow.</p>
+      </div>
+
+      <div class="date-pill" title="Updates automatically at 12:00 AM midnight">
+        <span>📅</span>
+        <span id="liveDateDisplay">Fri, 01 Jan 2027</span>
+      </div>
+
+      <svg class="welcome-skyline-bg" viewBox="0 0 650 120" preserveAspectRatio="none">
+        <g class="anim-cloud-drift" fill="#ffffff" opacity="0.75">
+          <ellipse cx="140" cy="24" rx="34" ry="10"/>
+          <ellipse cx="162" cy="22" rx="24" ry="8"/>
+          <ellipse cx="380" cy="20" rx="40" ry="11"/>
+          <ellipse cx="410" cy="24" rx="26" ry="8"/>
+        </g>
+        <g fill="#cbd5e1" opacity="0.6">
+          <rect x="60" y="34" width="32" height="86" rx="2"/>
+          <rect x="100" y="18" width="38" height="102" rx="2"/>
+          <rect x="146" y="42" width="28" height="78" rx="2"/>
+          <rect x="182" y="14" width="44" height="106" rx="2"/>
+          <rect x="234" y="28" width="34" height="92" rx="2"/>
+          <rect x="276" y="16" width="46" height="104" rx="2"/>
+          <rect x="330" y="38" width="30" height="82" rx="2"/>
+          <rect x="368" y="22" width="40" height="98" rx="2"/>
+          <rect x="416" y="10" width="48" height="110" rx="2"/>
+          <rect x="472" y="30" width="36" height="90" rx="2"/>
+          <rect x="516" y="18" width="42" height="102" rx="2"/>
+          <rect x="566" y="26" width="46" height="94" rx="2"/>
+        </g>
+        <g class="anim-ev-pulse" fill="#fef08a" opacity="0.85">
+          <rect x="108" y="26" width="6" height="6"/><rect x="122" y="26" width="6" height="6"/>
+          <rect x="190" y="24" width="7" height="7"/><rect x="206" y="38" width="7" height="7"/>
+          <rect x="286" y="26" width="7" height="7"/><rect x="426" y="20" width="8" height="8"/>
+        </g>
+        <path d="M0,120 L0,94 Q55,78 110,92 Q165,74 220,90 Q280,74 340,90 Q405,74 470,88 Q540,72 600,86 L650,82 L650,120 Z" fill="#16a34a" opacity="0.88"/>
+        <path d="M0,120 L0,103 Q80,88 160,101 Q250,86 340,101 Q440,86 530,99 Q590,90 650,97 L650,120 Z" fill="#15803d"/>
+      </svg>
+    </div>
+
+    <!-- ROW 1: ANIMATED HERO BANNER + 4 COMPACT KPI CARDS -->
+    <section class="row-top">
+      <div class="hero-banner-card">
+        <div class="hero-left-slant">
+          <h3>Smart Parking for<br>a Smarter Tomorrow</h3>
+          <p>Book • Park • Charge • Go Green</p>
+          <a href="find-parking.html" class="hero-find-btn">Find Parking →</a>
+        </div>
+
+        <div class="hero-right-scene">
+          <svg viewBox="0 0 360 190" width="100%" height="100%" preserveAspectRatio="xMidYMid slice">
+            <rect width="360" height="190" fill="#e0f2fe"/>
+            <circle cx="42" cy="112" r="36" fill="#15803d"/>
+            <circle cx="72" cy="118" r="28" fill="#16a34a"/>
+
+            <path class="anim-leaf-sway" d="M12,42 C54,36 72,76 58,118 C28,108 8,78 12,42 Z" fill="#10b981" opacity="0.92"/>
+            <path d="M19,50 Q40,80 54,112" stroke="#a7f3d0" stroke-width="2" fill="none"/>
+
+            <polygon points="82,32 355,10 355,144 82,144" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1.5"/>
+            <polygon points="92,42 345,22 345,66 92,80" fill="#053336"/>
+
+            <g transform="translate(132, 62) rotate(-5)">
+              <circle cx="14" cy="0" r="11" fill="#10b981"/>
+              <text x="14" y="4" fill="#ffffff" font-size="13" font-weight="800" text-anchor="middle">P</text>
+              <text x="32" y="5" fill="#ffffff" font-size="18" font-weight="800" letter-spacing="0.8">SLOTPOINT</text>
+            </g>
+
+            <polygon points="92,86 345,72 345,138 92,138" fill="#0f172a"/>
+            <line x1="175" y1="82" x2="175" y2="138" stroke="#475569" stroke-width="2.5"/>
+            <line x1="260" y1="77" x2="260" y2="138" stroke="#475569" stroke-width="2.5"/>
+
+            <rect x="275" y="92" width="16" height="38" rx="3" fill="#0284c7" stroke="#38bdf8" stroke-width="1.2"/>
+            <path class="anim-ev-pulse" d="M283 98 L279 108 H285 L281 118" stroke="#fde047" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M291 112 Q302 122 310 116" stroke="#10b981" stroke-width="2" fill="none"/>
+            <rect x="308" y="106" width="32" height="18" rx="4" fill="#10b981" opacity="0.85"/>
+            <text x="324" y="118" fill="#fff" font-size="8.5" font-weight="800" text-anchor="middle">EV ⚡</text>
+
+            <rect x="0" y="138" width="360" height="52" fill="#334155"/>
+            <line x1="10" y1="164" x2="350" y2="164" stroke="#e2e8f0" stroke-width="2" stroke-dasharray="14 10"/>
+
+            <!-- Animated Two-Wheeler Bike -->
+            <g class="anim-bike-drive" transform="translate(0, 128)">
+              <circle cx="12" cy="18" r="5" fill="#0f172a" stroke="#94a3b8" stroke-width="1.5"/>
+              <circle cx="34" cy="18" r="5" fill="#0f172a" stroke="#94a3b8" stroke-width="1.5"/>
+              <path d="M12,18 L20,10 H28 L34,18 M20,10 L17,5" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+              <circle cx="23" cy="5" r="3" fill="#f8fafc"/>
+            </g>
+
+            <!-- Animated Four-Wheeler Sedan Driving Right -->
+            <g class="anim-car-drive" transform="translate(0, 146)">
+              <ellipse cx="44" cy="22" rx="42" ry="4.5" fill="rgba(15,23,42,0.5)"/>
+              <path d="M14,11 L26,2 H62 L74,11 Z" fill="#f8fafc" stroke="#94a3b8" stroke-width="1"/>
+              <rect x="5" y="10" width="78" height="11" rx="5" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+              <circle cx="80" cy="14" r="2.2" fill="#fde047"/>
+              <circle cx="22" cy="21" r="5" fill="#0f172a"/>
+              <circle cx="22" cy="21" r="2" fill="#cbd5e1"/>
+              <circle cx="66" cy="21" r="5" fill="#0f172a"/>
+              <circle cx="66" cy="21" r="2" fill="#cbd5e1"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- KPI 1: ACTIVE BOOKINGS -->
+      <div class="kpi-spark-card">
+        <div class="kpi-circle-icon" style="background:#dcfce7; color:#10b981;">🚗</div>
+        <div class="kpi-big-num" id="kpiActiveCount">0</div>
+        <div class="kpi-sub-lbl">Active Bookings</div>
+        <div class="kpi-delta" style="color:#10b981;" id="kpiActiveSub">Live Tracking</div>
+        <svg class="kpi-wave-svg" viewBox="0 0 180 36" preserveAspectRatio="none">
+          <path d="M0 32 L30 25 L60 28 L90 17 L120 22 L150 10 L180 15 L180 36 L0 36 Z" fill="rgba(16,185,129,0.18)" />
+          <path d="M0 32 L30 25 L60 28 L90 17 L120 22 L150 10 L180 15" fill="none" stroke="#10b981" stroke-width="2" />
+        </svg>
+      </div>
+
+      <!-- KPI 2: TOTAL SPENT -->
+      <div class="kpi-spark-card">
+        <div class="kpi-circle-icon" style="background:#dbeafe; color:#2563eb;">📅</div>
+        <div class="kpi-big-num" id="kpiTotalSpent">₹0.00</div>
+        <div class="kpi-sub-lbl">Total Spent</div>
+        <div class="kpi-delta" style="color:#2563eb;">Actual Rate Billing</div>
+        <svg class="kpi-wave-svg" viewBox="0 0 180 36" preserveAspectRatio="none">
+          <path d="M0 30 L35 23 L70 26 L105 15 L140 20 L180 8 L180 36 L0 36 Z" fill="rgba(37,99,235,0.16)" />
+          <path d="M0 30 L35 23 L70 26 L105 15 L140 20 L180 8" fill="none" stroke="#2563eb" stroke-width="2" />
+        </svg>
+      </div>
+
+      <!-- KPI 3: EV SESSIONS -->
+      <div class="kpi-spark-card">
+        <div class="kpi-circle-icon" style="background:#fef3c7; color:#f59e0b;">⚡</div>
+        <div class="kpi-big-num" id="kpiEvSessions">0</div>
+        <div class="kpi-sub-lbl">EV Sessions</div>
+        <div class="kpi-delta" style="color:#f59e0b;">Fast Charging</div>
+        <svg class="kpi-wave-svg" viewBox="0 0 180 36" preserveAspectRatio="none">
+          <path d="M0 33 L30 27 L65 19 L100 23 L140 12 L180 15 L180 36 L0 36 Z" fill="rgba(245,158,11,0.18)" />
+          <path d="M0 33 L30 27 L65 19 L100 23 L140 12 L180 15" fill="none" stroke="#f59e0b" stroke-width="2" />
+        </svg>
+      </div>
+
+      <!-- KPI 4: RATING -->
+      <div class="kpi-spark-card">
+        <div class="kpi-circle-icon" style="background:#dcfce7; color:#059669;">⭐</div>
+        <div class="kpi-big-num">4.8</div>
+        <div class="kpi-sub-lbl">Rating</div>
+        <div class="kpi-delta" style="color:#059669;">↑ +0.2</div>
+        <svg class="kpi-wave-svg" viewBox="0 0 180 36" preserveAspectRatio="none">
+          <path d="M0 31 L40 27 L80 22 L120 18 L155 10 L180 13 L180 36 L0 36 Z" fill="rgba(5,150,105,0.18)" />
+          <path d="M0 31 L40 27 L80 22 L120 18 L155 10 L180 13" fill="none" stroke="#059669" stroke-width="2" />
+        </svg>
+      </div>
+    </section>
+
+    <!-- ROW 2: PARKING OVERVIEW + PARKING SLOT STATUS -->
+    <section class="row-mid">
+      <div class="white-panel">
+        <div class="panel-top">
+          <h3>📊 Parking Overview</h3>
+          <a href="find-parking.html" class="view-link">View All →</a>
+        </div>
+
+        <div class="overview-split">
+          <!-- Multi-Color Donut Ring -->
+          <div style="position:relative; width:126px; height:126px; display:flex; align-items:center; justify-content:center;">
+            <svg width="126" height="126" viewBox="0 0 126 126">
+              <circle cx="63" cy="63" r="48" fill="none" stroke="#e2e8f0" stroke-width="14" />
+              <circle id="ovDonutArc" cx="63" cy="63" r="48" fill="none" stroke="#10b981" stroke-width="14"
+                stroke-dasharray="301.6" stroke-dashoffset="0"
+                transform="rotate(-90 63 63)" />
+              <circle id="ovDonutBlue" cx="63" cy="63" r="48" fill="none" stroke="#0284c7" stroke-width="14"
+                stroke-dasharray="0 301.6"
+                transform="rotate(-90 63 63)" />
+              <circle id="ovDonutYellow" cx="63" cy="63" r="48" fill="none" stroke="#f59e0b" stroke-width="14"
+                stroke-dasharray="0 301.6"
+                transform="rotate(-90 63 63)" />
+            </svg>
+            <div style="position:absolute; text-align:center;">
+              <strong id="ovOccupancyPct" style="font-size:22px; font-weight:800; color:#0f172a; display:block; line-height:1.1;">0%</strong>
+              <span style="font-size:10.5px; color:#64748b; line-height:1.15; display:block; font-weight:600;">Overall<br>Occupancy</span>
+            </div>
+          </div>
+
+          <!-- Legend Counts -->
+          <div class="ov-legend-list">
+            <div class="ov-legend-row"><span><i class="dot-sm" style="background:#10b981;"></i> Available</span><strong id="ovAvail">3,000</strong></div>
+            <div class="ov-legend-row"><span><i class="dot-sm" style="background:#ef4444;"></i> Occupied</span><strong id="ovOcc">0</strong></div>
+            <div class="ov-legend-row"><span><i class="dot-sm" style="background:#f59e0b;"></i> Reserved</span><strong id="ovRes">0</strong></div>
+            <div class="ov-legend-row"><span><i class="dot-sm" style="background:#2563eb;"></i> EV Charging</span><strong id="ovEv">0</strong></div>
+          </div>
+
+          <!-- Full-Width Area Chart with Grid & Green Dots -->
+          <div class="ov-chart-box">
+            <svg id="ovWeeklySvg" viewBox="0 0 460 135" width="100%" height="135" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="ovSmoothFill" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#10b981" stop-opacity="0.28"/>
+                  <stop offset="100%" stop-color="#10b981" stop-opacity="0.02"/>
+                </linearGradient>
+              </defs>
+
+                    <!-- Horizontal Grid Lines (0, 3, 6, 9, 12) -->
+              <line x1="36" y1="16" x2="448" y2="16" stroke="#f1f5f9" stroke-width="1" />
+              <line x1="36" y1="39.5" x2="448" y2="39.5" stroke="#f1f5f9" stroke-width="1" />
+              <line x1="36" y1="63" x2="448" y2="63" stroke="#f1f5f9" stroke-width="1" />
+              <line x1="36" y1="86.5" x2="448" y2="86.5" stroke="#f1f5f9" stroke-width="1" />
+              <line x1="36" y1="110" x2="448" y2="110" stroke="#e2e8f0" stroke-width="1" />
+
+              <!-- Vertical Grid Lines -->
+              <line x1="48" y1="16" x2="48" y2="110" stroke="#f8fafc" stroke-width="1" />
+              <line x1="113" y1="16" x2="113" y2="110" stroke="#f8fafc" stroke-width="1" />
+              <line x1="178" y1="16" x2="178" y2="110" stroke="#f8fafc" stroke-width="1" />
+              <line x1="243" y1="16" x2="243" y2="110" stroke="#f8fafc" stroke-width="1" />
+              <line x1="308" y1="16" x2="308" y2="110" stroke="#f8fafc" stroke-width="1" />
+              <line x1="373" y1="16" x2="373" y2="110" stroke="#f8fafc" stroke-width="1" />
+              <line x1="438" y1="16" x2="438" y2="110" stroke="#f8fafc" stroke-width="1" />
+
+              <!-- Y-Axis Labels (0, 3, 6, 9, 12) -->
+              <text x="10" y="20" font-size="10.5" font-weight="600" fill="#64748b">12</text>
+              <text x="14" y="43.5" font-size="10.5" font-weight="600" fill="#64748b">9</text>
+              <text x="14" y="67" font-size="10.5" font-weight="600" fill="#64748b">6</text>
+              <text x="14" y="90.5" font-size="10.5" font-weight="600" fill="#64748b">3</text>
+              <text x="14" y="113" font-size="10.5" font-weight="600" fill="#64748b">0</text>
+
+
+
+
+              <path id="ovWaveArea" d="M48 106 L113 106 L178 106 L243 106 L308 106 L373 106 L438 106 L438 110 L48 110 Z" fill="url(#ovSmoothFill)" />
+              <path id="ovWaveLine" d="M48 106 L113 106 L178 106 L243 106 L308 106 L373 106 L438 106" fill="none" stroke="#10b981" stroke-width="2.8" stroke-linecap="round" />
+              <g id="ovWaveDots"></g>
+
+              <text x="38" y="127" font-size="10.5" font-weight="600" fill="#475569">Mon</text>
+              <text x="104" y="127" font-size="10.5" font-weight="600" fill="#475569">Tue</text>
+              <text x="167" y="127" font-size="10.5" font-weight="600" fill="#475569">Wed</text>
+              <text x="234" y="127" font-size="10.5" font-weight="600" fill="#475569">Thu</text>
+              <text x="301" y="127" font-size="10.5" font-weight="600" fill="#475569">Fri</text>
+              <text x="364" y="127" font-size="10.5" font-weight="600" fill="#475569">Sat</text>
+              <text x="427" y="127" font-size="10.5" font-weight="600" fill="#475569">Sun</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: PARKING SLOT STATUS -->
+      <div class="white-panel">
+        <div class="panel-top">
+          <h3><span style="background:#06373a;color:#fff;width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:12px;">P</span> Parking Slot Status</h3>
+          <a href="find-parking.html" class="view-link">View All →</a>
+        </div>
+
+        <div class="slot-cards-grid" id="liveSlotCardsGrid">
+          <div class="empty-slot-box">Not Booked Yet — Click "Find Parking" to book a slot!</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROW 3: RECENT BOOKINGS + 3-COL QUICK ACTIONS + ANIMATED ECO LEAF PROMO -->
+    <section class="row-bottom">
+      <div class="white-panel">
+        <div class="panel-top">
+          <h3>📅 Recent Bookings</h3>
+          <a href="my-bookings.html" class="view-link">View All →</a>
+        </div>
+
+        <div style="overflow-x:auto;">
+          <table class="bookings-tbl">
+            <thead>
+              <tr>
+                <th>Booking ID</th>
+                <th>Location & Vehicle</th>
+                <th>Slot</th>
+                <th>Live Timer / Fine</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="recentBookingsBody">
+              <tr>
+                <td colspan="6" style="text-align:center; color:#64748b; padding:18px;">
+                  Not booked yet. Book a parking slot to see live tracking!
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- QUICK ACTIONS (3 ON TOP + 1 ON BOTTOM) -->
+      <div class="white-panel">
+        <div class="panel-top">
+          <h3>⚡ Quick Actions</h3>
+        </div>
+
+        <div class="qa-four-grid">
+          <a href="find-parking.html" class="qa-tile">
+            <div class="qa-box-icon" style="background:#0284c7;">🅿️</div>
+            <span>Book Parking</span>
+          </a>
+          <a href="ev-charging-stations.html" class="qa-tile">
+            <div class="qa-box-icon" style="background:#0ea5e9;">⚡</div>
+            <span>EV Charging<br>Stations</span>
+          </a>
+          <a href="my-vehicles.html" class="qa-tile">
+            <div class="qa-box-icon" style="background:#10b981;">🚘</div>
+            <span>Add Vehicle</span>
+          </a>
+          <a href="user-settings.html" class="qa-tile">
+            <div class="qa-box-icon" style="background:#334155;">⚙️</div>
+            <span>Profile Settings</span>
+          </a>
+          <a href="my-bookings.html" class="qa-tile">
+            <div class="qa-box-icon" style="background:#8b5cf6;">📅</div>
+            <span>View Bookings</span>
+          </a>
+            <a href="../public-pages/login.html" id="dashQuickLogoutBtn" class="qa-tile" onclick="localStorage.removeItem('slotpoint_current_user'); localStorage.removeItem('parkvex_currentUser'); localStorage.removeItem('sp_user'); localStorage.removeItem('currentUser');">
+            <div class="qa-box-icon" style="background:#7685a7;">🚪</div>
+            <span>LogOut</span>
+          </a>
+
+        </div>
+      </div>
+
+      <!-- ANIMATED ECO LEAF PROMO CARD -->
+            <!-- ANIMATED ECO & EV PROMO CARD (FULL & RICH DESIGN) -->
+      <div class="green-promo-panel">
+        <div class="promo-text-wrap">
+          <h3>Park Smarter<br>Drive Greener</h3>
+          <p>With SlotPoint</p>
+
+          <!-- Compact Eco Feature Badges -->
+          <div class="promo-badges-row">
+            <span class="promo-chip">⚡ Fast EV</span>
+            <span class="promo-chip">🌱 Eco Smart</span>
+          </div>
+        </div>
+
+        <!-- Center-Right Animated EV Charging & Green Leaf Illustration -->
+        <svg class="promo-center-art" viewBox="0 0 220 140" fill="none">
+          <!-- Soft Radial Glow -->
+          <circle cx="155" cy="75" r="52" fill="#10b981" opacity="0.14"/>
+
+          <!-- Swaying Eco Leaves -->
+          <g class="anim-leaf-sway">
+            <path d="M135,132 C125,78 152,24 202,10 C206,62 180,106 135,132 Z" fill="#10b981" opacity="0.72"/>
+            <path d="M142,126 Q168,70 198,16" stroke="#a7f3d0" stroke-width="2" fill="none"/>
+            <path d="M162,135 C158,96 176,62 208,52 C210,88 194,118 162,135 Z" fill="#059669" opacity="0.88"/>
+          </g>
+
+          <!-- Mini EV Charging Station Pillar -->
+          <rect x="108" y="54" width="22" height="54" rx="4" fill="#042628" stroke="#34d399" stroke-width="1.6"/>
+          <rect x="112" y="60" width="14" height="12" rx="2" fill="#10b981" opacity="0.35"/>
+          <path class="anim-ev-pulse" d="M119 78 L115 88 H121 L117 98" stroke="#fde047" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+          <!-- Charging Cable -->
+          <path d="M108 86 Q94 96 86 90" stroke="#34d399" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+
+          <!-- Sleek Electric Car Silhouette -->
+          <g transform="translate(22, 78)">
+            <ellipse cx="36" cy="28" rx="34" ry="4" fill="rgba(0,0,0,0.35)"/>
+            <path d="M12,15 L22,5 H50 L60,15 Z" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1"/>
+            <rect x="4" y="13" width="64" height="12" rx="5" fill="#ffffff"/>
+            <circle cx="18" cy="25" r="5" fill="#042628" stroke="#10b981" stroke-width="1.5"/>
+            <circle cx="54" cy="25" r="5" fill="#042628" stroke="#10b981" stroke-width="1.5"/>
+          </g>
+        </svg>
+
+        <a href="find-parking.html" class="hero-find-btn" style="position:relative; z-index:2;">Explore Features →</a>
+      </div>
+
+    </section>
+
+  </div>
+
+
+
+  <script src="../js/user-dashboard.js"></script>
+    <script>
+    (function () {
+      function isUserLoggedIn() {
+        const raw =
+          localStorage.getItem("slotpoint_current_user") ||
+          localStorage.getItem("parkvex_currentUser") ||
+          localStorage.getItem("sp_user");
+        if (!raw || raw === "null" || raw === "undefined") return false;
+        try {
+          const obj = JSON.parse(raw);
+          return Boolean(obj && (obj.email || obj.name));
+        } catch (e) {
+          return false;
+        }
+      }
+
+      if (!isUserLoggedIn()) {
+        // Lock Guest Text & Table Instantly (Zero Flicker with user-dashboard.js)
+        const lockGuestState = () => {
+          const welcomeEl = document.getElementById("welcomeUserName");
+          if (welcomeEl && welcomeEl.textContent !== "Guest!") {
+            welcomeEl.textContent = "Guest!";
+          }
+
+          const topRight = document.querySelector(".topbar-right");
+          if (topRight && !topRight.dataset.guestDone) {
+            topRight.dataset.guestDone = "true";
+            topRight.innerHTML = `
+              <a href="../public-pages/login.html" style="padding:7px 16px; border-radius:9px; border:1.5px solid #cbd5e1; background:#ffffff; color:#0f172a; font-size:13px; font-weight:700; text-decoration:none;">Login</a>
+              <a href="../public-pages/register.html" style="padding:7px 16px; border-radius:9px; background:#10b981; color:#ffffff; font-size:13px; font-weight:700; text-decoration:none;">Register</a>
+            `;
+          }
+
+          const sidebar = document.querySelector(".sidebar");
+          if (sidebar && !sidebar.dataset.guestDone) {
+            sidebar.dataset.guestDone = "true";
+            sidebar.innerHTML = `
+              <div>
+                <div style="padding: 2px 4px 12px;">
+                  <svg width="208" height="52" viewBox="0 0 285 74" fill="none" xmlns="http://w3.org">
+                    <path d="M14 44 C10 22, 32 8, 56 18" stroke="#10b981" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+                    <circle cx="36" cy="28" r="15" fill="#0284c7"/>
+                    <text x="36" y="34" fill="#ffffff" font-size="18" font-weight="800" font-family="Inter, sans-serif" text-anchor="middle">P</text>
+                    <path d="M21 47 L24 40 H48 L51 47 Z" fill="#042628" stroke="#38bdf8" stroke-width="0.9"/>
+                    <rect x="17" y="46" width="38" height="9" rx="3.5" fill="#042628" stroke="#10b981" stroke-width="1"/>
+                    <circle cx="23" cy="50.5" r="2.2" fill="#10b981"/>
+                    <circle cx="49" cy="50.5" r="2.2" fill="#10b981"/>
+                    <rect x="29" y="49" width="14" height="3" rx="1" fill="#38bdf8"/>
+                    <rect x="59" y="32" width="11" height="22" rx="2.5" fill="#042628" stroke="#10b981" stroke-width="1.1"/>
+                    <path d="M64.5 36 L62 43 H66 L63.5 49" stroke="#10b981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <path d="M70 38 C76 38, 76 50, 70 50" stroke="#10b981" stroke-width="2" stroke-linecap="round" fill="none"/>
+                    <path d="M12 61 Q 44 54 76 61" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" fill="none"/>
+                    <text x="86" y="47" font-size="31" font-weight="800" font-family="Inter, sans-serif" letter-spacing="-0.5">
+                      <tspan fill="#ffffff">Slot</tspan><tspan fill="#10b981">Point</tspan>
+                    </text>
+                    <path d="M88 55 Q 168 50 250 55" stroke="#10b981" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+                  </svg>
+                </div>
+
+                <nav class="sidebar-nav">
+                  <a href="user-dashboard.html" class="nav-link active">
+                    <span class="nav-left"><span>🏠</span> Dashboard</span>
+                  </a>
+                  <a href="../public-pages/login.html" class="nav-link">
+                    <span class="nav-left"><span>➡️</span> Login</span>
+                  </a>
+                  <a href="../public-pages/register.html" class="nav-link">
+                    <span class="nav-left"><span>👤+</span> Register</span>
+                  </a>
+                </nav>
+              </div>
+
+              <div style="margin-top:auto; display:flex; flex-direction:column; gap:10px;">
+                <a href="../admin/admin-login.html" class="nav-link">
+                  <span class="nav-left"><span>🛡️</span> Admin Login</span>
+                </a>
+
+                <div class="sidebar-ev-card">
+                  <img src="../assets/ev.jpg" alt="EV Station" onerror="this.style.display='none'" />
+                  <h4>Go Green</h4>
+                  <p>With SlotPoint</p>
+                  <a href="../public-pages/login.html" class="sidebar-ev-btn">Explore EV Stations →</a>
+                </div>
+              </div>
+            `;
+          }
+
+          const tbody = document.getElementById("recentBookingsBody");
+          const guestRowHtml = `
+            <tr>
+              <td colspan="6" style="text-align:center; color:#64748b; padding:20px;">
+                🔒 Please <a href="../public-pages/login.html" style="color:#10b981; font-weight:700;">Login</a> or <a href="../public-pages/register.html" style="color:#10b981; font-weight:700;">Register</a> to book slots and view your bookings.
+              </td>
+            </tr>
+          `;
+          if (tbody && !tbody.innerHTML.includes("Please")) {
+            tbody.innerHTML = guestRowHtml;
+          }
+
+          const spentEl = document.getElementById("kpiTotalSpent");
+          if (spentEl && spentEl.textContent !== "₹0.00") spentEl.textContent = "₹0.00";
+          const actEl = document.getElementById("kpiActiveCount");
+          if (actEl && actEl.textContent !== "0") actEl.textContent = "0";
+          const evEl = document.getElementById("kpiEvSessions");
+          if (evEl && evEl.textContent !== "0") evEl.textContent = "0";
+        };
+
+        // Redirect ANY Quick Action, Find Parking, View All, or Protected Link to login.html when Guest clicks
+        document.addEventListener("click", (e) => {
+          const clickedLink = e.target.closest("a");
+          if (!clickedLink) return;
+          const href = (clickedLink.getAttribute("href") || "").toLowerCase();
+          if (
+            href.includes("find-parking.html") ||
+            href.includes("my-bookings.html") ||
+            href.includes("my-vehicles.html") ||
+            href.includes("ev-charging") ||
+            href.includes("user-profile.html") ||
+            href.includes("user-settings.html") ||
+            href.includes("notifications.html")
+          ) {
+            e.preventDefault();
+            e.stopPropagation();
+            window.location.href = "../public-pages/login.html";
+          }
+        }, true);
+
+        // Instant DOM Observer prevents any flicker when user-dashboard.js updates DOM
+        const observer = new MutationObserver(() => lockGuestState());
+        document.addEventListener("DOMContentLoaded", () => {
+          lockGuestState();
+          observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+        });
+        window.addEventListener("load", lockGuestState);
+      }
+    })();
+  </script>
+    
+</body>
+</html>

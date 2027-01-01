@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PARKVEX — Admin Violation Management</title>
+  <style>
+    .vl-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .vl-stat-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+    .vl-stat-ico {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .vl-stat-card strong {
+      display: block;
+      font-size: 21px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .vl-stat-card span {
+      font-size: 12px;
+      color: #64748b;
+    }
+    .vl-add-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.8fr 1.2fr 0.8fr auto;
+      gap: 10px;
+      align-items: center;
+    }
+    .vl-add-grid input, .vl-add-grid select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 13px;
+      outline: none;
+      background: #ffffff;
+    }
+    .vl-add-grid input:focus, .vl-add-grid select:focus {
+      border-color: #10b981;
+    }
+    .vl-badge-pending {
+      background: #fee2e2;
+      color: #dc2626;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .vl-badge-resolved {
+      background: #dcfce7;
+      color: #059669;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .vl-btn-resolve {
+      background: #10b981;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-right: 4px;
+    }
+    @media (max-width: 1100px) {
+      .vl-metrics { grid-template-columns: repeat(2, 1fr); }
+      .vl-add-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .vl-metrics, .vl-add-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <!-- DARK TEAL HERO BANNER -->
+    <section class="ad-hero">
+      <div>
+        <h2>Admin <span>Violation Management</span></h2>
+        <p>Live tracking of overtime overstays, unauthorized EV slot parking, penalty fines (₹), and resolution status.</p>
+      </div>
+      <span style="background:rgba(239,68,68,0.2);border:1px solid rgba(248,113,113,0.45);color:#fca5a5;padding:6px 14px;border-radius:999px;font-size:12px;font-weight:700;">
+        ● Live Violation Monitor
+      </span>
+    </section>
+
+    <!-- 4 LIVE VIOLATION METRIC CARDS -->
+    <section class="vl-metrics">
+      <div class="vl-stat-card">
+        <div class="vl-stat-ico" style="background:#fee2e2;">⚠️</div>
+        <div>
+          <strong id="vlTotalCount">0</strong>
+          <span>Total Violations</span>
+        </div>
+      </div>
+
+      <div class="vl-stat-card">
+        <div class="vl-stat-ico" style="background:#fef3c7;">⏳</div>
+        <div>
+          <strong id="vlPendingCount" style="color:#d97706;">0</strong>
+          <span>Pending / Unresolved</span>
+        </div>
+      </div>
+
+      <div class="vl-stat-card">
+        <div class="vl-stat-ico" style="background:#dcfce7;">✅</div>
+        <div>
+          <strong id="vlResolvedCount" style="color:#059669;">0</strong>
+          <span>Resolved Violations</span>
+        </div>
+      </div>
+
+      <div class="vl-stat-card">
+        <div class="vl-stat-ico" style="background:#dbeafe;">💰</div>
+        <div>
+          <strong id="vlFineCollected" style="color:#2563eb;">₹0.00</strong>
+          <span>Penalty Fines Collected</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ISSUE NEW VIOLATION TICKET FORM -->
+    <section class="ad-panel" style="margin-top:20px;">
+      <div class="ad-panel-head">
+        <h3>➕ Issue Violation / Penalty Ticket</h3>
+      </div>
+
+      <form id="vlAddForm">
+        <div class="vl-add-grid">
+          <input type="text" id="vlVehInp" placeholder="Vehicle No (e.g. GJ-01-AB-1234)" required />
+          <input type="text" id="vlSlotInp" placeholder="Slot ID (e.g. F5, E2)" required />
+          <select id="vlReasonSelect">
+            <option value="Overstay Penalty (Exceeded Time)">Overstay Penalty (Exceeded Time)</option>
+            <option value="Unauthorized EV Slot Parking">Unauthorized EV Slot Parking</option>
+            <option value="Wrong Zone / Double Parking">Wrong Zone / Double Parking</option>
+          </select>
+          <input type="number" id="vlFineInp" placeholder="Fine ₹ (e.g. 200)" min="50" max="5000" value="200" required />
+          <button type="submit" class="ad-btn-green">+ Issue Fine</button>
+        </div>
+      </form>
+      <div id="vlFormMsg" style="margin-top:10px;font-size:12.5px;font-weight:700;color:#059669;"></div>
+    </section>
+
+    <!-- LIVE AUTO-DETECTED OVERTIME VEHICLES -->
+    <section class="ad-panel" style="margin-top:20px;">
+      <div class="ad-panel-head">
+        <h3>🚨 Live Auto-Detected Overtime Vehicles</h3>
+        <span style="font-size:12px;font-weight:700;color:#dc2626;background:#fee2e2;padding:4px 12px;border-radius:999px;" id="vlLiveOtBadge">0 Overtime Now</span>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table class="ad-table">
+          <thead>
+            <tr>
+              <th>Ticket ID</th>
+              <th>Vehicle No & Owner</th>
+              <th>Slot</th>
+              <th>Booked vs Elapsed</th>
+              <th>Live Overtime Due</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="vlLiveOvertimeBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ALL ISSUED VIOLATION LOGS TABLE -->
+    <section class="ad-panel" style="margin-top:20px;">
+      <div class="ad-panel-head">
+        <h3>📋 Issued Violation & Penalty Records</h3>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table class="ad-table">
+          <thead>
+            <tr>
+              <th>Case ID</th>
+              <th>Vehicle No</th>
+              <th>Slot</th>
+              <th>Violation Type</th>
+              <th>Fine Amount</th>
+              <th>Status</th>
+              <th>Admin Actions</th>
+            </tr>
+          </thead>
+          <tbody id="vlRecordsBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/admin-layout.js"></script>
+  <script>
+    window.addEventListener("load", () => {
+      const VL_KEY = "parkvex_violations";
+      const RATES = { two: 20, four: 50, ev: 80 };
+
+      function getViolations() {
+        return JSON.parse(localStorage.getItem(VL_KEY)) || [];
+      }
+
+      function saveViolations(list) {
+        localStorage.setItem(VL_KEY, JSON.stringify(list));
+      }
+
+      function renderViolations() {
+        const list = getViolations();
+        const activeVehicles = JSON.parse(localStorage.getItem("parkvex_vehicles")) || [];
+
+        // Detect live overtime vehicles
+        const overtimeList = [];
+        activeVehicles.forEach((v) => {
+          const bookedHrs = Math.max(1, Number(v.hours) || 1);
+          const elapsedMs = Math.max(0, Date.now() - (Number(v.parkedAt) || Date.now()));
+          const bookedMs = bookedHrs * 3600 * 1000;
+          if (elapsedMs > bookedMs) {
+            const extraHrs = Math.ceil((elapsedMs - bookedMs) / 3600000);
+            const due = extraHrs * (RATES[v.type] || 20);
+            overtimeList.push({ ...v, extraHrs, due });
+          }
+        });
+
+        const resolvedList = list.filter((i) => i.resolved);
+        const pendingList = list.filter((i) => !i.resolved);
+        const collectedFines = resolvedList.reduce((s, i) => s + Number(i.fine || 0), 0);
+
+        document.getElementById("vlTotalCount").textContent = list.length + overtimeList.length;
+        document.getElementById("vlPendingCount").textContent = pendingList.length + overtimeList.length;
+        document.getElementById("vlResolvedCount").textContent = resolvedList.length;
+        document.getElementById("vlFineCollected").textContent = `₹${collectedFines.toFixed(2)}`;
+        document.getElementById("vlLiveOtBadge").textContent = `${overtimeList.length} Overtime Now`;
+
+        // Render Live Overtime Table
+        const otBody = document.getElementById("vlLiveOvertimeBody");
+        if (overtimeList.length === 0) {
+          otBody.innerHTML = `<tr><td colspan="6" style="text-align:center;color:#64748b;padding:20px;">No vehicles currently exceeding their booked hours.</td></tr>`;
+        } else {
+          otBody.innerHTML = overtimeList
+            .map(
+              (v) => `
+              <tr>
+                <td><strong>#${v.ticketId}</strong></td>
+                <td><strong>${v.vehicleNumber}</strong><br/><small style="color:#64748b;">${v.ownerName}</small></td>
+                <td><span style="background:#fee2e2;color:#dc2626;padding:3px 9px;border-radius:999px;font-weight:700;">${v.slotCode}</span></td>
+                <td>Booked ${v.hours} hr (+${v.extraHrs} hr over)</td>
+                <td><strong style="color:#dc2626;">₹${v.due.toFixed(2)}</strong></td>
+                <td>
+                  <button type="button" class="vl-btn-resolve" data-log-ot="${v.ticketId}" data-veh="${v.vehicleNumber}" data-slot="${v.slotCode}" data-due="${v.due}">
+                    Convert to Fine
+                  </button>
+                </td>
+              </tr>
+            `
+            )
+            .join("");
+        }
+
+        // Render Issued Violation Logs
+        const recBody = document.getElementById("vlRecordsBody");
+        if (list.length === 0) {
+          recBody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:#64748b;padding:24px;">No violation tickets issued yet.</td></tr>`;
+        } else {
+          recBody.innerHTML = list
+            .map(
+              (item) => `
+              <tr>
+                <td><strong>#${item.id}</strong></td>
+                <td><strong>${item.vehicleNumber}</strong></td>
+                <td>${item.slotCode}</td>
+                <td>${item.reason}</td>
+                <td><strong>₹${Number(item.fine).toFixed(2)}</strong></td>
+                <td>
+                  <span class="${item.resolved ? "vl-badge-resolved" : "vl-badge-pending"}">
+                    ${item.resolved ? "Resolved" : "Unresolved"}
+                  </span>
+                </td>
+                <td>
+                  ${
+                    !item.resolved
+                      ? `<button type="button" class="vl-btn-resolve" data-resolve-id="${item.id}">Resolve</button>`
+                      : ""
+                  }
+                  <button type="button" class="ad-btn-red" data-del-vl="${item.id}">Delete</button>
+                </td>
+              </tr>
+            `
+            )
+            .join("");
+        }
+      }
+
+      document.addEventListener("submit", (e) => {
+        if (e.target && e.target.id === "vlAddForm") {
+          e.preventDefault();
+          const vehicleNumber = document.getElementById("vlVehInp").value.trim().toUpperCase();
+          const slotCode = document.getElementById("vlSlotInp").value.trim().toUpperCase();
+          const reason = document.getElementById("vlReasonSelect").value;
+          const fine = Math.max(50, Number(document.getElementById("vlFineInp").value) || 200);
+
+          const list = getViolations();
+          list.unshift({
+            id: "VL" + Math.floor(1000 + Math.random() * 9000),
+            vehicleNumber,
+            slotCode,
+            reason,
+            fine,
+            resolved: false
+          });
+          saveViolations(list);
+
+          e.target.reset();
+          document.getElementById("vlFineInp").value = "200";
+          document.getElementById("vlFormMsg").textContent = `✓ Violation penalty of ₹${fine} issued to ${vehicleNumber}!`;
+          renderViolations();
+        }
+      });
+
+      document.addEventListener("click", (e) => {
+        const resBtn = e.target.closest("[data-resolve-id]");
+        if (resBtn) {
+          const id = resBtn.getAttribute("data-resolve-id");
+          saveViolations(getViolations().map((v) => (v.id === id ? { ...v, resolved: true } : v)));
+          renderViolations();
+          return;
+        }
+
+        const delBtn = e.target.closest("[data-del-vl]");
+        if (delBtn) {
+          const id = delBtn.getAttribute("data-del-vl");
+          saveViolations(getViolations().filter((v) => v.id !== id));
+          renderViolations();
+          return;
+        }
+
+        const logOtBtn = e.target.closest("[data-log-ot]");
+        if (logOtBtn) {
+          const list = getViolations();
+          list.unshift({
+            id: "VL" + Math.floor(1000 + Math.random() * 9000),
+            vehicleNumber: logOtBtn.getAttribute("data-veh"),
+            slotCode: logOtBtn.getAttribute("data-slot"),
+            reason: "Auto-Detected Overtime Penalty",
+            fine: Number(logOtBtn.getAttribute("data-due")) || 50,
+            resolved: false
+          });
+          saveViolations(list);
+          renderViolations();
+        }
+      });
+
+      window.addEventListener("storage", renderViolations);
+      setInterval(renderViolations, 2000);
+      renderViolations();
+    });
+  </script>
+<script src="../js/api-sync.js"></script></body>
+</html>

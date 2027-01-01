@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PARKVEX - EV Charging Invoice</title>
+<link rel="stylesheet" href="../css/theme.css">
+</head>
+<body>
+
+  <!-- ===== Sidebar ===== -->
+  <aside class="user-sidebar">
+    <nav class="sidebar-nav">
+      <a href="user-dashboard.html" class="nav-link active"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"/><path d="M3 12h18M7 10l5 4L21 4"/></svg> Dashboard</a>
+      <a href="find-parking.html" class="nav-link"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> Find Parking</a>
+      <a href="my-bookings.html" class="nav-link"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M3 5l9 6L3 19"/></svg> My Bookings</a>
+      <a href="ev-charging-stations.html" class="nav-link"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"/><path d="M40 12.586L24 28.146 8 12.586a2 2 0 0 0-2.828 0z"/><path d="M12 22a4 4 0 0 1 8 0v-2a4 4 0 0 0-8 0v2z"/></svg> EV Charging</a>
+      <a href="notifications.html" class="nav-link"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg> Notifications</a>
+      <a href="user-profile.html" class="nav-link"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10"/></svg> Profile</a>
+      <a href="user-settings.html" class="nav-link"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"/><svg/></svg> Settings</a>
+    </nav>
+  </aside>
+
+  <!-- ===== Main Content ===== -->
+  <main class="user-main">
+    <div class="breadcrumb"><a href="../index.html">Home</a> / Invoice</div>
+
+    <!-- ===== Invoice Section ===== -->
+    <section class="invoice-section">
+      <div class="invoice-header">
+        <div class="invoice-logo">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="#102A43">
+            <rect width="32" height="32" rx="8"/>
+            <circle cx="16" cy="16" r="10" fill="#10B981"/>
+            <path d="M16 22 L16 26 M22 16 L26 16" stroke="white" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h1>Charging Invoice</h1>
+        <p>PARKVEX Smart Parking Management</p>
+      </div>
+
+      <!-- ===== Invoice Details ===== -->
+      <div class="invoice-details">
+        <div class="invoice-detail-row">
+          <span>Invoice ID</span>
+          <strong>INV-82935</strong>
+        </div>
+        <div class="invoice-detail-row">
+          <span>Session ID</span>
+          <strong>PKV-SESSION-782</strong>
+        </div>
+        <div class="invoice-detail-row">
+          <span>Date Issued</span>
+          <span>January 21, 2024</span>
+        </div>
+      </div>
+
+      <!-- ===== Charging Details ===== -->
+      <div class="charging-details">
+        <h3>Charging Session</h3>
+        <p>Station: C3 - Pine Road</p>
+        <p>Date: January 21, 2024</p>
+        <p>Duration: 2 hours</p>
+        <p>Energy Delivered: 30 kWh</p>
+      </div>
+
+      <!-- ===== Invoice Table ===== -->
+      <div class="invoice-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Description</th>
+              <th>Quantity</th>
+              <th>Rate</th>
+              <th>Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>EV Charging - 30 kWh</td>
+              <td>30 kWh</td>
+              <td>$0.50/kWh</td>
+              <td>$15.00</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <!-- ===== Invoice Totals ===== -->
+      <div class="invoice-totals">
+        <div class="totals-row">
+          <span>Subtotal</span>
+          <span>$15.00</span>
+        </div>
+        <div class="totals-row">
+          <span>Tax (10%)</span>
+          <span>$1.50</span>
+        </div>
+        <div class="totals-row total">
+          <span>Total Amount</span>
+          <span>$16.50</span>
+        </div>
+      </div>
+
+      <!-- ===== Payment Information ===== -->
+      <div class="invoice-payment">
+        <p>Payment Method: Credit Card ending in 1234</p>
+        <p>Status: Paid</p>
+      </div>
+
+      <!-- ===== Action buttons ===== -->
+      <div class="invoice-actions">
+        <button class="btn btn-primary">Download PDF</button>
+        <button class="btn btn-outline">Print Invoice</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-container">
+      <a href="../index.html" class="footer-logo"><svg width="24" height="24" viewBox="0 0 32 32" fill="none"><rect width="32" height="32" rx="8" fill="#102A43"/><circle cx="16" cy="16" r="10" fill="#10B981"/><path d="M16 22 L16 26 M22 16 L26 16" stroke="white" stroke-width="2" stroke-linecap="round"/></svg> PARKVEX</a>
+      <p>2024 PARKVEX. All rights reserved.</p>
+    </div>
+  </footer>
+
+<script src="../js/shell.js"></script>
+<script src="../js/api-sync.js"></script></body>
+</html>

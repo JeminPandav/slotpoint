@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PARKVEX — Admin Invoice Management</title>
+  <style>
+    .iv-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .iv-stat-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+    .iv-stat-ico {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .iv-stat-card strong {
+      display: block;
+      font-size: 21px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .iv-stat-card span {
+      font-size: 12px;
+      color: #64748b;
+    }
+    .iv-add-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1.1fr 0.8fr 0.8fr auto;
+      gap: 10px;
+      align-items: center;
+    }
+    .iv-add-grid input, .iv-add-grid select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 13px;
+      outline: none;
+      background: #ffffff;
+    }
+    .iv-add-grid input:focus, .iv-add-grid select:focus {
+      border-color: #10b981;
+    }
+    .iv-search-box {
+      padding: 8px 13px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 13px;
+      outline: none;
+      width: 250px;
+    }
+    .iv-badge-paid {
+      background: #dcfce7;
+      color: #059669;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .iv-btn-print {
+      background: #07303f;
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 11px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-right: 4px;
+    }
+    @media (max-width: 1100px) {
+      .iv-add-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 700px) {
+      .iv-metrics, .iv-add-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <!-- DARK TEAL HERO BANNER -->
+    <section class="ad-hero">
+      <div>
+        <h2>Admin <span>Invoice & Billing Management</span></h2>
+        <p>Auto-synced live invoices from all user bookings, manual invoice generator, and instant PDF receipts (₹).</p>
+      </div>
+      <span style="background:rgba(16,185,129,0.2);border:1px solid rgba(52,211,153,0.4);color:#34d399;padding:6px 14px;border-radius:999px;font-size:12px;font-weight:700;">
+        ● Live Billing Sync
+      </span>
+    </section>
+
+    <!-- 3 INVOICE METRIC CARDS -->
+    <section class="iv-metrics">
+      <div class="iv-stat-card">
+        <div class="iv-stat-ico" style="background:#dbeafe;">🧾</div>
+        <div>
+          <strong id="ivTotalCount">0</strong>
+          <span>Total Generated Invoices</span>
+        </div>
+      </div>
+
+      <div class="iv-stat-card">
+        <div class="iv-stat-ico" style="background:#dcfce7;">💰</div>
+        <div>
+          <strong id="ivTotalAmount" style="color:#059669;">₹0.00</strong>
+          <span>Total Billed Amount</span>
+        </div>
+      </div>
+
+      <div class="iv-stat-card">
+        <div class="iv-stat-ico" style="background:#fef3c7;">✅</div>
+        <div>
+          <strong id="ivPaidCount" style="color:#d97706;">0</strong>
+          <span>Paid & Settled Bills</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CREATE MANUAL INVOICE FORM -->
+    <section class="ad-panel" style="margin-top:20px;">
+      <div class="ad-panel-head">
+        <h3>➕ Create Manual Invoice</h3>
+      </div>
+
+      <form id="ivCreateForm">
+        <div class="iv-add-grid">
+          <input type="text" id="ivCustInp" placeholder="Customer Name" required />
+          <input type="text" id="ivVehInp" placeholder="Vehicle No (e.g. GJ-01-AB-1234)" required />
+          <input type="text" id="ivSlotInp" placeholder="Slot ID (e.g. F1, E2)" required />
+          <input type="number" id="ivAmtInp" placeholder="Amount ₹ (e.g. 150)" min="1" required />
+          <button type="submit" class="ad-btn-green">+ Generate Invoice</button>
+        </div>
+      </form>
+      <div id="ivMsg" style="margin-top:10px;font-size:12.5px;font-weight:700;color:#059669;"></div>
+    </section>
+
+    <!-- LIVE INVOICES TABLE -->
+    <section class="ad-panel" style="margin-top:20px;">
+      <div class="ad-panel-head">
+        <h3>📋 All Parking & EV Charging Invoices</h3>
+        <input type="text" id="ivSearchInput" class="iv-search-box" placeholder="Search invoice ID, customer, or vehicle..." />
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table class="ad-table">
+          <thead>
+            <tr>
+              <th>Invoice / Ticket ID</th>
+              <th>Customer Name</th>
+              <th>Vehicle No</th>
+              <th>Slot & Category</th>
+              <th>Amount</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="ivTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/admin-layout.js"></script>
+  <script>
+    window.addEventListener("load", () => {
+      const MANUAL_INV_KEY = "parkvex_manual_invoices";
+      const LABELS = { two: "Two-Wheeler", four: "Four-Wheeler", ev: "EV Charging", manual: "Custom Pass / Service" };
+
+      function getManualInvoices() {
+        return JSON.parse(localStorage.getItem(MANUAL_INV_KEY)) || [];
+      }
+
+      function saveManualInvoices(list) {
+        localStorage.setItem(MANUAL_INV_KEY, JSON.stringify(list));
+      }
+
+      function getAllInvoices() {
+        const active = (JSON.parse(localStorage.getItem("parkvex_vehicles")) || []).map((v) => ({
+          id: "INV-" + v.ticketId,
+          customer: v.ownerName || "Customer",
+          vehicle: v.vehicleNumber,
+          slot: v.slotCode,
+          category: LABELS[v.type] || v.type,
+          amount: Number(v.fee || 0),
+          date: v.time || new Date().toLocaleDateString(),
+          isManual: false
+        }));
+
+        const history = (JSON.parse(localStorage.getItem("parkvex_history")) || []).map((v) => ({
+          id: "INV-" + v.ticketId,
+          customer: v.ownerName || "Customer",
+          vehicle: v.vehicleNumber,
+          slot: v.slotCode,
+          category: LABELS[v.type] || v.type,
+          amount: Number(v.fee || 0),
+          date: v.exitedAt || v.time || new Date().toLocaleDateString(),
+          isManual: false
+        }));
+
+        const manual = getManualInvoices().map((m) => ({
+          ...m,
+          isManual: true
+        }));
+
+        return [...manual, ...active, ...history];
+      }
+
+      function renderInvoices() {
+        const all = getAllInvoices();
+        const q = (document.getElementById("ivSearchInput").value || "").trim().toLowerCase();
+
+        const totalAmt = all.reduce((s, i) => s + Number(i.amount || 0), 0);
+        document.getElementById("ivTotalCount").textContent = all.length;
+        document.getElementById("ivTotalAmount").textContent = `₹${totalAmt.toFixed(2)}`;
+        document.getElementById("ivPaidCount").textContent = all.length;
+
+        const filtered = all.filter(
+          (i) =>
+            !q ||
+            i.id.toLowerCase().includes(q) ||
+            i.customer.toLowerCase().includes(q) ||
+            i.vehicle.toLowerCase().includes(q) ||
+            i.slot.toLowerCase().includes(q)
+        );
+
+        const tbody = document.getElementById("ivTableBody");
+        if (filtered.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:#64748b;padding:24px;">No invoices generated yet. Park a vehicle or create an invoice above!</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = filtered
+          .map(
+            (inv) => `
+            <tr>
+              <td><strong>${inv.id}</strong><br/><small style="color:#64748b;">${inv.date}</small></td>
+              <td><strong>${inv.customer}</strong></td>
+              <td>${inv.vehicle}</td>
+              <td>${inv.slot} • ${inv.category}</td>
+              <td><strong style="color:#059669;">₹${Number(inv.amount).toFixed(2)}</strong></td>
+              <td><span class="iv-badge-paid">Paid</span></td>
+              <td>
+                <button type="button" class="iv-btn-print" data-print-inv="${inv.id}">🧾 Print / PDF</button>
+                ${
+                  inv.isManual
+                    ? `<button type="button" class="ad-btn-red" data-del-inv="${inv.id}">Delete</button>`
+                    : ""
+                }
+              </td>
+            </tr>
+          `
+          )
+          .join("");
+      }
+
+      document.getElementById("ivSearchInput").addEventListener("input", renderInvoices);
+
+      document.addEventListener("submit", (e) => {
+        if (e.target && e.target.id === "ivCreateForm") {
+          e.preventDefault();
+          const customer = document.getElementById("ivCustInp").value.trim();
+          const vehicle = document.getElementById("ivVehInp").value.trim().toUpperCase();
+          const slot = document.getElementById("ivSlotInp").value.trim().toUpperCase();
+          const amount = Math.max(1, Number(document.getElementById("ivAmtInp").value) || 50);
+
+          const list = getManualInvoices();
+          const newId = "INV-" + Math.floor(10000 + Math.random() * 90000);
+          list.unshift({
+            id: newId,
+            customer,
+            vehicle,
+            slot,
+            category: "Admin Custom Invoice",
+            amount,
+            date: new Date().toLocaleString()
+          });
+          saveManualInvoices(list);
+
+          e.target.reset();
+          document.getElementById("ivMsg").textContent = `✓ Invoice ${newId} created for ${customer} (₹${amount.toFixed(2)})!`;
+          renderInvoices();
+        }
+      });
+
+      document.addEventListener("click", (e) => {
+        const delBtn = e.target.closest("[data-del-inv]");
+        if (delBtn) {
+          const id = delBtn.getAttribute("data-del-inv");
+          saveManualInvoices(getManualInvoices().filter((i) => i.id !== id));
+          renderInvoices();
+          return;
+        }
+
+        const prtBtn = e.target.closest("[data-print-inv]");
+        if (prtBtn) {
+          const id = prtBtn.getAttribute("data-print-inv");
+          const inv = getAllInvoices().find((i) => i.id === id);
+          if (!inv) return;
+
+          const win = window.open("", "_blank", "width=480,height=620");
+          win.document.write(`
+            <html>
+            <head><title>${inv.id}</title></head>
+            <body style="font-family:Arial,sans-serif;padding:28px;">
+              <div style="border:2px dashed #07303f;border-radius:14px;padding:24px;">
+                <h2 style="margin:0;text-align:center;color:#07303f;">PARKVEX TAX INVOICE</h2>
+                <p style="text-align:center;font-size:12px;color:#64748b;">Smart Parking & EV Charging Management</p>
+                <hr/>
+                <p><strong>Invoice No:</strong> ${inv.id}</p>
+                <p><strong>Date:</strong> ${inv.date}</p>
+                <p><strong>Customer:</strong> ${inv.customer}</p>
+                <p><strong>Vehicle No:</strong> ${inv.vehicle}</p>
+                <p><strong>Slot & Category:</strong> ${inv.slot} (${inv.category})</p>
+                <div style="background:#ecfdf5;color:#059669;padding:12px;border-radius:10px;text-align:center;font-size:20px;font-weight:800;margin-top:14px;">
+                  TOTAL PAID: ₹${Number(inv.amount).toFixed(2)}
+                </div>
+              </div>
+              <script>window.onload=function(){window.print();};<\/script>
+            <script src="../js/api-sync.js"></script></body>
+            </html>
+          `);
+          win.document.close();
+        }
+      });
+
+      window.addEventListener("storage", renderInvoices);
+      renderInvoices();
+    });
+  </script>
+<script src="../js/api-sync.js"></script></body>
+</html>

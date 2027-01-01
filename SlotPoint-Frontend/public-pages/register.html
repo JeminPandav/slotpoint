@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account — SlotPoint</title>
+  <link rel="stylesheet" href="../css/auth-modern.css" />
+  <script src="../js/guest-sidebar.js"></script>
+  <script src="../js/api-sync.js"></script>
+</head>
+<body>
+  <div class="layout-shell">
+    <!-- LEFT DARK TEAL SIDEBAR -->
+    <aside class="sidebar">
+      <div>
+        <!-- Plain Static SlotPoint Logo -->
+        <div style="padding: 2px 4px 10px;">
+          <svg width="208" height="52" viewBox="0 0 285 74" fill="none" xmlns="http://w3.org">
+            <path d="M14 44 C10 22, 32 8, 56 18" stroke="#10b981" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+            <circle cx="36" cy="28" r="15" fill="#0284c7"/>
+            <text x="36" y="34" fill="#ffffff" font-size="18" font-weight="800" font-family="Inter, sans-serif" text-anchor="middle">P</text>
+            <path d="M21 47 L24 40 H48 L51 47 Z" fill="#042628" stroke="#38bdf8" stroke-width="0.9"/>
+            <rect x="17" y="46" width="38" height="9" rx="3.5" fill="#042628" stroke="#10b981" stroke-width="1"/>
+            <circle cx="23" cy="50.5" r="2.2" fill="#10b981"/>
+            <circle cx="49" cy="50.5" r="2.2" fill="#10b981"/>
+            <rect x="29" y="49" width="14" height="3" rx="1" fill="#38bdf8"/>
+            <rect x="59" y="32" width="11" height="22" rx="2.5" fill="#042628" stroke="#10b981" stroke-width="1.1"/>
+            <path d="M64.5 36 L62 43 H66 L63.5 49" stroke="#10b981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M70 38 C76 38, 76 50, 70 50" stroke="#10b981" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <path d="M12 61 Q 44 54 76 61" stroke="#94a3b8" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <text x="86" y="47" font-size="31" font-weight="800" font-family="Inter, sans-serif" letter-spacing="-0.5">
+              <tspan fill="#ffffff">Slot</tspan><tspan fill="#10b981">Point</tspan>
+            </text>
+            <path d="M88 55 Q 168 50 250 55" stroke="#10b981" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+          </svg>
+        </div>
+
+        <nav class="nav-list">
+          <a href="../user/user-dashboard.html" class="nav-link">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+            <span>Dashboard</span>
+          </a>
+          <a href="login.html" class="nav-link">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span>Sign In</span>
+          </a>
+          <a href="register.html" class="nav-link active">
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="23" y1="11" x2="17" y2="11"/></svg>
+            <span>Create Account</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="system-box">
+        <div class="status-line">
+          <span class="dot-online"></span>
+          <span>System Online</span>
+        </div>
+        <h4>SlotPoint Registration</h4>
+        <p>Instant Access • Smart Parking • EV Fast Charging</p>
+      </div>
+    </aside>
+
+    <!-- RIGHT WORKSPACE -->
+    <div class="main-area">
+      <!-- TOP HEADER BAR -->
+      <header class="topbar">
+        <div class="os-pill">
+          <span>⚡</span>
+          <span><strong>SlotPoint</strong> — Smart Parking & EV Charging Portal</span>
+        </div>
+        <div class="top-btns">
+          <a href="../user/user-dashboard.html" class="btn-back">← Back to Dashboard</a>
+          <a href="login.html" class="btn-reg">Sign In</a>
+        </div>
+      </header>
+
+      <!-- CENTERED PROFESSIONAL REGISTER CARD -->
+      <main class="center-stage">
+        <div class="auth-card auth-card-wide">
+          <div class="auth-top-accent"></div>
+
+          <div class="auth-header">
+            <!-- Large Crisp SlotPoint Logo -->
+            <div style="display:flex; justify-content:center; margin-bottom:10px;">
+              <svg width="310" height="82" viewBox="8 6 252 62" fill="none" xmlns="http://w3.org">
+                <path d="M14 44 C10 22, 32 8, 56 18" stroke="#10b981" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+                <circle cx="36" cy="28" r="15" fill="#0284c7"/>
+                <text x="36" y="34" fill="#ffffff" font-size="18" font-weight="800" font-family="Inter, sans-serif" text-anchor="middle">P</text>
+                <path d="M21 47 L24 40 H48 L51 47 Z" fill="#042628" stroke="#38bdf8" stroke-width="0.9"/>
+                <rect x="17" y="46" width="38" height="9" rx="3.5" fill="#042628" stroke="#10b981" stroke-width="1"/>
+                <circle cx="23" cy="50.5" r="2.2" fill="#10b981"/>
+                <circle cx="49" cy="50.5" r="2.2" fill="#10b981"/>
+                <rect x="29" y="49" width="14" height="3" rx="1" fill="#38bdf8"/>
+                <rect x="59" y="32" width="11" height="22" rx="2.5" fill="#042628" stroke="#10b981" stroke-width="1.1"/>
+                <path d="M64.5 36 L62 43 H66 L63.5 49" stroke="#10b981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M70 38 C76 38, 76 50, 70 50" stroke="#10b981" stroke-width="2" stroke-linecap="round" fill="none"/>
+                <path d="M12 61 Q 44 54 76 61" stroke="#64748b" stroke-width="3" stroke-linecap="round" fill="none"/>
+                <text x="86" y="47" font-size="31" font-weight="800" font-family="Inter, sans-serif" letter-spacing="-0.5">
+                  <tspan fill="#07303f">Slot</tspan><tspan fill="#10b981">Point</tspan>
+                </text>
+                <path d="M88 55 Q 168 50 250 55" stroke="#10b981" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+              </svg>
+            </div>
+            <h2>Create SlotPoint Account</h2>
+            <p>Register to reserve parking slots & manage EV charging</p>
+          </div>
+
+          <!-- Continue with Google Button -->
+          <button type="button" id="googleLoginBtn" class="google-btn">
+            <svg width="18" height="18" viewBox="0 0 48 48">
+              <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+              <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+              <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+              <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+            </svg>
+            <span>Continue with Google</span>
+          </button>
+
+          <div class="or-line">
+            <span>or register with email</span>
+          </div>
+
+          <form id="registerForm" novalidate>
+            <div class="two-col-row">
+              <div class="field-group">
+                <label for="regName">Full Name</label>
+                <div class="input-wrap">
+                  <span class="in-icon">👤</span>
+                  <input type="text" id="regName" placeholder="Enter your full name" required />
+                </div>
+                <span class="field-error" id="errName"></span>
+              </div>
+
+              <div class="field-group">
+                <label for="regPhone">Phone Number</label>
+                <div class="input-wrap">
+                  <span class="in-icon">📱</span>
+                  <input type="tel" id="regPhone" placeholder="10-digit mobile number" maxlength="10" required />
+                </div>
+                <span class="field-error" id="errPhone"></span>
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label for="regEmail">Email Address</label>
+              <div class="input-wrap">
+                <span class="in-icon">✉️</span>
+                <input type="email" id="regEmail" placeholder="Enter email address" required />
+              </div>
+              <span class="field-error" id="errEmail"></span>
+            </div>
+
+            <div class="field-group">
+              <label for="regPassword">Password</label>
+              <div class="input-wrap">
+                <span class="in-icon">🔒</span>
+                <input type="password" id="regPassword" placeholder="8–16 characters password" maxlength="16" required />
+                <button type="button" id="toggleRegPass" class="eye-btn" title="Show/Hide">👁️</button>
+              </div>
+              <span class="field-error" id="errPassword"></span>
+            </div>
+
+            <div class="field-group">
+              <label for="regConfirmPassword">Confirm Password</label>
+              <div class="input-wrap">
+                <span class="in-icon">🛡️</span>
+                <input type="password" id="regConfirmPassword" placeholder="Confirm password" maxlength="16" required />
+              </div>
+              <span class="field-error" id="errConfirm"></span>
+            </div>
+
+            <label class="keep-signed">
+              <input type="checkbox" id="agreeTerms" required />
+              <span>I agree to SlotPoint Terms of Service & Privacy Policy</span>
+            </label>
+
+            <button type="submit" id="registerSubmitBtn" class="submit-btn" disabled>Create Account</button>
+            <div id="regGlobalMsg" style="margin-top:10px; font-size:13px; font-weight:700; text-align:center;"></div>
+          </form>
+
+          <p class="bottom-note">
+            Already have an account? <a href="login.html">Sign in</a>
+          </p>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- GOOGLE ACCOUNT CHOOSER MODAL -->
+  <div id="googleModalOverlay" class="g-overlay hidden">
+    <div class="g-modal">
+      <div class="g-header">
+        <svg width="20" height="20" viewBox="0 0 48 48">
+          <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+          <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
+          <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
+          <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+        </svg>
+        <span>Sign up with Google</span>
+        <button type="button" id="closeGoogleModal" class="g-close">✕</button>
+      </div>
+
+      <div class="g-body">
+        <h3>Choose an account</h3>
+        <p class="g-sub">to continue to <strong>SlotPoint</strong></p>
+
+        <div id="googleAccountsList" class="g-account-list"></div>
+
+        <div id="useAnotherBox" class="g-another-row">
+          <div class="g-avatar-gray">👤+</div>
+          <span>Use another account</span>
+        </div>
+
+        <form id="customGoogleForm" class="g-custom-form hidden">
+          <input type="text" id="gCustomName" placeholder="Full Name" required />
+          <input type="email" id="gCustomEmail" placeholder="Gmail Address" required />
+          <div class="g-form-actions">
+            <button type="button" id="cancelCustomGoogle" class="g-btn-cancel">Cancel</button>
+            <button type="submit" class="g-btn-next">Next</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="g-footer">
+        To continue, Google will share your name, email address, and profile picture with SlotPoint.
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/auth-modern.js"></script>
+  <script>
+    (function () {
+      const form = document.getElementById("registerForm");
+      if (!form) return;
+
+      const nameInp = document.getElementById("regName");
+      const phoneInp = document.getElementById("regPhone");
+      const emailInp = document.getElementById("regEmail");
+      const passInp = document.getElementById("regPassword");
+      const confInp = document.getElementById("regConfirmPassword");
+      const termsChk = document.getElementById("agreeTerms");
+      const submitBtn = document.getElementById("registerSubmitBtn");
+      const globalMsg = document.getElementById("regGlobalMsg");
+
+      const errName = document.getElementById("errName");
+      const errPhone = document.getElementById("errPhone");
+      const errEmail = document.getElementById("errEmail");
+      const errPass = document.getElementById("errPassword");
+      const errConf = document.getElementById("errConfirm");
+
+      function getAllRegisteredUsers() {
+        const listA = JSON.parse(localStorage.getItem("slotpoint_users") || "[]");
+        const listB = JSON.parse(localStorage.getItem("parkvex_users") || "[]");
+        const map = new Map();
+        [...listA, ...listB].forEach((u) => {
+          if (u && u.email) map.set(u.email.trim().toLowerCase(), u);
+        });
+        return Array.from(map.values());
+      }
+
+      function validateFields() {
+        const nameVal = nameInp.value.trim();
+        const phoneVal = phoneInp.value.trim();
+        const emailVal = emailInp.value.trim().toLowerCase();
+        const passVal = passInp.value;
+        const confVal = confInp.value;
+
+        let valid = true;
+        errName.textContent = "";
+        errPhone.textContent = "";
+        errEmail.textContent = "";
+        errPass.textContent = "";
+        errConf.textContent = "";
+
+        if (nameVal.length < 2) {
+          if (nameVal.length > 0) errName.textContent = "Enter at least 2 characters.";
+          valid = false;
+        }
+
+        if (!/^\d{10}$/.test(phoneVal)) {
+          if (phoneVal.length > 0) errPhone.textContent = "Enter valid 10-digit mobile number.";
+          valid = false;
+        }
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
+          if (emailVal.length > 0) errEmail.textContent = "Enter a valid email address.";
+          valid = false;
+        }
+
+        if (passVal.length < 8 || passVal.length > 16) {
+          if (passVal.length > 0) errPass.textContent = "Password must be 8–16 characters.";
+          valid = false;
+        }
+
+        if (confVal !== passVal || !confVal) {
+          if (confVal.length > 0) errConf.textContent = "Passwords do not match.";
+          valid = false;
+        }
+
+        if (!termsChk.checked) valid = false;
+
+        submitBtn.disabled = !valid;
+        return valid;
+      }
+
+      phoneInp.addEventListener("input", () => {
+        phoneInp.value = phoneInp.value.replace(/\D/g, "").slice(0, 10);
+        validateFields();
+      });
+
+      [nameInp, emailInp, passInp, confInp, termsChk].forEach((el) => {
+        el.addEventListener("input", validateFields);
+        el.addEventListener("change", validateFields);
+      });
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+
+        if (!validateFields()) return;
+
+        const name = nameInp.value.trim();
+        const phone = phoneInp.value.trim();
+        const email = emailInp.value.trim().toLowerCase();
+        const password = passInp.value;
+
+        const existingUsers = getAllRegisteredUsers();
+
+        if (existingUsers.some((u) => (u.email || "").trim().toLowerCase() === email)) {
+          errEmail.textContent = "❌ This email is already registered! Please sign in.";
+          globalMsg.style.color = "#dc2626";
+          globalMsg.textContent = "Email already exists. Use a different email or Sign In.";
+          return;
+        }
+
+        if (existingUsers.some((u) => (u.phone || u.mobile || "").trim() === phone)) {
+          errPhone.textContent = "❌ This mobile number is already registered!";
+          globalMsg.style.color = "#dc2626";
+          globalMsg.textContent = "Mobile number already registered with another account.";
+          return;
+        }
+
+        const newUser = {
+          id: "SPU" + Date.now(),
+          name,
+          phone,
+          email,
+          password,
+          createdAt: new Date().toISOString()
+        };
+
+        const updatedList = [newUser, ...existingUsers];
+        localStorage.setItem("slotpoint_users", JSON.stringify(updatedList));
+        localStorage.setItem("parkvex_users", JSON.stringify(updatedList));
+
+        localStorage.removeItem("slotpoint_current_user");
+        localStorage.removeItem("parkvex_currentUser");
+        localStorage.removeItem("sp_user");
+
+        submitBtn.disabled = true;
+        globalMsg.style.color = "#059669";
+        globalMsg.textContent = "✓ Account created successfully! Redirecting to Sign In...";
+
+        setTimeout(() => {
+          window.location.href = "login.html";
+        }, 900);
+      }, true);
+    })();
+  </script>
+  <script src="../js/api-sync.js"></script>
+</body>
+</html>

@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SlotPoint — User Profile</title>
+  <style>
+    .pf-hero-card {
+      background: linear-gradient(135deg, #07303f 0%, #0d4559 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 26px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      box-shadow: 0 10px 26px rgba(7, 48, 63, 0.15);
+    }
+
+    .pf-identity {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+    }
+
+    .pf-big-avatar {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      background: #10b981;
+      color: #ffffff;
+      font-size: 24px;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      border: 3px solid rgba(255, 255, 255, 0.25);
+      flex-shrink: 0;
+    }
+
+    .pf-identity h2 {
+      font-size: 22px;
+      font-weight: 800;
+      margin: 0 0 4px;
+      color: #ffffff;
+    }
+
+    .pf-identity p {
+      margin: 0;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+
+    .pf-badges {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pf-badge-green {
+      background: rgba(16, 185, 129, 0.2);
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      color: #34d399;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    .pf-stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .pf-stat-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+
+    .pf-stat-ico {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .pf-stat-card strong {
+      display: block;
+      font-size: 20px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .pf-stat-card span {
+      font-size: 12px;
+      color: #64748b;
+    }
+
+    .pf-details-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .pf-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .pf-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .pf-card-head h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .pf-info-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .pf-info-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 14px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 13px;
+      gap: 10px;
+    }
+
+    .pf-info-row span {
+      color: #64748b;
+      font-weight: 500;
+    }
+
+    .pf-info-row strong {
+      color: #0f172a;
+      font-weight: 700;
+      text-align: right;
+    }
+
+    .pf-edit-box {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed #cbd5e1;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .pf-edit-box.open {
+      display: flex;
+    }
+
+    .pf-edit-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .pf-edit-box input {
+      padding: 10px 12px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 13px;
+      outline: none;
+      width: 100%;
+    }
+
+    .pf-edit-box input:focus {
+      border-color: #10b981;
+    }
+
+    .pf-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .pf-btn-green {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.2s;
+    }
+
+    .pf-btn-green:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.25);
+    }
+
+    .pf-btn-dark {
+      background: #07303f;
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.2s;
+    }
+
+    .pf-btn-dark:hover {
+      background: #0d4559;
+      transform: translateY(-1px);
+    }
+
+    .pf-btn-outline {
+      background: #f8fafc;
+      color: #0f172a;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pf-btn-outline:hover {
+      border-color: #10b981;
+      color: #059669;
+    }
+
+    @media (max-width: 900px) {
+      .pf-stats-row, .pf-details-grid, .pf-edit-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+        <!-- TOP PROFILE HERO -->
+        <!-- TOP PROFILE HERO -->
+        <!-- TOP PROFILE HERO -->
+        <!-- TOP PROFILE HERO -->
+            <!-- TOP PROFILE HERO (CLEAN) -->
+    <section class="pf-hero-card" style="display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap;">
+      
+      <!-- Left: Tight Avatar & User Details -->
+      <div style="display:flex; align-items:center; gap:14px;">
+        <div class="pf-big-avatar" id="pfAvatarCircle" style="width:62px; height:62px; min-width:62px; font-size:21px; flex-shrink:0;">U</div>
+        <div style="line-height:1.3;">
+          <h2 id="pfHeroName" style="margin:0; font-size:20px; font-weight:800; color:#ffffff;">User</h2>
+          <p id="pfHeroEmail" style="margin:3px 0 0; font-size:13px; color:#cbd5e1;">user@slotpoint.com</p>
+          <div class="pf-badges" style="margin-top:8px; display:flex; gap:6px; flex-wrap:wrap;">
+            <span class="pf-badge-green">● Verified Member</span>
+            <span class="pf-badge-green">SlotPoint Smart Pro</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Action Buttons -->
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="my-bookings.html" class="pf-btn-outline" style="background:rgba(255,255,255,0.1); color:#fff; border-color:rgba(255,255,255,0.25);">🎫 My Passes</a>
+        <a href="find-parking.html" class="pf-btn-green">+ Book Parking Slot</a>
+      </div>
+    </section>
+
+
+
+
+    <!-- 3 LIVE ACCOUNT METRIC CARDS -->
+    <section class="pf-stats-row">
+      <div class="pf-stat-card">
+        <div class="pf-stat-ico" style="background:#dcfce7;">🚗</div>
+        <div>
+          <strong id="pfActiveCount">0</strong>
+          <span>Active Parked Vehicles</span>
+        </div>
+      </div>
+
+      <div class="pf-stat-card">
+        <div class="pf-stat-ico" style="background:#fef3c7;">💰</div>
+        <div>
+          <strong id="pfTotalSpent">₹0.00</strong>
+          <span>Total Parking Paid</span>
+        </div>
+      </div>
+
+      <div class="pf-stat-card">
+        <div class="pf-stat-ico" style="background:#dbeafe;">⚡</div>
+        <div>
+          <strong id="pfEvSessions">0</strong>
+          <span>Active EV Charging</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PERSONAL INFORMATION & ACCOUNT STATUS -->
+    <section class="pf-details-grid">
+      <!-- Left: Personal Information -->
+      <div class="pf-card">
+        <div>
+          <div class="pf-card-head">
+            <h3>👤 Personal Information</h3>
+            <span style="font-size:11px;font-weight:700;color:#059669;background:#ecfdf5;padding:3px 10px;border-radius:999px;">Synced</span>
+          </div>
+
+          <div class="pf-info-list">
+            <div class="pf-info-row">
+              <span>Full Name</span>
+              <strong id="pfInfoName">—</strong>
+            </div>
+            <div class="pf-info-row">
+              <span>Email Address</span>
+              <strong id="pfInfoEmail">—</strong>
+            </div>
+            <div class="pf-info-row">
+              <span>Mobile Number</span>
+              <strong id="pfInfoPhone">—</strong>
+            </div>
+            <div class="pf-info-row">
+              <span>City / Location</span>
+              <strong id="pfInfoCity">—</strong>
+            </div>
+            <div class="pf-info-row">
+              <span>Saved Garage Vehicles</span>
+              <strong id="pfInfoGarage">0 Vehicles</strong>
+            </div>
+            <div class="pf-info-row">
+              <span>Member Since</span>
+              <strong>2026</strong>
+            </div>
+          </div>
+
+          <!-- Quick Inline Edit Form -->
+          <div class="pf-edit-box" id="pfEditBox">
+            <div class="pf-edit-grid">
+              <input type="text" id="pfEditNameInput" placeholder="Update Full Name" />
+              <input type="tel" id="pfEditPhoneInput" placeholder="10-digit Mobile Number" maxlength="10" />
+            </div>
+            <input type="text" id="pfEditCityInput" placeholder="City / Location (e.g. Ahmedabad, Gujarat)" />
+            <button type="button" id="pfSaveQuickBtn" class="pf-btn-green" style="width:fit-content;">✓ Save Changes</button>
+          </div>
+
+          <div id="pfMsg" style="font-size:12.5px;font-weight:700;color:#059669;margin-top:8px;"></div>
+        </div>
+
+        <div class="pf-actions">
+          <button type="button" id="pfToggleEditBtn" class="pf-btn-green">✏️ Edit Profile</button>
+          <a href="user-settings.html" class="pf-btn-outline">🔒 Change Password</a>
+        </div>
+      </div>
+
+      <!-- Right: Account Status + Download Statement & Receipt -->
+      <div class="pf-card">
+        <div>
+          <div class="pf-card-head">
+            <h3>⭐ Account Status & Billing Documents</h3>
+            <span style="font-size:11px;font-weight:700;color:#059669;background:#ecfdf5;padding:3px 10px;border-radius:999px;">Active</span>
+          </div>
+
+          <div class="pf-info-list">
+            <div class="pf-info-row">
+              <span>Membership Plan</span>
+              <strong style="color:#059669;">SlotPoint Smart Pro</strong>
+            </div>
+            <div class="pf-info-row">
+              <span>Account Status</span>
+              <strong style="color:#059669;">● Active & Verified</strong>
+            </div>
+            <div class="pf-info-row">
+              <span>Total Completed Trips</span>
+              <strong id="pfCompletedTrips">0 Trips</strong>
+            </div>
+            <div class="pf-info-row">
+              <span>Current Parked Slots</span>
+              <strong id="pfSlotListText">No active slots</strong>
+            </div>
+          </div>
+
+          <div id="docStatusMsg" style="font-size:12px;font-weight:700;color:#059669;margin-top:10px;"></div>
+        </div>
+
+        <!-- Download Statement & Receipt Buttons Side-by-Side -->
+        <div class="pf-actions">
+          <button type="button" id="downloadStatementBtn" class="pf-btn-dark">📄 Download Statement</button>
+      
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/user-layout.js"></script>
+  <script>
+    (function () {
+      const LABELS = { two: "Two-Wheeler", four: "Four-Wheeler", ev: "EV Charging" };
+
+      function getLoggedUser() {
+        const raw =
+          localStorage.getItem("slotpoint_current_user") ||
+          localStorage.getItem("parkvex_currentUser") ||
+          localStorage.getItem("sp_user") ||
+          localStorage.getItem("currentUser");
+        try {
+          const parsed = JSON.parse(raw || "null");
+          if (parsed && (parsed.name || parsed.email)) {
+            return {
+              ...parsed,
+              name: parsed.name || parsed.fullName || (parsed.email ? parsed.email.split("@")[0] : "Guest User"),
+              email: parsed.email || "user@slotpoint.com",
+              phone: parsed.phone || parsed.mobile || "",
+              city: parsed.city || parsed.address || ""
+            };
+          }
+        } catch (e) {}
+        return { name: "Guest User", email: "guest@slotpoint.com", phone: "", city: "" };
+      }
+
+      function saveLoggedUser(updatedUser) {
+        localStorage.setItem("slotpoint_current_user", JSON.stringify(updatedUser));
+        localStorage.setItem("parkvex_currentUser", JSON.stringify(updatedUser));
+
+        ["slotpoint_users", "parkvex_users"].forEach((storeKey) => {
+          const users = JSON.parse(localStorage.getItem(storeKey) || "[]");
+          const idx = users.findIndex((u) => (u.email || "").toLowerCase() === (updatedUser.email || "").toLowerCase());
+          if (idx !== -1) {
+            users[idx] = { ...users[idx], name: updatedUser.name, phone: updatedUser.phone, city: updatedUser.city };
+            localStorage.setItem(storeKey, JSON.stringify(users));
+          }
+        });
+      }
+
+      function getAllUserParkingHistory(userObj) {
+        const userKey = (userObj.email || userObj.name).trim().toLowerCase();
+        const nameLower = (userObj.name || "").trim().toLowerCase();
+
+        const belongs = (v) => {
+          const uk = (v.userKey || v.userEmail || "").trim().toLowerCase();
+          const on = (v.ownerName || v.owner || "").trim().toLowerCase();
+          if (!uk && !on) return true;
+          return uk === userKey || (nameLower && on.includes(nameLower));
+        };
+
+        const rawVehicles = (JSON.parse(localStorage.getItem("parkvex_vehicles") || "[]")).filter(belongs);
+        const rawHistory = (JSON.parse(localStorage.getItem("parkvex_history") || "[]")).filter(belongs);
+
+        const activeList = rawVehicles.filter((v) =>
+          ["active", "booked", "reserved"].includes((v.status || "Active").toLowerCase())
+        );
+
+        const completedFromVehicles = rawVehicles.filter((v) =>
+          ["completed", "exited"].includes((v.status || "").toLowerCase())
+        );
+
+        const seen = new Set();
+        const combined = [];
+        [...activeList, ...completedFromVehicles, ...rawHistory].forEach((item) => {
+          const id = item.ticketId || String(item.id || Math.random());
+          if (!seen.has(id)) {
+            seen.add(id);
+            const isAct = activeList.some((a) => (a.ticketId || String(a.id)) === id);
+            combined.push({
+              ...item,
+              ticketId: id,
+              statusLabel: isAct ? "Active" : "Completed"
+            });
+          }
+        });
+
+        return { activeList, combined };
+      }
+
+      function renderProfileData() {
+        document.querySelectorAll('a[href*="index.html"], a[href="dashboard.html"]').forEach((a) => {
+          a.setAttribute("href", "user-dashboard.html");
+        });
+
+        const userObj = getLoggedUser();
+        const initials = userObj.name.trim().split(/\s+/).map((n) => n[0]).join("").toUpperCase().slice(0, 2) || "U";
+
+        const avEl = document.getElementById("pfAvatarCircle");
+        if (avEl) avEl.textContent = initials;
+        document.getElementById("pfHeroName").textContent = userObj.name;
+        document.getElementById("pfHeroEmail").textContent = userObj.email;
+
+        document.getElementById("pfInfoName").textContent = userObj.name;
+        document.getElementById("pfInfoEmail").textContent = userObj.email;
+        document.getElementById("pfInfoPhone").textContent = userObj.phone || "Not added (Click Edit Profile)";
+        document.getElementById("pfInfoCity").textContent = userObj.city || "Gujarat, India";
+
+        const userKey = (userObj.email || userObj.name).trim().toLowerCase();
+        const garage = JSON.parse(localStorage.getItem(`slotpoint_garage_${userKey}`) || localStorage.getItem(`parkvex_garage_${userKey}`) || "[]");
+        document.getElementById("pfInfoGarage").textContent = `${garage.length} Vehicle(s)`;
+
+        const { activeList, combined } = getAllUserParkingHistory(userObj);
+        const completedCount = combined.filter((c) => c.statusLabel === "Completed").length;
+
+        document.getElementById("pfActiveCount").textContent = activeList.length;
+        const totalFee = combined.reduce((sum, v) => sum + Number(v.fee || 0), 0);
+        document.getElementById("pfTotalSpent").textContent = `₹${totalFee.toFixed(2)}`;
+        document.getElementById("pfEvSessions").textContent = activeList.filter(
+          (v) => (v.type || "").toLowerCase().includes("ev") || (v.slotCode || "").toUpperCase().startsWith("E")
+        ).length;
+        document.getElementById("pfCompletedTrips").textContent = `${completedCount} Trip(s)`;
+        document.getElementById("pfSlotListText").textContent =
+          activeList.length > 0 ? activeList.map((v) => `${v.slotCode} (${v.vehicleNumber})`).join(", ") : "No active slots";
+      }
+
+      document.addEventListener("click", (e) => {
+        if (!e.target) return;
+
+        if (e.target.closest("#pfToggleEditBtn")) {
+          const userObj = getLoggedUser();
+          const editBox = document.getElementById("pfEditBox");
+          document.getElementById("pfEditNameInput").value = userObj.name || "";
+          document.getElementById("pfEditPhoneInput").value = userObj.phone || "";
+          document.getElementById("pfEditCityInput").value = userObj.city || "";
+          editBox.classList.toggle("open");
+          return;
+        }
+
+        if (e.target.closest("#pfSaveQuickBtn")) {
+          const newName = document.getElementById("pfEditNameInput").value.trim();
+          const newPhone = document.getElementById("pfEditPhoneInput").value.trim();
+          const newCity = document.getElementById("pfEditCityInput").value.trim();
+          const msg = document.getElementById("pfMsg");
+
+          if (newName.length < 2) {
+            msg.style.color = "#dc2626";
+            msg.textContent = "Please enter a valid full name.";
+            return;
+          }
+          if (newPhone && !/^\d{10}$/.test(newPhone)) {
+            msg.style.color = "#dc2626";
+            msg.textContent = "Mobile number must be exactly 10 digits.";
+            return;
+          }
+
+          const updated = { ...getLoggedUser(), name: newName, phone: newPhone, city: newCity };
+          saveLoggedUser(updated);
+
+          const initials = newName.split(/\s+/).map((n) => n[0]).join("").toUpperCase().slice(0, 2) || "U";
+          ["pvxHeaderName", "headerUserName"].forEach((id) => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = newName;
+          });
+          ["pvxHeaderAvatar", "headerAvatar"].forEach((id) => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = initials;
+          });
+
+          document.getElementById("pfEditBox").classList.remove("open");
+          msg.style.color = "#059669";
+          msg.textContent = "✓ Profile updated & synced across SlotPoint!";
+          renderProfileData();
+          return;
+        }
+
+        if (e.target.closest("#downloadStatementBtn")) {
+          const userObj = getLoggedUser();
+          const { combined } = getAllUserParkingHistory(userObj);
+          const docMsg = document.getElementById("docStatusMsg");
+
+          if (combined.length === 0) {
+            docMsg.style.color = "#dc2626";
+            docMsg.textContent = "No parking records found yet to generate statement.";
+            return;
+          }
+
+          const grandTotal = combined.reduce((sum, v) => sum + Number(v.fee || 0), 0);
+          const rowsHtml = combined
+            .map(
+              (v, i) => `
+              <tr>
+                <td>${i + 1}</td>
+                <td>#${v.ticketId}</td>
+                <td>${v.vehicleNumber}</td>
+                <td>${LABELS[v.type] || v.type}</td>
+                <td>${v.slotCode}</td>
+                <td>${v.hours || 1} hr</td>
+                <td>${v.statusLabel}</td>
+                <td><strong>₹${Number(v.fee).toFixed(2)}</strong></td>
+              <td><strong>₹${Number(v.fee).toFixed(2)}</strong></td>
+            </tr>
+          `
+            )
+            .join("");
+
+          const win = window.open("", "_blank", "width=860,height=720");
+          win.document.write(`
+            <html>
+            <head>
+              <title>SlotPoint Parking Statement — ${userObj.name}</title>
+              <style>
+                body { font-family: Arial, sans-serif; padding: 30px; color: #0f172a; }
+                .top { display: flex; justify-content: space-between; border-bottom: 2px solid #07303f; padding-bottom: 14px; margin-bottom: 20px; }
+                .brand { font-size: 24px; font-weight: 800; color: #07303f; }
+                .brand span { color: #10b981; }
+                table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 13px; }
+                th { background: #07303f; color: #fff; padding: 10px; text-align: left; }
+                td { border-bottom: 1px solid #e2e8f0; padding: 10px; }
+                .total-box { text-align: right; margin-top: 18px; font-size: 18px; font-weight: 800; color: #059669; }
+              </style>
+            </head>
+            <body>
+              <div class="top">
+                <div>
+                  <div class="brand">SlotPoint <span>SMART PARKING</span></div>
+                  <p style="margin:4px 0 0;color:#64748b;font-size:12px;">Consolidated Customer Parking Statement</p>
+                </div>
+                <div style="text-align:right;font-size:12px;">
+                  <strong>${userObj.name}</strong><br/>
+                  ${userObj.email}<br/>
+                  Generated: ${new Date().toLocaleString()}
+                </div>
+              </div>
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Ticket ID</th>
+                    <th>Vehicle No</th>
+                    <th>Category</th>
+                    <th>Slot</th>
+                    <th>Duration</th>
+                    <th>Status</th>
+                    <th>Amount Paid</th>
+                  </tr>
+                </thead>
+                <tbody>${rowsHtml}</tbody>
+              </table>
+              <div class="total-box">Total Paid Amount: ₹${grandTotal.toFixed(2)}</div>
+              <script>window.onload = function() { window.print(); };<\/script>
+            </body>
+            </html>
+          `);
+          win.document.close();
+
+          docMsg.style.color = "#059669";
+          docMsg.textContent = "✓ Parking Statement generated for download/print!";
+          return;
+        }
+
+        if (e.target.closest("#downloadReceiptBtn")) {
+          const userObj = getLoggedUser();
+          const { combined } = getAllUserParkingHistory(userObj);
+          const docMsg = document.getElementById("docStatusMsg");
+
+          if (combined.length === 0) {
+            docMsg.style.color = "#dc2626";
+            docMsg.textContent = "No parking receipt available yet. Park a vehicle first!";
+            return;
+          }
+
+          const latest = combined[0];
+          const win = window.open("", "_blank", "width=460,height=640");
+          win.document.write(`
+            <html>
+            <head>
+              <title>SlotPoint Receipt #${latest.ticketId}</title>
+              <style>
+                body { font-family: Arial, sans-serif; padding: 26px; color: #0f172a; }
+                .box { border: 2px dashed #07303f; border-radius: 14px; padding: 22px; }
+                .center { text-align: center; border-bottom: 1px solid #cbd5e1; padding-bottom: 12px; margin-bottom: 14px; }
+                .row { display: flex; justify-content: space-between; margin: 9px 0; font-size: 13.5px; }
+                .amt { background: #ecfdf5; color: #059669; padding: 12px; border-radius: 10px; text-align: center; font-size: 20px; font-weight: 800; margin-top: 14px; }
+              </style>
+            </head>
+            <body>
+              <div class="box">
+                <div class="center">
+                  <h2 style="margin:0;color:#07303f;">Slot<span style="color:#10b981;">Point</span></h2>
+                  <small style="color:#059669;font-weight:700;">OFFICIAL PARKING RECEIPT</small>
+                </div>
+                <div class="row"><span>Ticket ID:</span><strong>#${latest.ticketId}</strong></div>
+                <div class="row"><span>Customer:</span><strong>${userObj.name}</strong></div>
+                <div class="row"><span>Vehicle No:</span><strong>${latest.vehicleNumber}</strong></div>
+                <div class="row"><span>Category:</span><strong>${LABELS[latest.type] || latest.type}</strong></div>
+                <div class="row"><span>Slot Code:</span><strong>${latest.slotCode}</strong></div>
+                <div class="row"><span>Duration:</span><strong>${latest.hours || 1} Hour(s)</strong></div>
+                <div class="row"><span>Status:</span><strong>${latest.statusLabel}</strong></div>
+                <div class="row"><span>Time:</span><strong>${latest.time || new Date().toLocaleTimeString()}</strong></div>
+                <div class="amt">PAID: ₹${Number(latest.fee).toFixed(2)}</div>
+              </div>
+              <script>window.onload = function() { window.print(); };<\/script>
+            </body>
+            </html>
+          `);
+          win.document.close();
+
+          docMsg.style.color = "#059669";
+          docMsg.textContent = `✓ Receipt #${latest.ticketId} ready for download/print!`;
+        }
+      });
+
+      window.addEventListener("load", renderProfileData);
+      setTimeout(renderProfileData, 150);
+      setInterval(renderProfileData, 2500);
+    })();
+  </script>
+  <script src="../js/api-sync.js"></script>
+</body>
+</html>

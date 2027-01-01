@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PARKVEX — Parking Location Management</title>
+  <style>
+    .pl-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .pl-stat-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+    .pl-stat-ico {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .pl-stat-card strong {
+      display: block;
+      font-size: 21px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .pl-stat-card span {
+      font-size: 12px;
+      color: #64748b;
+    }
+    .pl-form-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 1.4fr 0.8fr 0.8fr auto;
+      gap: 12px;
+      align-items: center;
+    }
+    .pl-form-grid input, .pl-form-grid select {
+      width: 100%;
+      padding: 10px 13px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 13.5px;
+      outline: none;
+      background: #ffffff;
+    }
+    .pl-form-grid input:focus, .pl-form-grid select:focus {
+      border-color: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12);
+    }
+    .pl-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 16px;
+    }
+    .pl-loc-card {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 20px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: 0.2s;
+    }
+    .pl-loc-card:hover {
+      background: #ffffff;
+      border-color: #10b981;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+    }
+    .pl-loc-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .pl-loc-top h4 {
+      margin: 0 0 4px;
+      font-size: 16.5px;
+      font-weight: 800;
+      color: #07303f;
+    }
+    .pl-loc-addr {
+      font-size: 12.5px;
+      color: #64748b;
+      margin: 0;
+    }
+    .pl-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .badge-active { background: #dcfce7; color: #059669; }
+    .badge-maint { background: #fef3c7; color: #b45309; }
+    .pl-cap-box {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+    }
+    .pl-actions {
+      display: flex;
+      gap: 8px;
+    }
+    .pl-btn-edit {
+      flex: 1;
+      background: #07303f;
+      color: #ffffff;
+      border: none;
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .pl-btn-del {
+      background: #fef2f2;
+      color: #dc2626;
+      border: 1px solid #fecaca;
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    @media (max-width: 1100px) {
+      .pl-form-grid { grid-template-columns: 1fr 1fr; }
+      .pl-cards-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 700px) {
+      .pl-metrics, .pl-form-grid, .pl-cards-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <!-- DARK TEAL HERO BANNER -->
+    <section class="ad-hero">
+      <div>
+        <h2>Parking <span>Location Management</span></h2>
+        <p>Add, edit, activate, or remove PARKVEX smart parking hubs and monitor zone capacities.</p>
+      </div>
+      <a href="admin-parking-slot-management.html" class="ad-btn-green">🅿️ View All 3,000 Slots →</a>
+    </section>
+
+    <!-- 3 LOCATION SUMMARY METRICS -->
+    <section class="pl-metrics">
+      <div class="pl-stat-card">
+        <div class="pl-stat-ico" style="background:#dcfce7;">📍</div>
+        <div>
+          <strong id="plTotalHubs">3</strong>
+          <span>Active Parking Locations</span>
+        </div>
+      </div>
+
+      <div class="pl-stat-card">
+        <div class="pl-stat-ico" style="background:#dbeafe;">🏢</div>
+        <div>
+          <strong id="plCombinedCap">3,000</strong>
+          <span>Combined Slot Capacity</span>
+        </div>
+      </div>
+
+      <div class="pl-stat-card">
+        <div class="pl-stat-ico" style="background:#fef3c7;">⚡</div>
+        <div>
+          <strong id="plLiveFree" style="color:#059669;">3,000</strong>
+          <span>Live Available Spaces</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADD / EDIT LOCATION FORM PANEL -->
+    <section class="ad-panel" style="margin-top:20px;">
+      <div class="ad-panel-head">
+        <h3 id="plFormTitle">➕ Add New Parking Location</h3>
+        <button type="button" id="plCancelEditBtn" style="display:none;background:#f1f5f9;border:none;padding:6px 12px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;">Cancel Edit</button>
+      </div>
+
+      <form id="plLocationForm">
+        <input type="hidden" id="plEditId" />
+        <div class="pl-form-grid">
+          <input type="text" id="plNameInput" placeholder="Location Name (e.g. SG Highway Hub)" required />
+          <input type="text" id="plAddrInput" placeholder="Address / Landmark (e.g. Dantali, Ahmedabad)" required />
+          <input type="number" id="plSlotsInput" placeholder="Total Slots (e.g. 1000)" min="10" max="5000" required />
+          <select id="plStatusSelect">
+            <option value="Active">Active</option>
+            <option value="Maintenance">Maintenance</option>
+          </select>
+          <button type="submit" id="plSubmitBtn" class="ad-btn-green">+ Add Location</button>
+        </div>
+      </form>
+      <div id="plMsg" style="margin-top:10px;font-size:12.5px;font-weight:700;color:#059669;"></div>
+    </section>
+
+    <!-- LOCATIONS CARDS GRID -->
+    <section class="ad-panel" style="margin-top:20px;">
+      <div class="ad-panel-head">
+        <h3>🏙️ Registered PARKVEX Locations</h3>
+        <span style="font-size:12px;color:#64748b;font-weight:600;" id="plCountLabel">3 Locations</span>
+      </div>
+
+      <div class="pl-cards-grid" id="plLocationsGrid"></div>
+    </section>
+  </main>
+
+  <script src="../js/admin-layout.js"></script>
+  <script>
+    window.addEventListener("load", () => {
+      const LOC_KEY = "parkvex_locations";
+
+      const DEFAULT_LOCATIONS = [
+        {
+          id: "LOC1",
+          name: "PARKVEX Central Hub — Ahmedabad",
+          address: "SG Highway, Near Vaishnodevi Circle, Ahmedabad",
+          totalSlots: 1200,
+          status: "Active"
+        },
+        {
+          id: "LOC2",
+          name: "PARKVEX IT Park — Gandhinagar",
+          address: "GIFT City Road, Dantali - Gandhinagar",
+          totalSlots: 1000,
+          status: "Active"
+        },
+        {
+          id: "LOC3",
+          name: "PARKVEX Airport & EV Plaza",
+          address: "Sardar Vallabhbhai Patel Airport Terminal Zone",
+          totalSlots: 800,
+          status: "Active"
+        }
+      ];
+
+      function getLocations() {
+        const stored = JSON.parse(localStorage.getItem(LOC_KEY));
+        if (!stored || stored.length === 0) {
+          localStorage.setItem(LOC_KEY, JSON.stringify(DEFAULT_LOCATIONS));
+          return DEFAULT_LOCATIONS;
+        }
+        return stored;
+      }
+
+      function saveLocations(list) {
+        localStorage.setItem(LOC_KEY, JSON.stringify(list));
+      }
+
+      function renderLocations() {
+        const list = getLocations();
+        const vehicles = JSON.parse(localStorage.getItem("parkvex_vehicles")) || [];
+        const totalCap = list.reduce((s, l) => s + Number(l.totalSlots || 0), 0);
+        const activeHubs = list.filter((l) => l.status === "Active").length;
+
+        document.getElementById("plTotalHubs").textContent = activeHubs;
+        document.getElementById("plCombinedCap").textContent = totalCap.toLocaleString();
+        document.getElementById("plLiveFree").textContent = Math.max(0, totalCap - vehicles.length).toLocaleString();
+        document.getElementById("plCountLabel").textContent = `${list.length} Location(s)`;
+
+        const grid = document.getElementById("plLocationsGrid");
+        grid.innerHTML = list
+          .map((loc) => {
+            const isAct = loc.status === "Active";
+            return `
+              <div class="pl-loc-card">
+                <div>
+                  <div class="pl-loc-top">
+                    <div>
+                      <h4>📍 ${loc.name}</h4>
+                      <p class="pl-loc-addr">${loc.address}</p>
+                    </div>
+                    <span class="pl-badge ${isAct ? "badge-active" : "badge-maint"}">● ${loc.status}</span>
+                  </div>
+
+                  <div class="pl-cap-box" style="margin-top:14px;">
+                    <span>Total Capacity: <strong>${Number(loc.totalSlots).toLocaleString()} Slots</strong></span>
+                    <span style="color:#059669;font-weight:700;">EV Ready</span>
+                  </div>
+                </div>
+
+                <div class="pl-actions">
+                  <button type="button" class="pl-btn-edit" data-edit-loc="${loc.id}">✏️ Edit</button>
+                  <button type="button" class="pl-btn-del" data-del-loc="${loc.id}">Delete</button>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      function resetForm() {
+        document.getElementById("plLocationForm").reset();
+        document.getElementById("plEditId").value = "";
+        document.getElementById("plFormTitle").textContent = "➕ Add New Parking Location";
+        document.getElementById("plSubmitBtn").textContent = "+ Add Location";
+        document.getElementById("plCancelEditBtn").style.display = "none";
+      }
+
+      document.getElementById("plCancelEditBtn").addEventListener("click", resetForm);
+
+      document.addEventListener("submit", (e) => {
+        if (e.target && e.target.id === "plLocationForm") {
+          e.preventDefault();
+          const editId = document.getElementById("plEditId").value;
+          const name = document.getElementById("plNameInput").value.trim();
+          const address = document.getElementById("plAddrInput").value.trim();
+          const totalSlots = Math.max(10, Number(document.getElementById("plSlotsInput").value) || 100);
+          const status = document.getElementById("plStatusSelect").value;
+          const msg = document.getElementById("plMsg");
+
+          let list = getLocations();
+          if (editId) {
+            list = list.map((l) => (l.id === editId ? { ...l, name, address, totalSlots, status } : l));
+            msg.textContent = `✓ Updated "${name}" successfully!`;
+          } else {
+            list.unshift({
+              id: "LOC" + Math.floor(100 + Math.random() * 900),
+              name,
+              address,
+              totalSlots,
+              status
+            });
+            msg.textContent = `✓ Added new location "${name}"!`;
+          }
+
+          saveLocations(list);
+          resetForm();
+          renderLocations();
+        }
+      });
+
+      document.addEventListener("click", (e) => {
+        const editBtn = e.target.closest("[data-edit-loc]");
+        if (editBtn) {
+          const id = editBtn.getAttribute("data-edit-loc");
+          const target = getLocations().find((l) => l.id === id);
+          if (!target) return;
+
+          document.getElementById("plEditId").value = target.id;
+          document.getElementById("plNameInput").value = target.name;
+          document.getElementById("plAddrInput").value = target.address;
+          document.getElementById("plSlotsInput").value = target.totalSlots;
+          document.getElementById("plStatusSelect").value = target.status;
+
+          document.getElementById("plFormTitle").textContent = `✏️ Edit Location: ${target.name}`;
+          document.getElementById("plSubmitBtn").textContent = "Save Changes";
+          document.getElementById("plCancelEditBtn").style.display = "inline-block";
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          return;
+        }
+
+        const delBtn = e.target.closest("[data-del-loc]");
+        if (delBtn) {
+          const id = delBtn.getAttribute("data-del-loc");
+          saveLocations(getLocations().filter((l) => l.id !== id));
+          renderLocations();
+        }
+      });
+
+      window.addEventListener("storage", renderLocations);
+      renderLocations();
+    });
+  </script>
+<script src="../js/api-sync.js"></script></body>
+</html>

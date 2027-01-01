@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SlotPoint — Admin Login</title>
+  <link rel="stylesheet" href="../css/auth-modern.css" />
+  <script src="../js/guest-sidebar.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    body {
+      min-height: 100vh;
+      display: flex;
+      background: radial-gradient(circle at 20% 20%, #e6f7f0 0%, #f4f7f9 55%, #eef2f6 100%);
+      color: #0f172a;
+    }
+
+    /* RIGHT WORKSPACE MATCHING LOGIN.HTML */
+    .admin-workspace {
+      flex: 1;
+      margin-left: 248px;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .top-pill-bar {
+      padding: 18px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .portal-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      color: #334155;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 15px;
+      border-radius: 999px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+    .admin-main-area {
+      flex: 1;
+      display: grid;
+      place-items: center;
+      padding: 16px 24px 36px;
+    }
+    .admin-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 430px;
+      border-radius: 22px;
+      padding: 30px 28px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+    }
+    .role-badge {
+      display: block;
+      width: fit-content;
+      margin: 0 auto 14px;
+      background: #fef3c7;
+      color: #b45309;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.6px;
+    }
+    h2 {
+      text-align: center;
+      font-size: 22px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+    p.sub {
+      text-align: center;
+      font-size: 13px;
+      color: #64748b;
+      margin-bottom: 22px;
+    }
+    .field { margin-bottom: 14px; }
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+    .field input {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 14px;
+      outline: none;
+    }
+    .field input:focus {
+      border-color: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.14);
+    }
+    .btn-admin-login {
+      width: 100%;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #fff;
+      border: none;
+      border-radius: 11px;
+      padding: 13px;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 6px;
+      transition: 0.2s;
+    }
+    .btn-admin-login:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.25);
+    }
+    .err-box {
+      margin-top: 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #dc2626;
+      text-align: center;
+      min-height: 18px;
+    }
+    .back-link {
+      display: block;
+      text-align: center;
+      margin-top: 16px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #07303f;
+      text-decoration: none;
+    }
+    .back-link:hover {
+      color: #10b981;
+    }
+    @media (max-width: 860px) {
+      .admin-workspace { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- LEFT SIDEBAR (Auto-rendered by guest-sidebar.js with SlotPoint Logo) -->
+  <aside class="sidebar"></aside>
+
+  <!-- RIGHT WORKSPACE -->
+  <div class="admin-workspace">
+    <div class="top-pill-bar">
+      <span class="portal-pill">⚡ <strong>SlotPoint</strong> — Smart Parking &amp; EV Charging Portal</span>
+    </div>
+
+    <main class="admin-main-area">
+      <div class="admin-card">
+        <!-- Extra Large & Crisp SlotPoint Logo -->
+        <div style="display:flex; justify-content:center; margin-bottom:10px;">
+          <svg width="310" height="82" viewBox="8 6 252 62" fill="none" xmlns="http://w3.org">
+            <path d="M14 44 C10 22, 32 8, 56 18" stroke="#10b981" stroke-width="4.5" stroke-linecap="round" fill="none"/>
+            <circle cx="36" cy="28" r="15" fill="#0284c7"/>
+            <text x="36" y="34" fill="#ffffff" font-size="18" font-weight="800" font-family="Inter, sans-serif" text-anchor="middle">P</text>
+            <path d="M21 47 L24 40 H48 L51 47 Z" fill="#042628" stroke="#38bdf8" stroke-width="0.9"/>
+            <rect x="17" y="46" width="38" height="9" rx="3.5" fill="#042628" stroke="#10b981" stroke-width="1"/>
+            <circle cx="23" cy="50.5" r="2.2" fill="#10b981"/>
+            <circle cx="49" cy="50.5" r="2.2" fill="#10b981"/>
+            <rect x="29" y="49" width="14" height="3" rx="1" fill="#38bdf8"/>
+            <rect x="59" y="32" width="11" height="22" rx="2.5" fill="#042628" stroke="#10b981" stroke-width="1.1"/>
+            <path d="M64.5 36 L62 43 H66 L63.5 49" stroke="#10b981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M70 38 C76 38, 76 50, 70 50" stroke="#10b981" stroke-width="2" stroke-linecap="round" fill="none"/>
+            <path d="M12 61 Q 44 54 76 61" stroke="#64748b" stroke-width="3" stroke-linecap="round" fill="none"/>
+            <text x="86" y="47" font-size="31" font-weight="800" font-family="Inter, sans-serif" letter-spacing="-0.5">
+              <tspan fill="#07303f">Slot</tspan><tspan fill="#10b981">Point</tspan>
+            </text>
+            <path d="M88 55 Q 168 50 250 55" stroke="#10b981" stroke-width="2.8" stroke-linecap="round" fill="none"/>
+          </svg>
+        </div>
+
+        <span class="role-badge">🛡️ RESTRICTED ADMIN PORTAL</span>
+        <h2>Administrator Sign In</h2>
+        <p class="sub">Only authorized SlotPoint administrators can access system controls.</p>
+
+        <form id="adminLoginForm">
+          <div class="field">
+            <label for="adminEmail">Admin Email ID</label>
+            <input type="email" id="adminEmail" placeholder="admin@slotpoint.com" required />
+          </div>
+          <div class="field">
+            <label for="adminPassword">Admin Password</label>
+            <input type="password" id="adminPassword" placeholder="Enter admin password" required />
+          </div>
+          <button type="submit" class="btn-admin-login">🔐 Login to Admin Panel</button>
+          <div class="err-box" id="adminErrMsg"></div>
+        </form>
+
+        <a href="../user/user-dashboard.html" class="back-link">← Back to Main Dashboard</a>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    document.getElementById("adminLoginForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const email = document.getElementById("adminEmail").value.trim().toLowerCase();
+      const pass = document.getElementById("adminPassword").value;
+      const errEl = document.getElementById("adminErrMsg");
+
+      const VALID_EMAILS = ["admin@slotpoint.com", "admin@parkvex.com"];
+      const ADMIN_PASS = "Admin@1234";
+
+      if (VALID_EMAILS.includes(email) && pass === ADMIN_PASS) {
+        const sessionData = JSON.stringify({
+          role: "admin",
+          name: "SlotPoint Super Admin",
+          email: "admin@slotpoint.com",
+          loggedInAt: Date.now()
+        });
+        localStorage.setItem("slotpoint_adminSession", sessionData);
+        localStorage.setItem("parkvex_adminSession", sessionData);
+        window.location.href = "admin-dashboard.html";
+      } else {
+        errEl.textContent = "⛔ Access Denied! Only authorized Admin credentials are allowed.";
+      }
+    });
+  </script>
+  <script src="../js/api-sync.js"></script>
+</body>
+</html>

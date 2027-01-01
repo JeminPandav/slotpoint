@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PARKVEX — Admin Occupancy Analytics</title>
+  <style>
+    .oc-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .oc-stat-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+    .oc-stat-ico {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .oc-stat-card strong {
+      display: block;
+      font-size: 21px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .oc-stat-card span {
+      font-size: 12px;
+      color: #64748b;
+    }
+    .oc-charts-row {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .oc-donut-flex {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .oc-bars-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 220px;
+    }
+    .oc-bar-item label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 5px;
+    }
+    .oc-track {
+      width: 100%;
+      height: 11px;
+      background: #f1f5f9;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .oc-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+    @media (max-width: 1024px) {
+      .oc-metrics { grid-template-columns: repeat(2, 1fr); }
+      .oc-charts-row { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .oc-metrics { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <!-- DARK TEAL HERO BANNER -->
+    <section class="ad-hero">
+      <div>
+        <h2>Admin <span>Occupancy Analytics</span></h2>
+        <p>Real-time slot utilization across all 3,000 spaces, parking hubs, and vehicle categories.</p>
+      </div>
+      <span style="background:rgba(16,185,129,0.2);border:1px solid rgba(52,211,153,0.4);color:#34d399;padding:6px 14px;border-radius:999px;font-size:12px;font-weight:700;">
+        ● Live Real-Time Tracking
+      </span>
+    </section>
+
+    <!-- 4 LIVE OCCUPANCY METRIC CARDS -->
+    <section class="oc-metrics">
+      <div class="oc-stat-card">
+        <div class="oc-stat-ico" style="background:#dbeafe;">📊</div>
+        <div>
+          <strong id="ocOverallPct" style="color:#2563eb;">0.0%</strong>
+          <span>Overall Occupancy Rate</span>
+        </div>
+      </div>
+
+      <div class="oc-stat-card">
+        <div class="oc-stat-ico" style="background:#dcfce7;">🅿️</div>
+        <div>
+          <strong id="ocFreeTotal" style="color:#059669;">3,000</strong>
+          <span>Available Slots Now</span>
+        </div>
+      </div>
+
+      <div class="oc-stat-card">
+        <div class="oc-stat-ico" style="background:#fee2e2;">🚗</div>
+        <div>
+          <strong id="ocUsedTotal" style="color:#dc2626;">0</strong>
+          <span>Occupied Slots Now</span>
+        </div>
+      </div>
+
+      <div class="oc-stat-card">
+        <div class="oc-stat-ico" style="background:#fef3c7;">🚧</div>
+        <div>
+          <strong id="ocMaintTotal" style="color:#d97706;">0</strong>
+          <span>Maintenance Locked</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- DONUT CHART + CATEGORY UTILIZATION & TREND CURVE -->
+    <section class="oc-charts-row">
+      <div class="ad-panel">
+        <div class="ad-panel-head">
+          <h3>🍩 Live Category Utilization</h3>
+          <span style="font-size:11.5px;font-weight:700;color:#059669;background:#ecfdf5;padding:3px 10px;border-radius:999px;">3,000 Total Capacity</span>
+        </div>
+
+        <div class="oc-donut-flex">
+          <div style="position:relative;width:134px;height:134px;display:grid;place-items:center;">
+            <svg width="134" height="134" viewBox="0 0 120 120" style="transform:rotate(-90deg);">
+              <circle cx="60" cy="60" r="48" fill="none" stroke="#e2e8f0" stroke-width="12" />
+              <circle id="ocDonutRing" cx="60" cy="60" r="48" fill="none" stroke="#10b981" stroke-width="12" stroke-linecap="round" stroke-dasharray="301.59" stroke-dashoffset="301.59" />
+            </svg>
+            <div style="position:absolute;text-align:center;">
+              <strong id="ocRingText" style="font-size:20px;font-weight:800;display:block;">0%</strong>
+              <span style="font-size:11px;color:#64748b;">Filled</span>
+            </div>
+          </div>
+
+          <div class="oc-bars-col">
+            <div class="oc-bar-item">
+              <label><span>🚗 Four-Wheeler (F1–F1000)</span><span id="ocFourLbl">0 / 1,000 (0%)</span></label>
+              <div class="oc-track"><div class="oc-fill" id="ocFourBar" style="width:0%;background:#10b981;"></div></div>
+            </div>
+
+            <div class="oc-bar-item">
+              <label><span>🛵 Two-Wheeler (T1–T1000)</span><span id="ocTwoLbl">0 / 1,000 (0%)</span></label>
+              <div class="oc-track"><div class="oc-fill" id="ocTwoBar" style="width:0%;background:#0ea5e9;"></div></div>
+            </div>
+
+            <div class="oc-bar-item">
+              <label><span>⚡ EV Charging (E1–E1000)</span><span id="ocEvLbl">0 / 1,000 (0%)</span></label>
+              <div class="oc-track"><div class="oc-fill" id="ocEvBar" style="width:0%;background:#f59e0b;"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="ad-panel">
+        <div class="ad-panel-head">
+          <h3>📈 Live Occupancy Trend</h3>
+          <span style="font-size:11.5px;color:#64748b;font-weight:600;">Real-Time Pulse</span>
+        </div>
+
+        <svg width="100%" height="145" viewBox="0 0 320 130">
+          <line x1="20" y1="25" x2="310" y2="25" stroke="#e2e8f0" stroke-dasharray="4" />
+          <line x1="20" y1="68" x2="310" y2="68" stroke="#e2e8f0" stroke-dasharray="4" />
+          <line x1="20" y1="110" x2="310" y2="110" stroke="#e2e8f0" />
+          <polyline id="ocTrendPolyline" fill="none" stroke="#10b981" stroke-width="3.5" stroke-linecap="round" points="35,110 80,110 125,110 170,110 215,110 260,110 305,110" />
+        </svg>
+        <p style="text-align:center;font-size:11.5px;color:#64748b;margin-top:4px;">Live occupancy changes across sessions</p>
+      </div>
+    </section>
+
+    <!-- LOCATION-WISE OCCUPANCY BREAKDOWN TABLE -->
+    <section class="ad-panel" style="margin-top:20px;">
+      <div class="ad-panel-head">
+        <h3>📍 Occupancy by Parking Hub / Location</h3>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table class="ad-table">
+          <thead>
+            <tr>
+              <th>Location Name</th>
+              <th>Address</th>
+              <th>Total Capacity</th>
+              <th>Status</th>
+              <th>Live Load</th>
+            </tr>
+          </thead>
+          <tbody id="ocLocationTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="../js/admin-layout.js"></script>
+  <script>
+    window.addEventListener("load", () => {
+      const DEFAULT_LOCS = [
+        { name: "PARKVEX Central Hub — Ahmedabad", address: "SG Highway, Ahmedabad", totalSlots: 1200, status: "Active" },
+        { name: "PARKVEX IT Park — Gandhinagar", address: "GIFT City Road, Dantali", totalSlots: 1000, status: "Active" },
+        { name: "PARKVEX Airport & EV Plaza", address: "SVPI Airport Terminal Zone", totalSlots: 800, status: "Active" }
+      ];
+
+      function renderOccupancy() {
+        const vehicles = JSON.parse(localStorage.getItem("parkvex_vehicles")) || [];
+        const maint = JSON.parse(localStorage.getItem("parkvex_maint_slots")) || [];
+        const locs = JSON.parse(localStorage.getItem("parkvex_locations")) || DEFAULT_LOCS;
+
+        const occFour = vehicles.filter((v) => v.type === "four").length;
+        const occTwo = vehicles.filter((v) => v.type === "two").length;
+        const occEv = vehicles.filter((v) => v.type === "ev").length;
+
+        const totalCap = locs.reduce((s, l) => s + Number(l.totalSlots || 0), 0) || 3000;
+        const freeTotal = Math.max(0, totalCap - vehicles.length - maint.length);
+        const pct = ((vehicles.length / totalCap) * 100).toFixed(1);
+
+        document.getElementById("ocOverallPct").textContent = `${pct}%`;
+        document.getElementById("ocFreeTotal").textContent = freeTotal.toLocaleString();
+        document.getElementById("ocUsedTotal").textContent = vehicles.length.toLocaleString();
+        document.getElementById("ocMaintTotal").textContent = maint.length.toLocaleString();
+
+        const circumference = 301.59;
+        document.getElementById("ocDonutRing").style.strokeDashoffset = circumference - (Number(pct) / 100) * circumference;
+        document.getElementById("ocRingText").textContent = `${Math.round(Number(pct))}%`;
+
+        function setCatBar(count, lblId, barId) {
+          const p = ((count / 1000) * 100).toFixed(1);
+          document.getElementById(lblId).textContent = `${count} / 1,000 (${p}%)`;
+          document.getElementById(barId).style.width = `${Math.min(100, Number(p))}%`;
+        }
+
+        setCatBar(occFour, "ocFourLbl", "ocFourBar");
+        setCatBar(occTwo, "ocTwoLbl", "ocTwoBar");
+        setCatBar(occEv, "ocEvLbl", "ocEvBar");
+
+        const trend = JSON.parse(localStorage.getItem("parkvex_trend")) || [0, 0, 0, 0, 0, 0, 0];
+        const maxVal = Math.max(...trend, 10);
+        const xCoords = [35, 80, 125, 170, 215, 260, 305];
+        const pts = trend.map((val, i) => `${xCoords[i]},${(110 - (val / maxVal) * 82).toFixed(1)}`).join(" ");
+        document.getElementById("ocTrendPolyline").setAttribute("points", pts);
+
+        const tbody = document.getElementById("ocLocationTableBody");
+        tbody.innerHTML = locs
+          .map((loc) => {
+            const share = totalCap > 0 ? loc.totalSlots / totalCap : 0;
+            const estUsed = Math.round(vehicles.length * share);
+            const locPct = loc.totalSlots > 0 ? ((estUsed / loc.totalSlots) * 100).toFixed(1) : "0.0";
+            return `
+              <tr>
+                <td><strong>📍 ${loc.name}</strong></td>
+                <td>${loc.address}</td>
+                <td><strong>${Number(loc.totalSlots).toLocaleString()} Slots</strong></td>
+                <td><span style="background:#dcfce7;color:#059669;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;">${loc.status}</span></td>
+                <td><strong>${estUsed} Occupied (${locPct}%)</strong></td>
+              </tr>
+            `;
+          })
+          .join("");
+      }
+
+      window.addEventListener("storage", renderOccupancy);
+      setInterval(renderOccupancy, 2000);
+      renderOccupancy();
+    });
+  </script>
+<script src="../js/api-sync.js"></script></body>
+</html>

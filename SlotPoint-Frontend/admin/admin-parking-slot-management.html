@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PARKVEX — Admin Slot Management (3,000 Slots)</title>
+  <style>
+    .sm-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin-top: 20px;
+    }
+    .sm-stat-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+    .sm-stat-ico {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+    .sm-stat-card strong {
+      display: block;
+      font-size: 21px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .sm-stat-card span {
+      font-size: 12px;
+      color: #64748b;
+    }
+    .sm-controls-bar {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .sm-select, .sm-input {
+      padding: 8px 13px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      background: #f8fafc;
+      color: #0f172a;
+      outline: none;
+    }
+    .sm-select:focus, .sm-input:focus {
+      border-color: #10b981;
+    }
+    .sm-tab {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1.5px solid #e2e8f0;
+      background: #f8fafc;
+      color: #475569;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .sm-tab.active {
+      background: #10b981;
+      border-color: #10b981;
+      color: #ffffff;
+    }
+    .sm-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .sm-slot-box {
+      border-radius: 14px;
+      padding: 14px;
+      border: 1.5px solid #e2e8f0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: 0.15s;
+    }
+    .sm-slot-box.free {
+      background: #f0fdf4;
+      border-color: #86efac;
+    }
+    .sm-slot-box.occupied {
+      background: #fef2f2;
+      border-color: #fca5a5;
+    }
+    .sm-slot-box.blocked {
+      background: #fef3c7;
+      border-color: #fcd34d;
+    }
+    .sm-slot-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .sm-code {
+      font-size: 15px;
+      font-weight: 800;
+      color: #07303f;
+    }
+    .sm-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+    .pill-free { background: #dcfce7; color: #059669; }
+    .pill-occ { background: #fee2e2; color: #dc2626; }
+    .pill-blk { background: #fde68a; color: #b45309; }
+    .sm-meta {
+      font-size: 12px;
+      color: #475569;
+      line-height: 1.45;
+    }
+    .sm-action-btn {
+      width: 100%;
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: none;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    @media (max-width: 1100px) {
+      .sm-metrics { grid-template-columns: repeat(2, 1fr); }
+      .sm-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .sm-metrics { grid-template-columns: 1fr; }
+      .sm-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <!-- DARK TEAL HERO BANNER -->
+    <section class="ad-hero">
+      <div>
+        <h2>Admin <span>Slot Management</span> (3,000 Capacity)</h2>
+        <p>Monitor live slot occupancy, force-release vehicles, or lock slots for maintenance across all 3 categories.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button type="button" id="smUnlockAllMaintBtn" class="ad-btn-green">🔓 Unlock All Maintenance</button>
+      </div>
+    </section>
+
+    <!-- 4 LIVE SLOT METRIC CARDS -->
+    <section class="sm-metrics">
+      <div class="sm-stat-card">
+        <div class="sm-stat-ico" style="background:#dcfce7;">🅿️</div>
+        <div>
+          <strong id="smFreeCount" style="color:#059669;">3,000</strong>
+          <span>Available Slots</span>
+        </div>
+      </div>
+
+      <div class="sm-stat-card">
+        <div class="sm-stat-ico" style="background:#fee2e2;">🚗</div>
+        <div>
+          <strong id="smOccCount" style="color:#dc2626;">0</strong>
+          <span>Occupied (Live Vehicles)</span>
+        </div>
+      </div>
+
+      <div class="sm-stat-card">
+        <div class="sm-stat-ico" style="background:#fef3c7;">🚧</div>
+        <div>
+          <strong id="smMaintCount" style="color:#d97706;">0</strong>
+          <span>Maintenance Locked</span>
+        </div>
+      </div>
+
+      <div class="sm-stat-card">
+        <div class="sm-stat-ico" style="background:#dbeafe;">🏢</div>
+        <div>
+          <strong>3,000</strong>
+          <span>Total System Capacity</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE FILTER & 20-BY-20 SLOT CONTROL GRID -->
+    <section class="ad-panel" style="margin-top:20px;">
+      <div class="ad-panel-head">
+        <h3>🎛️ Live Slot Control Grid (20 Slots per Zone)</h3>
+        <div class="sm-controls-bar">
+          <select id="smCatSelect" class="sm-select">
+            <option value="F">Four-Wheeler (F1 – F1000)</option>
+            <option value="T">Two-Wheeler (T1 – T1000)</option>
+            <option value="E">EV Charging (E1 – E1000)</option>
+          </select>
+          <select id="smRangeSelect" class="sm-select"></select>
+          <input type="text" id="smSearchInput" class="sm-input" placeholder="Search Slot (e.g. F5, E12)..." />
+          <button type="button" class="sm-tab active" data-status="all">All</button>
+          <button type="button" class="sm-tab" data-status="available">Available</button>
+          <button type="button" class="sm-tab" data-status="occupied">Occupied</button>
+          <button type="button" class="sm-tab" data-status="blocked">Maintenance</button>
+        </div>
+      </div>
+
+      <div class="sm-grid" id="smSlotsGrid"></div>
+    </section>
+  </main>
+
+  <script src="../js/admin-layout.js"></script>
+  <script>
+    window.addEventListener("load", () => {
+      const GROUP_SIZE = 20;
+      const LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+      const MAINT_KEY = "parkvex_maint_slots";
+      let statusFilter = "all";
+
+      const catSelect = document.getElementById("smCatSelect");
+      const rangeSelect = document.getElementById("smRangeSelect");
+
+      function populateRanges() {
+        const prefix = catSelect.value;
+        rangeSelect.innerHTML = "";
+        let idx = 0;
+        for (let s = 1; s <= 1000; s += GROUP_SIZE) {
+          const e = Math.min(s + GROUP_SIZE - 1, 1000);
+          const lbl = idx < 26 ? `Zone ${LETTERS[idx]}` : `Block ${idx + 1}`;
+          const opt = document.createElement("option");
+          opt.value = s;
+          opt.textContent = `${lbl} : ${prefix}${s} – ${prefix}${e}`;
+          rangeSelect.appendChild(opt);
+          idx++;
+        }
+      }
+
+      function getMaintenanceSet() {
+        return new Set(JSON.parse(localStorage.getItem(MAINT_KEY)) || []);
+      }
+
+      function saveMaintenanceSet(setObj) {
+        localStorage.setItem(MAINT_KEY, JSON.stringify(Array.from(setObj)));
+      }
+
+      function renderAdminSlots() {
+        const vehicles = JSON.parse(localStorage.getItem("parkvex_vehicles")) || [];
+        const occMap = new Map(vehicles.map((v) => [v.slotCode.toUpperCase(), v]));
+        const maintSet = getMaintenanceSet();
+
+        const freeTotal = Math.max(0, 3000 - vehicles.length - maintSet.size);
+        document.getElementById("smFreeCount").textContent = freeTotal.toLocaleString();
+        document.getElementById("smOccCount").textContent = vehicles.length.toLocaleString();
+        document.getElementById("smMaintCount").textContent = maintSet.size.toLocaleString();
+
+        const prefix = catSelect.value;
+        const startNum = Number(rangeSelect.value) || 1;
+        const query = document.getElementById("smSearchInput").value.trim().toUpperCase();
+
+        const codes = [];
+        if (query) {
+          for (let i = 1; i <= 1000; i++) {
+            const c = `${prefix}${i}`;
+            if (c.includes(query)) {
+              codes.push(c);
+              if (codes.length >= 20) break;
+            }
+          }
+        } else {
+          for (let i = startNum; i < startNum + GROUP_SIZE && i <= 1000; i++) {
+            codes.push(`${prefix}${i}`);
+          }
+        }
+
+        const filtered = codes.filter((code) => {
+          const isOcc = occMap.has(code);
+          const isMaint = maintSet.has(code);
+          if (statusFilter === "available") return !isOcc && !isMaint;
+          if (statusFilter === "occupied") return isOcc;
+          if (statusFilter === "blocked") return isMaint && !isOcc;
+          return true;
+        });
+
+        const grid = document.getElementById("smSlotsGrid");
+        if (filtered.length === 0) {
+          grid.innerHTML = `<p style="grid-column:1/-1;text-align:center;color:#64748b;padding:26px;">No slots match this filter in the selected zone.</p>`;
+          return;
+        }
+
+        grid.innerHTML = filtered
+          .map((code) => {
+            const veh = occMap.get(code);
+            const isMaint = maintSet.has(code);
+
+            if (veh) {
+              return `
+                <div class="sm-slot-box occupied">
+                  <div>
+                    <div class="sm-slot-top">
+                      <span class="sm-code">${code}</span>
+                      <span class="sm-pill pill-occ">Occupied</span>
+                    </div>
+                    <div class="sm-meta" style="margin-top:8px;">
+                      <strong>${veh.vehicleNumber}</strong><br/>
+                      <span>${veh.ownerName}</span><br/>
+                      <span>Paid: ₹${Number(veh.fee).toFixed(2)}</span>
+                    </div>
+                  </div>
+                  <button type="button" class="sm-action-btn" style="background:#ef4444;color:#fff;" data-release-ticket="${veh.ticketId}">
+                    Force Release
+                  </button>
+                </div>
+              `;
+            }
+
+            if (isMaint) {
+              return `
+                <div class="sm-slot-box blocked">
+                  <div>
+                    <div class="sm-slot-top">
+                      <span class="sm-code">${code}</span>
+                      <span class="sm-pill pill-blk">Maintenance</span>
+                    </div>
+                    <div class="sm-meta" style="margin-top:8px;">
+                      <strong>Locked by Admin</strong><br/>
+                      <span>Unavailable for booking</span>
+                    </div>
+                  </div>
+                  <button type="button" class="sm-action-btn" style="background:#07303f;color:#fff;" data-toggle-maint="${code}">
+                    🔓 Unlock Slot
+                  </button>
+                </div>
+              `;
+            }
+
+            return `
+              <div class="sm-slot-box free">
+                <div>
+                  <div class="sm-slot-top">
+                    <span class="sm-code">${code}</span>
+                    <span class="sm-pill pill-free">Available</span>
+                  </div>
+                  <div class="sm-meta" style="margin-top:8px;">
+                    <strong>Ready for Parking</strong><br/>
+                    <span>Live & Open</span>
+                  </div>
+                </div>
+                <button type="button" class="sm-action-btn" style="background:#e2e8f0;color:#334155;" data-toggle-maint="${code}">
+                  🚧 Lock Maintenance
+                </button>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      catSelect.addEventListener("change", () => {
+        populateRanges();
+        renderAdminSlots();
+      });
+      rangeSelect.addEventListener("change", renderAdminSlots);
+      document.getElementById("smSearchInput").addEventListener("input", renderAdminSlots);
+
+      document.addEventListener("click", (e) => {
+        const tab = e.target.closest(".sm-tab");
+        if (tab) {
+          document.querySelectorAll(".sm-tab").forEach((t) => t.classList.remove("active"));
+          tab.classList.add("active");
+          statusFilter = tab.getAttribute("data-status");
+          renderAdminSlots();
+          return;
+        }
+
+        const relBtn = e.target.closest("[data-release-ticket]");
+        if (relBtn) {
+          const ticketId = relBtn.getAttribute("data-release-ticket");
+          let vehicles = JSON.parse(localStorage.getItem("parkvex_vehicles")) || [];
+          const target = vehicles.find((v) => v.ticketId === ticketId);
+          if (target) {
+            const history = JSON.parse(localStorage.getItem("parkvex_history")) || [];
+            history.unshift({ ...target, exitedAt: new Date().toLocaleString() + " (Admin)" });
+            localStorage.setItem("parkvex_history", JSON.stringify(history));
+          }
+          vehicles = vehicles.filter((v) => v.ticketId !== ticketId);
+          localStorage.setItem("parkvex_vehicles", JSON.stringify(vehicles));
+          renderAdminSlots();
+          return;
+        }
+
+        const maintBtn = e.target.closest("[data-toggle-maint]");
+        if (maintBtn) {
+          const code = maintBtn.getAttribute("data-toggle-maint");
+          const setObj = getMaintenanceSet();
+          if (setObj.has(code)) setObj.delete(code);
+          else setObj.add(code);
+          saveMaintenanceSet(setObj);
+          renderAdminSlots();
+          return;
+        }
+
+        if (e.target.id === "smUnlockAllMaintBtn") {
+          localStorage.removeItem(MAINT_KEY);
+          renderAdminSlots();
+        }
+      });
+
+      window.addEventListener("storage", renderAdminSlots);
+      populateRanges();
+      renderAdminSlots();
+    });
+  </script>
+<script src="../js/api-sync.js"></script></body>
+</html>

@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SlotPoint — My Vehicles</title>
+  <style>
+    .mv-banner {
+      background: linear-gradient(135deg, #07303f 0%, #0d4559 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 22px 26px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+      box-shadow: 0 10px 24px rgba(7, 48, 63, 0.14);
+    }
+
+    .mv-banner h2 {
+      font-size: 22px;
+      font-weight: 800;
+      margin: 0 0 4px;
+      color: #ffffff;
+    }
+
+    .mv-banner h2 span {
+      color: #34d399;
+    }
+
+    .mv-banner p {
+      margin: 0;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+
+    .mv-pills {
+      display: flex;
+      gap: 12px;
+    }
+
+    .mv-pill-box {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      padding: 10px 18px;
+      text-align: center;
+    }
+
+    .mv-pill-box strong {
+      display: block;
+      font-size: 20px;
+      font-weight: 800;
+    }
+
+    .mv-pill-box span {
+      font-size: 11px;
+      color: #cbd5e1;
+    }
+
+    .mv-panel {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 18px;
+      padding: 22px;
+      margin-top: 20px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.03);
+    }
+
+    .mv-panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid #f1f5f9;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .mv-panel-head h3 {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .mv-add-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1.2fr 1.1fr auto;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .mv-add-grid input,
+    .mv-add-grid select {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 10px;
+      font-size: 13.5px;
+      outline: none;
+      background: #ffffff;
+    }
+
+    .mv-add-grid input:focus,
+    .mv-add-grid select:focus {
+      border-color: #10b981;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12);
+    }
+
+    .mv-btn-green {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      border: none;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: 0.2s;
+    }
+
+    .mv-btn-green:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 6px 16px rgba(16, 185, 129, 0.25);
+    }
+
+    .mv-vehicles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .mv-veh-card {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 18px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: 0.2s;
+    }
+
+    .mv-veh-card:hover {
+      border-color: #10b981;
+      background: #ffffff;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
+    }
+
+    .mv-veh-card.parked-now {
+      background: #f0fdf4;
+      border-color: #86efac;
+    }
+
+    .mv-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .mv-plate {
+      display: inline-block;
+      background: #07303f;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.8px;
+      padding: 5px 12px;
+      border-radius: 8px;
+    }
+
+    .mv-status-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .tag-parked {
+      background: #dcfce7;
+      color: #059669;
+    }
+
+    .tag-idle {
+      background: #e2e8f0;
+      color: #475569;
+    }
+
+    .mv-veh-info h4 {
+      margin: 0 0 4px;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .mv-veh-info p {
+      margin: 0;
+      font-size: 12.5px;
+      color: #64748b;
+    }
+
+    .mv-card-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .mv-action-park {
+      flex: 1;
+      background: #10b981;
+      color: #ffffff;
+      border: none;
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .mv-action-park:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+    }
+
+    .mv-action-del {
+      background: #fef2f2;
+      color: #dc2626;
+      border: 1px solid #fecaca;
+      border-radius: 9px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mv-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 32px 16px;
+      color: #64748b;
+      font-size: 13.5px;
+    }
+
+    @media (max-width: 1024px) {
+      .mv-add-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .mv-vehicles-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 768px) {
+      .mv-add-grid, .mv-vehicles-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <!-- DARK TEAL BANNER -->
+    <section class="mv-banner">
+      <div>
+        <h2>My Saved <span>Vehicles</span></h2>
+        <p>Save your cars, bikes, or EVs for one-click instant parking and real-time SlotPoint status.</p>
+      </div>
+      <div class="mv-pills">
+        <div class="mv-pill-box">
+          <strong style="color:#34d399;" id="mvTotalSaved">0</strong>
+          <span>Saved Vehicles</span>
+        </div>
+        <div class="mv-pill-box">
+          <strong style="color:#fbbf24;" id="mvCurrentlyParked">0</strong>
+          <span>Currently Parked</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ADD NEW VEHICLE FORM CARD -->
+    <section class="mv-panel">
+      <div class="mv-panel-head">
+        <h3>➕ Add Vehicle to Garage</h3>
+        <span style="font-size:12px;font-weight:700;color:#059669;background:#ecfdf5;padding:4px 12px;border-radius:999px;">One-Click Quick Park Ready</span>
+      </div>
+
+      <form id="addMyVehicleForm">
+        <div class="mv-add-grid">
+          <input type="text" id="mvPlateInput" placeholder="Number, e.g. GJ05AB1234" required />
+          <input type="text" id="mvModelInput" placeholder="Model, e.g. BMW X1 / Activa 6G" required />
+          <select id="mvTypeSelect" required>
+            <option value="four">Four-Wheeler / Car (₹50/hr)</option>
+            <option value="two">Two-Wheeler / Bike (₹20/hr)</option>
+            <option value="ev">EV Charging Vehicle (₹80/hr)</option>
+          </select>
+          <button type="submit" class="mv-btn-green">+ Add Vehicle</button>
+        </div>
+      </form>
+      <div id="mvFormMsg" style="margin-top:10px;font-size:12.5px;font-weight:700;color:#059669;"></div>
+    </section>
+
+    <!-- SAVED VEHICLES GARAGE GRID -->
+    <section class="mv-panel">
+      <div class="mv-panel-head">
+        <h3>🚘 Your Registered Vehicles</h3>
+        <span style="font-size:12px;color:#64748b;font-weight:600;" id="mvGarageCountLabel">0 Vehicles</span>
+      </div>
+
+      <div class="mv-vehicles-grid" id="mvGarageGrid"></div>
+    </section>
+  </main>
+
+  <!-- ONE-CLICK QUICK PARK MODAL -->
+  <div id="quickParkModal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,0.68);align-items:center;justify-content:center;z-index:9999;padding:16px;">
+    <div style="background:#fff;width:100%;max-width:390px;border-radius:22px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,0.28);">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <span style="background:#ecfdf5;color:#059669;font-size:11px;font-weight:800;padding:4px 10px;border-radius:999px;">SLOTPOINT QUICK PARK</span>
+        <button type="button" id="closeQpModal" style="background:none;border:none;font-size:18px;cursor:pointer;color:#64748b;">✕</button>
+      </div>
+
+      <h3 style="font-size:19px;font-weight:800;color:#0f172a;margin-bottom:4px;">Park <span id="qpPlateTitle" style="color:#10b981;"></span></h3>
+      <p id="qpModelSub" style="font-size:12.5px;color:#64748b;margin-bottom:14px;"></p>
+
+      <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:14px;">
+        <input type="text" id="qpSlotInput" placeholder="Enter Slot ID (e.g. F1, T1, E1)" style="padding:11px 13px;border:1.5px solid #e2e8f0;border-radius:10px;font-size:13.5px;outline:none;text-transform:uppercase;" required />
+        <input type="number" id="qpHoursInput" placeholder="Hours (e.g. 2)" min="1" max="48" value="1" style="padding:11px 13px;border:1.5px solid #e2e8f0;border-radius:10px;font-size:13.5px;outline:none;" required />
+      </div>
+
+      <div id="qpErrorMsg" style="font-size:12px;font-weight:700;color:#dc2626;margin-bottom:10px;"></div>
+
+      <button type="button" id="confirmQpPayBtn" class="mv-btn-green" style="width:100%;padding:12px;font-size:14px;">
+        💳 Pay ₹0.00 & Park
+      </button>
+    </div>
+  </div>
+
+    <script src="../js/user-layout.js"></script>
+  <script>
+    (function () {
+      const LABELS = { two: "Two-Wheeler", four: "Four-Wheeler", ev: "EV Charging" };
+      const ICONS = { two: "🛵", four: "🚗", ev: "⚡" };
+      const RATES = { two: 20, four: 50, ev: 80 };
+
+      function getUserInfo() {
+        const u = JSON.parse(
+          localStorage.getItem("slotpoint_current_user") ||
+          localStorage.getItem("parkvex_currentUser") ||
+          '{"name":"Pandav Jemin","email":"user@slotpoint.com"}'
+        );
+        const userKey = (u.email || u.name || "user").trim().toLowerCase();
+        return {
+          name: u.name || "Pandav Jemin",
+          userKey,
+          garageKey: `slotpoint_garage_${userKey}`,
+          legacyKey: `parkvex_garage_${userKey}`
+        };
+      }
+
+      function getSavedGarage() {
+        const { garageKey, legacyKey } = getUserInfo();
+        const cur = JSON.parse(localStorage.getItem(garageKey) || "null");
+        if (Array.isArray(cur)) return cur;
+        const leg = JSON.parse(localStorage.getItem(legacyKey) || "[]");
+        return Array.isArray(leg) ? leg : [];
+      }
+
+      function saveGarage(list) {
+        const { garageKey, legacyKey } = getUserInfo();
+        localStorage.setItem(garageKey, JSON.stringify(list));
+        localStorage.setItem(legacyKey, JSON.stringify(list));
+      }
+
+      function getActiveParked() {
+        const all = JSON.parse(localStorage.getItem("parkvex_vehicles") || "[]");
+        return all.filter((v) =>
+          ["active", "booked", "reserved"].includes((v.status || "Active").toLowerCase())
+        );
+      }
+
+      function getAvailableSlotsList(type, limit = 30) {
+        const busySet = new Set(getActiveParked().map((v) => (v.slotCode || "").toUpperCase()));
+        const prefix = type === "ev" ? "E" : type === "two" ? "T" : "F";
+        const free = [];
+        for (let i = 1; i <= 1000 && free.length < limit; i++) {
+          const code = `${prefix}${i}`;
+          if (!busySet.has(code)) free.push(code);
+        }
+        return free;
+      }
+
+      // Open Interactive Slot Booking & Payment Popup Modal
+      function openQuickParkBookingModal(veh) {
+        const old = document.getElementById("spDynamicQpModal");
+        if (old) old.remove();
+
+        const rate = RATES[veh.type] || 50;
+        const freeSlots = getAvailableSlotsList(veh.type, 40);
+        const defaultSlot = freeSlots[0] || (veh.type === "ev" ? "E1" : veh.type === "two" ? "T1" : "F1");
+        const slotOptionsHtml = freeSlots
+          .map((s) => `<option value="${s}">${s} (Available)</option>`)
+          .join("");
+
+        const overlay = document.createElement("div");
+        overlay.id = "spDynamicQpModal";
+        overlay.style.cssText = `
+          position:fixed; inset:0; background:rgba(15,23,42,0.65); backdrop-filter:blur(3px);
+          display:flex; align-items:center; justify-content:center; z-index:99999; padding:16px;
+        `;
+
+        overlay.innerHTML = `
+          <div style="background:#fff; width:100%; max-width:410px; border-radius:20px; padding:24px; box-shadow:0 24px 60px rgba(0,0,0,0.28); font-family:Inter,sans-serif;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+              <span style="background:#ecfdf5; color:#059669; font-size:11px; font-weight:800; padding:4px 10px; border-radius:999px;">SLOTPOINT QUICK BOOKING</span>
+              <button type="button" id="spCloseQpBtn" style="background:none; border:none; font-size:19px; cursor:pointer; color:#64748b;">✕</button>
+            </div>
+
+            <h3 style="font-size:19px; font-weight:800; color:#0f172a; margin-bottom:2px;">
+              Book Slot for <span style="color:#10b981;">${veh.plate}</span>
+            </h3>
+            <p style="font-size:12.5px; color:#64748b; margin-bottom:14px;">
+              ${ICONS[veh.type] || "🚗"} ${veh.model} • ${LABELS[veh.type] || veh.type} (₹${rate}/hr)
+            </p>
+
+            <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:4px;">Select or Type Parking Slot</label>
+            <div style="display:grid; grid-template-columns:1.2fr 0.8fr; gap:8px; margin-bottom:12px;">
+              <select id="spQpSlotSelect" style="padding:10px; border:1.5px solid #cbd5e1; border-radius:10px; font-size:13px; font-weight:700; background:#f8fafc;">
+                ${slotOptionsHtml}
+              </select>
+              <input type="text" id="spQpSlotManual" value="${defaultSlot}" placeholder="Slot ID" style="padding:10px; border:1.5px solid #cbd5e1; border-radius:10px; font-size:13px; font-weight:700; text-transform:uppercase;" />
+            </div>
+
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:14px;">
+              <div>
+                <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:4px;">Duration (Hours)</label>
+                <input type="number" id="spQpHrsInp" min="1" max="48" value="1" style="width:100%; padding:10px; border:1.5px solid #cbd5e1; border-radius:10px; font-size:13px; font-weight:700;" />
+              </div>
+              <div>
+                <label style="display:block; font-size:12px; font-weight:700; color:#334155; margin-bottom:4px;">Booking Type</label>
+                <select id="spQpModeInp" style="width:100%; padding:10px; border:1.5px solid #cbd5e1; border-radius:10px; font-size:13px; font-weight:700;">
+                  <option value="Active">Park Now (Active)</option>
+                  <option value="Reserved">Reserve Slot</option>
+                </select>
+              </div>
+            </div>
+
+            <div id="spQpErrText" style="font-size:12px; font-weight:700; color:#dc2626; margin-bottom:8px;"></div>
+
+            <button type="button" id="spQpConfirmPayBtn" class="mv-btn-green" style="width:100%; padding:12px; font-size:14px;">
+              💳 Pay ₹${rate.toFixed(2)} & Confirm Booking
+            </button>
+          </div>
+        `;
+
+        document.body.appendChild(overlay);
+
+        const selEl = document.getElementById("spQpSlotSelect");
+        const manEl = document.getElementById("spQpSlotManual");
+        const hrsEl = document.getElementById("spQpHrsInp");
+        const payBtn = document.getElementById("spQpConfirmPayBtn");
+
+        selEl.addEventListener("change", () => {
+          manEl.value = selEl.value;
+        });
+
+        hrsEl.addEventListener("input", () => {
+          const h = Math.max(1, Number(hrsEl.value) || 1);
+          payBtn.textContent = `💳 Pay ₹${(rate * h).toFixed(2)} & Confirm Booking`;
+        });
+
+        document.getElementById("spCloseQpBtn").onclick = () => overlay.remove();
+        overlay.onclick = (ev) => { if (ev.target === overlay) overlay.remove(); };
+
+        payBtn.onclick = () => {
+          const slotCode = (manEl.value || "").trim().toUpperCase();
+          const hrs = Math.max(1, Number(hrsEl.value) || 1);
+          const bookingStatus = document.getElementById("spQpModeInp").value || "Active";
+          const errEl = document.getElementById("spQpErrText");
+
+          if (!slotCode) {
+            errEl.textContent = "Please enter or select a valid Slot ID.";
+            return;
+          }
+
+          if (getActiveParked().some((v) => (v.slotCode || "").toUpperCase() === slotCode)) {
+            errEl.textContent = `Slot ${slotCode} is already booked! Please select another slot.`;
+            return;
+          }
+
+          const { userKey, name } = getUserInfo();
+          const allStored = JSON.parse(localStorage.getItem("parkvex_vehicles") || "[]");
+          const fee = rate * hrs;
+          const nowMs = Date.now();
+          const ticketId = "PVX" + Math.floor(10000 + Math.random() * 90000);
+
+          allStored.unshift({
+            ticketId,
+            userKey,
+            ownerName: name,
+            vehicleNumber: veh.plate,
+            type: veh.type,
+            slotCode,
+            hours: hrs,
+            fee,
+            status: bookingStatus,
+            paidVia: "Quick Park Pay",
+            startTime: nowMs,
+            endTime: nowMs + hrs * 3600 * 1000,
+            parkedAt: nowMs,
+            time: new Date().toLocaleTimeString()
+          });
+
+          localStorage.setItem("parkvex_vehicles", JSON.stringify(allStored));
+          overlay.remove();
+
+          const msg = document.getElementById("mvFormMsg");
+          if (msg) {
+            msg.style.color = "#059669";
+            msg.textContent = `✓ Paid ₹${fee.toFixed(2)}! ${veh.plate} booked in Slot ${slotCode} (${bookingStatus}).`;
+          }
+          renderGarage();
+        };
+      }
+
+      function renderGarage() {
+        const grid = document.getElementById("mvGarageGrid");
+        if (!grid) return;
+
+        document.querySelectorAll('a[href*="index.html"], a[href="dashboard.html"]').forEach((a) => {
+          a.setAttribute("href", "user-dashboard.html");
+        });
+
+        const { userKey, name } = getUserInfo();
+        const nameLower = name.trim().toLowerCase();
+        const garage = getSavedGarage();
+        const allActive = getActiveParked();
+        const myActive = allActive.filter((v) => {
+          const uk = (v.userKey || "").toLowerCase();
+          const on = (v.ownerName || "").toLowerCase();
+          return !uk && !on ? true : uk === userKey || on.includes(nameLower);
+        });
+
+        const parkedMap = new Map(
+          myActive.map((p) => [(p.vehicleNumber || p.vehicleNo || "").toUpperCase(), p])
+        );
+
+        const totalEl = document.getElementById("mvTotalSaved");
+        const parkedEl = document.getElementById("mvCurrentlyParked");
+        const labelEl = document.getElementById("mvGarageCountLabel");
+        if (totalEl) totalEl.textContent = garage.length;
+        if (parkedEl) parkedEl.textContent = myActive.length;
+        if (labelEl) labelEl.textContent = `${garage.length} Vehicle(s)`;
+
+        if (garage.length === 0) {
+          grid.innerHTML = `
+            <div class="mv-empty">
+              No vehicles added yet. Register your car, bike, or EV above for one-click parking!
+            </div>
+          `;
+          return;
+        }
+
+        grid.innerHTML = garage
+          .map((veh) => {
+            const activeInfo = parkedMap.get(veh.plate.toUpperCase());
+            const isParked = Boolean(activeInfo);
+
+            return `
+              <div class="mv-veh-card ${isParked ? "parked-now" : ""}">
+                <div>
+                  <div class="mv-card-top">
+                    <span class="mv-plate">${veh.plate}</span>
+                    <span class="mv-status-tag ${isParked ? "tag-parked" : "tag-idle"}">
+                      ${isParked ? `● Parked (${activeInfo.slotCode})` : "Ready to Park"}
+                    </span>
+                  </div>
+                  <div class="mv-veh-info" style="margin-top:12px;">
+                    <h4>${ICONS[veh.type] || "🚗"} ${veh.model}</h4>
+                    <p>${LABELS[veh.type] || veh.type} • ₹${RATES[veh.type] || 50}/hr</p>
+                  </div>
+                </div>
+
+                <div class="mv-card-actions">
+                  <button type="button" class="mv-action-park" data-plate="${veh.plate}" ${isParked ? "disabled" : ""}>
+                    ${isParked ? "Currently Parked" : "🅿️ Quick Park"}
+                  </button>
+                  <button type="button" class="mv-action-del" data-plate="${veh.plate}">Remove</button>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+      }
+
+      document.addEventListener("submit", (e) => {
+        if (e.target && e.target.id === "addMyVehicleForm") {
+          e.preventDefault();
+          const plate = (document.getElementById("mvPlateInput")?.value || "").trim().toUpperCase();
+          const model = (document.getElementById("mvModelInput")?.value || "").trim();
+          const type = document.getElementById("mvTypeSelect")?.value || "four";
+          const msg = document.getElementById("mvFormMsg");
+
+          if (!plate || !model) return;
+
+          const garage = getSavedGarage();
+          if (garage.some((v) => v.plate.toUpperCase() === plate)) {
+            if (msg) {
+              msg.style.color = "#dc2626";
+              msg.textContent = `Vehicle ${plate} is already in your garage!`;
+            }
+            return;
+          }
+
+          garage.unshift({ plate, model, type });
+          saveGarage(garage);
+          e.target.reset();
+          if (msg) {
+            msg.style.color = "#059669";
+            msg.textContent = `✓ ${model} (${plate}) added to your garage!`;
+          }
+          renderGarage();
+        }
+      });
+
+      document.addEventListener("click", (e) => {
+        const parkBtn = e.target.closest(".mv-action-park");
+        if (parkBtn && !parkBtn.disabled) {
+          const plate = parkBtn.getAttribute("data-plate");
+          const veh = getSavedGarage().find((v) => v.plate.toUpperCase() === (plate || "").toUpperCase());
+          if (veh) openQuickParkBookingModal(veh);
+          return;
+        }
+
+        const delBtn = e.target.closest(".mv-action-del");
+        if (delBtn) {
+          const plate = delBtn.getAttribute("data-plate");
+          saveGarage(getSavedGarage().filter((v) => v.plate !== plate));
+          renderGarage();
+        }
+      });
+
+      window.addEventListener("load", renderGarage);
+      setTimeout(renderGarage, 120);
+      setInterval(renderGarage, 1500);
+    })();
+  </script>
+  <script src="../js/api-sync.js"></script>
+</body>
+</html>

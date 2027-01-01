@@ -1,0 +1,123 @@
+/* PARKVEX Shared Components - Part 1 */
+
+/* ===== Stat Cards ===== */
+.stat-card {
+  background: var(--park-cards);
+  border: 1px solid var(--park-borders);
+  border-radius: var(--park-radius-lg);
+  padding: var(--park-spacing-4);
+  text-align: center;
+  transition: var(--park-shadow-sm);
+  height: 100%;
+}
+
+.stat-card:hover {
+  box-shadow: var(--park-shadow-md);
+  transform: translateY(-2px);
+}
+
+.stat-card .stat-number {
+  font-size: var(--park-font-size-2xl);
+  font-weight: var(--park-font-weight-bold);
+  color: var(--park-primary);
+  margin-bottom: var(--park-spacing-1);
+}
+
+.stat-card .stat-label {
+  font-size: var(--park-font-size-sm);
+  color: var(--park-secondary-text);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* ===== Status Badges ===== */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--park-spacing-1) var(--park-spacing-2);
+  border-radius: var(--park-radius-full);
+  font-size: var(--park-font-size-sm);
+  font-weight: var(--park-font-weight-medium);
+  text-transform: uppercase;
+}
+
+.badge-available {
+  background-color: rgba(16, 42, 67, 0.15);
+  color: var(--park-available);
+}
+
+.badge-occupied {
+  background-color: rgba(239, 68, 68, 0.15);
+  color: var(--park-occupied);
+}
+
+.badge-reserved {
+  background-color: rgba(245, 158, 11, 0.15);
+  color: var(--park-reserved);
+}
+
+.badge-ev {
+  background-color: rgba(59, 130, 246, 0.15);
+  color: var(--park-ev-charging);
+}
+
+.badge-primary {
+  background-color: var(--park-primary);
+  color: white;
+}
+
+.badge-secondary {
+  background-color: var(--park-secondary);
+  color: white;
+}
+
+/* ===== Navigation Links ===== */
+.nav-link {
+  display: flex;
+  align-items: center;
+  padding: var(--park-spacing-2) var(--park-spacing-3);
+  border-radius: var(--park-radius-md);
+  color: var(--park-secondary-text);
+  transition: all 0.2s ease;
+}
+
+.nav-link:hover {
+  background-color: rgba(16, 42, 67, 0.05);
+  color: var(--park-primary);
+}
+
+.nav-link.active {
+  background-color: rgba(16, 42, 67, 0.1);
+  color: var(--park-primary);
+}
+
+.nav-link.active .nav-icon {
+  color: var(--park-primary);
+}
+
+/* ===== Breadcrumbs ===== */
+.breadcrumb {
+  padding: var(--park-spacing-2) var(--park-spacing-3);
+  background: var(--park-cards);
+  border-radius: var(--park-radius-md);
+  margin: var(--park-spacing-3) 0;
+}
+
+.breadcrumb-item {
+  font-size: var(--park-font-size-sm);
+}
+
+.breadcrumb-item + .breadcrumb-item::before {
+  content: '>';
+  color: var(--park-secondary-text);
+  margin: 0 var(--park-spacing-2);
+}
+
+.breadcrumb-link {
+  color: var(--park-secondary-text);
+  transition: color 0.2s ease;
+}
+
+.breadcrumb-link:hover {
+  color: var(--park-primary);
+}
